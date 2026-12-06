@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { withBase } from '../lib/url';
+---
+
+<BaseLayout
+  title="About Satya Gunampalli & G5InfoTech"
+  description="About Satya Gunampalli, Founder of G5InfoTech and the Sunrise Foundation, and how G5InfoTech helps organizations turn AI access into durable advantage."
+>
+  <section class="pillar-hero">
+    <div class="container">
+      <div style="display: flex; align-items: center; gap: 18px; margin-bottom: 20px;">
+        <img src={withBase('/images/g5infotech-logo.png')} alt="G5 InfoTech Logo" style="height: 58px; width: auto;" />
+        <div>
+          <span class="kicker" style="margin-bottom: 4px;">Author &amp; Advisory Practice</span>
+          <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);">
+            Satya Gunampalli · Founder, G5InfoTech &amp; Sunrise Foundation
+          </div>
+        </div>
+      </div>
+      <h1 style="max-width: 24ch; margin-bottom: 16px;">
+        Pragmatic AI Transformation Built on Systems Thinking and Execution Rigor
+      </h1>
+      <p class="lead">
+        We help CEOs, COOs, CTOs, and engineering leaders move beyond AI tool experimentation to
+        measurable operating-model change, balanced measurement, and context-connected AI teammates.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2" style="gap: 44px; align-items: start;">
+        <div>
+          <span class="kicker">Biography</span>
+          <h2 style="margin-bottom: 16px;">Satya Gunampalli</h2>
+          <p>
+            <strong>Satya Gunampalli</strong> is the founder of <strong>G5InfoTech</strong>, an
+            advisory practice specializing in enterprise AI transformation, AI-native technical
+            program management (TPM), and developer productivity systems, and the founder of the{' '}
+            <strong>Sunrise Foundation</strong>, an AI and education initiative.
+          </p>
+          <p>
+            He brings more than <strong>30 years of hands-on leadership</strong> across enterprise
+            infrastructure, site reliability engineering (SRE), cloud transformation, and complex
+            technical program delivery. His writing and advisory work sit at the intersection of
+            organizational design, systems thinking, and practical AI adoption—authoring{' '}
+            <em>Engineering Intelligence: A Blueprint for 10x Developer Productivity in the Age of AI</em>,{' '}
+            <em>The Three Kinds of Work</em>, and <em>How SMEs Can Turn AI Access into AI Advantage</em>.
+          </p>
+          <p>
+            Across every engagement, Satya’s premise is consistent: <em>in high-stakes technology
+            transformations, the limiting factor is rarely the model—it is the operating system,
+            incentives, and organizational context surrounding it.</em>
+          </p>
+        </div>
+
+        <div class="card" style="background: var(--bg-paper);">
+          <div class="card-meta">Who G5InfoTech Serves Best</div>
+          <h3 style="font-family: var(--font-serif); font-size: 1.45rem; font-weight: 500; margin-bottom: 12px;">
+            Built for Organizations Ready to Move from Access to Advantage
+          </h3>
+          <ul style="font-size: 0.93rem; padding-left: 20px; margin-bottom: 20px;">
+            <li style="margin-bottom: 8px;">
+              <strong>Mid-Market &amp; Scaling Firms (50–500 employees):</strong> Service-heavy,
+              knowledge-intensive, and engineering-led businesses that feel AI urgency but lack
+              dedicated internal change-management playbooks.
+            </li>
+            <li style="margin-bottom: 8px;">
+              <strong>Enterprise Engineering &amp; Program Leaders:</strong> CTOs, VPs of
+              Engineering, and TPM leaders navigating executive velocity mandates alongside
+              architectural integrity and DevEx concerns.
+            </li>
+            <li>
+              <strong>Key Economic Buyers:</strong> CEOs, COOs, CTOs, CIOs, and Managing Partners
+              accountable for real operational capacity, reliability, and bottom-line impact.
+            </li>
+          </ul>
+          <div style="border-top: 1px solid var(--border-hairline); padding-top: 16px;">
+            <div style="font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 6px;">
+              Direct Advisory Contact
+            </div>
+            <div style="font-weight: 700; font-size: 1rem; color: var(--brand-navy); margin-bottom: 14px;">
+              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a href={`mailto:${SITE.email}?subject=AI%20Transformation%20Executive%20Briefing`} class="btn btn--primary" style="padding: 10px 16px; font-size: 0.88rem;">
+                Request an Executive Briefing
+              </a>
+              <a href={withBase('/toolkit/')} class="btn btn--secondary" style="padding: 10px 16px; font-size: 0.88rem;">
+                Run Readiness Diagnostic First
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Four Advisory Engagements -->
+  <section class="section section--surface">
+    <div class="container">
+      <div style="max-width: 66ch; margin-bottom: 32px;">
+        <span class="kicker">G5InfoTech Advisory Practice</span>
+        <h2 style="margin-bottom: 10px;">How Leaders Partner With Us</h2>
+        <p>
+          Every engagement is structured around concrete operating artifacts, empirical baselines,
+          and durable internal capability transfer—never endless slide decks.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-meta">Engagement 01 · Diagnostic</div>
+          <h3 style="margin-bottom: 8px;">Executive AI Readiness &amp; Governance Briefing</h3>
+          <p style="font-size: 0.92rem;">
+            Baseline current adoption, audit shadow AI and data-privacy exposure, align leadership
+            on CFO-ready capacity economics, and establish your 90-day charter.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-meta">Engagement 02 · Team Operating System</div>
+          <h3 style="margin-bottom: 8px;">90-Day SME AI Adoption Program</h3>
+          <p style="font-size: 0.92rem;">
+            Stand up the Five Disciplines—ratio-sized Champion Network, Weekly Workflow Challenge,
+            shared workflow library, and 30-minute Friday leadership cadence.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-meta">Engagement 03 · Engineering &amp; TPM</div>
+          <h3 style="margin-bottom: 8px;">Balanced Metrics &amp; Controlled Pilot Architecture</h3>
+          <p style="font-size: 0.92rem;">
+            Resolve executive-vs-architect alignment deadlocks with Three-Layer Metrics, matched
+            cohort pilots, SPACE/DORA guardrails, and SEI platform selection.
+          </p>
+        </div>
+        <div class="card" style="border-color: rgba(4, 120, 87, 0.35);">
+          <div class="card-meta" style="color: var(--meta-color);">Engagement 04 · AI-Native Architecture</div>
+          <h3 style="margin-bottom: 8px;">Context-Connected AI Agent Teammate Strategy</h3>
+          <p style="font-size: 0.92rem;">
+            Design your governed Organizational Context Plane, select high-leverage coordination
+            and engineering agents, and establish human autonomy &amp; accountability boundaries.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

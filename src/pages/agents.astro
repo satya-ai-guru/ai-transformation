@@ -1,0 +1,258 @@
+---
+import PillarLayout from '../layouts/PillarLayout.astro';
+import LivingContextDiagram from '../components/diagrams/LivingContextDiagram.astro';
+import AgentExplorer from '../components/tools/AgentExplorer';
+
+const toc = [
+  { id: 'beyond-copilots', label: 'Why Stateless Copilots Plateau' },
+  { id: 'living-context', label: 'The Living Org Context Layer' },
+  { id: 'continuous-refresh', label: 'Continuously Updating Context' },
+  { id: 'agent-blueprints', label: '10 AI Agent Teammates' },
+  { id: 'autonomy-ladder', label: 'Autonomy Ladder & Boundaries' },
+  { id: 'governance-sprawl', label: 'Preventing Context Rot & Sprawl' },
+];
+---
+
+<PillarLayout
+  title="Context-Connected AI Agents as Teammates"
+  description="How AI agents connect to live organizational systems, continuously update institutional context, absorb work on work, and collaborate as governed digital teammates."
+  kicker="Pillar 04 · Layer 3 — The AI-Native Frontier"
+  headline="Context-Connected AI Agents That Continuously Update Org Memory and Act as Teammates"
+  lead="First-wave copilots wait passively in a chat window and forget everything when the tab closes. AI-native organizations wire specialized agents directly into live organizational context—so they act as teammates that keep institutional memory perpetually current."
+  readTime="13 min read"
+  pillarTag="Layer 3 · AI Teammates"
+  toc={toc}
+  prev={{ label: 'Team-Level Adoption: The 90-Day Playbook', href: '/teams/' }}
+  next={{ label: 'Measurement, Governance & Engineering Integrity', href: '/measurement/' }}
+>
+  <section id="beyond-copilots">
+    <div class="idea-brief">
+      <div class="idea-brief-header">Idea in Brief</div>
+      <div class="idea-brief-grid">
+        <div class="idea-brief-item">
+          <h4>The Ceiling of Copilots</h4>
+          <p>
+            Stateless chat assistants require constant human initiation, see only a narrow file or
+            pasted prompt, and leave teams paying a heavy "context copy-paste tax" every day.
+          </p>
+        </div>
+        <div class="idea-brief-item">
+          <h4>The Architectural Leap</h4>
+          <p>
+            Connect specialized agents to governed systems of record (GitHub, Jira, wikis, CI/CD,
+            observability, CRM) so they operate proactively inside real workflows with full
+            situational awareness.
+          </p>
+        </div>
+        <div class="idea-brief-item">
+          <h4>The Compounding Payoff</h4>
+          <p>
+            Teammate agents don’t merely <em>consume</em> context—they <strong>continuously write
+            verified updates back</strong> to docs, risk registers, and decision logs, ending
+            context rot and freeing humans for Meta Work.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <h2>Why Stateless Copilots Hit a Productivity Ceiling</h2>
+    <p>
+      The first wave of enterprise AI introduced interactive copilots: a developer asks for a
+      function, or a manager pastes meeting notes into a chat box and asks for a summary. That model
+      delivers genuine personal speedups, yet it quickly runs into three structural limits:
+    </p>
+
+    <div class="exhibit">
+      <div class="exhibit-header">
+        <div class="exhibit-label">Exhibit 1 · Paradigm Shift</div>
+        <div class="exhibit-title">Stateless Copilots vs. Context-Connected AI Teammates</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Wave 1: Stateless Copilot</th>
+              <th>Wave 2: Context-Connected AI Teammate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Initiation</strong></td>
+              <td>Reactive—waits for a human to open a chat and craft a prompt.</td>
+              <td>Event-driven &amp; proactive—triggered by PRs, incidents, milestone shifts, or schedules.</td>
+            </tr>
+            <tr>
+              <td><strong>Organizational Context</strong></td>
+              <td>Narrow single file or manually pasted text; blind to cross-team reality.</td>
+              <td>Wired via governed connectors (APIs/MCP) into live code, tickets, docs, and telemetry.</td>
+            </tr>
+            <tr>
+              <td><strong>Institutional Memory</strong></td>
+              <td>Amnesiac—every session starts from zero; lessons stay trapped in personal chats.</td>
+              <td><strong>Living memory</strong>—continuously refreshes ADRs, runbooks, dependency graphs, and risk logs.</td>
+            </tr>
+            <tr>
+              <td><strong>Scope of Impact</strong></td>
+              <td>Individual task acceleration (local speed).</td>
+              <td>Team &amp; cross-org flow, coordination absorption, and continuous system learning.</td>
+            </tr>
+            <tr>
+              <td><strong>Governance Model</strong></td>
+              <td>Fragmented personal usage; high shadow-AI risk.</td>
+              <td>Platform-enforced RBAC, audit logs, approval gates, and bounded autonomy.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="living-context">
+    <h2>Architecture of the Living Organizational Context Layer</h2>
+    <p>
+      An AI agent is only as trustworthy as the organizational reality it can see. Deploying
+      disconnected agents directly onto messy wikis and ungoverned APIs produces fluent
+      hallucinations. High-performing organizations treat <strong>organizational context as shared
+      platform infrastructure</strong>—a governed Context Plane sitting between live systems of
+      record and specialized agent teammates.
+    </p>
+
+    <LivingContextDiagram />
+  </section>
+
+  <section id="continuous-refresh">
+    <h2>The Differentiator: Agents That Continuously Update Context</h2>
+    <p>
+      Every growing company suffers from <strong>context rot</strong>. Architecture diagrams drift
+      six months behind production. Runbooks omit the workaround discovered during last Tuesday’s
+      outage. Program dependency trackers lag three sprints behind actual pull requests. Humans
+      rarely have time to keep documentation synchronized with reality—so institutional knowledge
+      quietly decays.
+    </p>
+    <p>
+      Context-connected AI teammates invert this dynamic by making{' '}
+      <strong>context hygiene an automatic byproduct of everyday work</strong>:
+    </p>
+    <div class="grid-2" style="margin: 22px 0;">
+      <div class="card" style="border-left: 3px solid var(--meta-color);">
+        <div class="card-meta" style="color: var(--meta-color);">Code &rarr; Architecture Memory</div>
+        <h3 style="margin-bottom: 6px;">Self-Updating Technical Documentation</h3>
+        <p style="font-size: 0.91rem;">
+          When a pull request modifies an API contract, schema, or service dependency, the Living
+          Documentation Agent drafts synchronized updates to OpenAPI specs, service maps, and
+          onboarding guides inside the same review cycle.
+        </p>
+      </div>
+      <div class="card" style="border-left: 3px solid var(--meta-color);">
+        <div class="card-meta" style="color: var(--meta-color);">Incidents &rarr; Reliability Memory</div>
+        <h3 style="margin-bottom: 6px;">Automatic Post-Mortem Learning</h3>
+        <p style="font-size: 0.91rem;">
+          After an incident resolves, the Incident &amp; Reliability Agent extracts root causes,
+          detection signals, and remediation steps—proposing concrete updates to operational
+          runbooks and regression test suites so no team hits the same outage twice.
+        </p>
+      </div>
+      <div class="card" style="border-left: 3px solid var(--meta-color);">
+        <div class="card-meta" style="color: var(--meta-color);">Delivery &rarr; Program Memory</div>
+        <h3 style="margin-bottom: 6px;">Live Dependency &amp; Risk Registers</h3>
+        <p style="font-size: 0.91rem;">
+          Instead of 50 teams spending 250 hours every week manually assembling status slides,
+          Coordination Agents synthesize live commits, blockers, and schedule drift into a
+          continuously refreshed portfolio truth—flagging conflicts before executive reviews.
+        </p>
+      </div>
+      <div class="card" style="border-left: 3px solid var(--meta-color);">
+        <div class="card-meta" style="color: var(--meta-color);">Telemetry &rarr; System Redesign</div>
+        <h3 style="margin-bottom: 6px;">Meta-Work Discovery Loop</h3>
+        <p style="font-size: 0.91rem;">
+          The Workflow-Improvement Agent mines wait states, review queues, and approval bottlenecks
+          across teams—turning hidden operational friction into concrete process-subtraction
+          proposals for leaders.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="agent-blueprints">
+    <h2>Interactive Blueprint: 10 AI Agent Teammates Across the Enterprise</h2>
+    <p>
+      Across organizational program delivery and the software lifecycle, ten concrete agent
+      archetypes emerge. Four absorb repetitive <em>Work on Work</em>, five protect and accelerate{' '}
+      <em>Value Creation</em>, and the tenth—the one most enterprises overlook—actively generates{' '}
+      <em>Meta Work</em>.
+    </p>
+
+    <AgentExplorer client:load />
+  </section>
+
+  <section id="autonomy-ladder">
+    <h2>The Teammate Operating Model: Autonomy Ladder &amp; Human Boundaries</h2>
+    <p>
+      Trustworthy human–agent teams do not leap straight to unsupervised autonomy. Organizations
+      graduate each agent teammate deliberately across three stages as verification evidence
+      accumulates:
+    </p>
+
+    <div class="grid-3" style="margin: 22px 0;">
+      <div class="card">
+        <span class="tag tag--azure" style="margin-bottom: 10px;">Stage 1 · Observer</span>
+        <h3 style="margin-bottom: 8px;">Read &amp; Synthesize</h3>
+        <p style="font-size: 0.9rem;">
+          Read-only access across approved systems. Answers questions, summarizes cross-team
+          status, and surfaces hidden dependencies with source citations. Zero write permissions.
+        </p>
+      </div>
+      <div class="card">
+        <span class="tag tag--work" style="margin-bottom: 10px;">Stage 2 · Advisory Teammate</span>
+        <h3 style="margin-bottom: 8px;">Draft &amp; Propose</h3>
+        <p style="font-size: 0.9rem;">
+          Opens draft PRs, proposes code-review guardrails, prepares incident RCA packets, and
+          queues doc/risk updates—always requiring explicit human verification before merge or
+          publication.
+        </p>
+      </div>
+      <div class="card" style="border-color: var(--meta-color); background: var(--bg-tint-emerald);">
+        <span class="tag tag--meta" style="margin-bottom: 10px;">Stage 3 · Bounded Autonomous</span>
+        <h3 style="margin-bottom: 8px;">Execute Within Policy</h3>
+        <p style="font-size: 0.9rem;">
+          Autonomously executes reversible, low-risk routines (e.g., generating regression tests,
+          syncing internal API catalogs, triaging noisy alerts) inside deterministic guardrails and
+          full audit trails.
+        </p>
+      </div>
+    </div>
+
+    <div class="callout callout--amber">
+      <div class="callout-title">The Klarna Lesson: What Must Remain Firmly in Human Hands</div>
+      <p style="font-size: 0.93rem; margin-bottom: 8px;">
+        When Klarna announced its AI assistant handled 2.3 million customer-service chats in a
+        single month (work equated to ~700 agents), headlines declared total replacement. By 2025,
+        citing quality erosion on complex interactions, Klarna was hiring human agents again while
+        retaining AI for the routine majority.
+      </p>
+      <p style="font-size: 0.93rem; margin: 0;">
+        The strategic design question is never <em>"What can we automate?"</em> It is{' '}
+        <strong>"Which work should machines do, which requires human judgment, and which should
+        not exist at all?"</strong> Decisions involving <strong>financial commitments, security
+        boundaries, regulatory obligations, personnel actions, and stressed customer relationships</strong>{' '}
+        always require explicit human ownership.
+      </p>
+    </div>
+  </section>
+
+  <section id="governance-sprawl">
+    <h2>Preventing Context Rot &amp; Agent Sprawl</h2>
+    <p>
+      As teams build local automations, organizations face a new operational hazard: dozens of
+      unowned, overlapping agents reading stale documents and silently drifting in quality.
+      Prevent sprawl through four platform disciplines:
+    </p>
+    <ul>
+      <li><strong>Named Human Ownership:</strong> Every deployed agent teammate has an explicit team owner, documented limitations, and a sunset review date.</li>
+      <li><strong>Source-of-Truth Freshness Scoring:</strong> Context indices weight canonical current ADRs and live telemetry above archived pages—automatically flagging contradictory policies.</li>
+      <li><strong>Least-Privilege RBAC by Default:</strong> An agent inherits the exact permission boundary of the team or user invoking it; restricted HR, legal, or financial data never crosses silos.</li>
+      <li><strong>Continuous Agent Evaluation:</strong> Measure agents with the same rigor as production services—tracking verified accuracy, human override rate, latency, token cost, and downstream rework.</li>
+    </ul>
+  </section>
+</PillarLayout>

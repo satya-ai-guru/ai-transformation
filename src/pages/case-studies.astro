@@ -1,0 +1,306 @@
+---
+import PillarLayout from '../layouts/PillarLayout.astro';
+import { withBase } from '../lib/url';
+
+const toc = [
+  { id: 'fincore-situation', label: 'FinCore: The Standoff' },
+  { id: 'tpm-intervention', label: 'The 4-Phase TPM Intervention' },
+  { id: 'pilot-results', label: '8-Week Controlled Pilot Data' },
+  { id: 'balanced-scorecard', label: 'The Final Balanced Scorecard' },
+  { id: 'twelve-month-impact', label: '12-Month Outcomes & Value' },
+  { id: 'industry-digest', label: 'Empirical Industry Evidence' },
+];
+---
+
+<PillarLayout
+  title="Case Studies & Field Evidence"
+  description="The FinCore 150-engineer fintech case study by Satya Gunampalli and G5InfoTech, plus a balanced empirical digest of real-world AI productivity studies."
+  kicker="Pillar 06 · Field Evidence & Benchmarks"
+  headline="The Metrics That Matter: Turning an AI Standoff into a 22% Velocity Breakthrough"
+  lead="How a G5InfoTech Technical Program Management engagement resolved an executive-vs-architect deadlock across 150 engineers—replacing opinion battles with an 8-week controlled pilot and quality-protected guardrails."
+  readTime="10 min read"
+  pillarTag="Flagship Case Study"
+  toc={toc}
+  prev={{ label: 'Measurement, Governance & Integrity', href: '/measurement/' }}
+  next={{ label: 'Interactive Executive Lab', href: '/toolkit/' }}
+>
+  <section id="fincore-situation">
+    <div class="grid-4" style="margin-bottom: 28px;">
+      <div class="stat-card">
+        <div class="stat-value">−22%</div>
+        <div class="stat-label">Feature Cycle Time</div>
+        <div class="stat-sub">Achieved within 12 months across 12 teams</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">3.8%</div>
+        <div class="stat-label">Defect Rate Variance</div>
+        <div class="stat-sub">Stabilized inside agreed 5% quality floor</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">92%</div>
+        <div class="stat-label">Organic Team Adoption</div>
+        <div class="stat-sub">11 of 12 teams; 0 metric gaming incidents</div>
+      </div>
+      <div class="stat-card" style="border-color: var(--meta-color); background: var(--bg-tint-emerald);">
+        <div class="stat-value" style="color: var(--meta-color);">$2.3M</div>
+        <div class="stat-label">Productivity Unlocked</div>
+        <div class="stat-sub">Plus $800K–$1.2M technical debt averted</div>
+      </div>
+    </div>
+
+    <h2>The Situation: Two Legitimate Worldviews, Zero Alignment</h2>
+    <p>
+      <strong>FinCore</strong>—a mid-sized fintech firm with 150 engineers across 12 product and
+      platform teams—launched an ambitious $4M+ AI-assisted development program with a direct
+      mandate from the VP of Engineering: <em>deliver a 30% improvement in developer productivity
+      within 12 months</em>.
+    </p>
+    <p>
+      Six weeks in, the program stalled completely—not because the AI tools failed, but because
+      leadership and engineering could not agree on what truth looked like:
+    </p>
+
+    <div class="grid-2" style="margin: 22px 0;">
+      <div class="card" style="border-top: 3px solid var(--brand-navy);">
+        <div class="card-meta">Executive Perspective · VP of Engineering</div>
+        <h3 style="margin-bottom: 8px;">"If usage is high, productivity must improve."</h3>
+        <p style="font-size: 0.91rem;">
+          Accountable to board-level ROI expectations, leadership proposed tracking daily AI tool
+          usage %, AI-generated code volume, and feature delivery speed—prioritizing visible
+          rollout momentum.
+        </p>
+      </div>
+      <div class="card" style="border-top: 3px solid var(--coord-color);">
+        <div class="card-meta" style="color: var(--coord-color);">Engineering Perspective · Principal Architect</div>
+        <h3 style="margin-bottom: 8px;">"Usage quotas will corrupt the codebase."</h3>
+        <p style="font-size: 0.91rem;">
+          Architects warned that incentivizing generated code volume would flood critical financial
+          systems with unowned code, drive up review rework, introduce security flaws, and erode
+          deep engineering craft.
+        </p>
+      </div>
+    </div>
+
+    <blockquote class="pull-quote">
+      “Without alignment, the organization was optimizing for the appearance of productivity—not
+      its substance.”
+    </blockquote>
+  </section>
+
+  <section id="tpm-intervention">
+    <h2>The G5InfoTech 4-Phase TPM Intervention</h2>
+    <p>
+      Rather than acting as a passive project tracker who escalates conflict upward, the embedded
+      Technical Program Manager deployed systems thinking and empirical decision design:
+    </p>
+    <ol>
+      <li>
+        <strong>Reframe the Central Question:</strong> Replaced the either/or battle ("executive
+        metrics vs. architect metrics") with a shared design question: <em>"How do we measure the
+        meaningful impact of AI on velocity, quality, and developer experience—together?"</em>
+      </li>
+      <li>
+        <strong>Introduce the Three-Layer Metrics Architecture:</strong> Explicitly demoted AI
+        usage to <em>leading indicators only</em> while anchoring program success strictly at
+        Business Outcomes and Engineering Health.
+      </li>
+      <li>
+        <strong>Replace Opinion with a Controlled Pilot:</strong> Recruited 6 matched teams—3
+        AI-assisted pilot teams and 3 control teams matched by size, domain complexity, and
+        historical velocity—evaluated blind over a full 8-week delivery window.
+      </li>
+      <li>
+        <strong>Facilitate Structured Decision Sessions:</strong> Moved stakeholders through three
+        pre-read working sessions (Define Success &rarr; Sign Off Baselines &rarr; Commit to
+        Balanced Scorecard v1.0) and removed AI usage rates from all performance reviews.
+      </li>
+    </ol>
+  </section>
+
+  <section id="pilot-results">
+    <h2>What the 8-Week Controlled Pilot Revealed</h2>
+    <p>
+      The empirical data validated <em>both</em> camps simultaneously—dissolving political deadlock
+      by proving why neither side could be ignored.
+    </p>
+
+    <div class="exhibit">
+      <div class="exhibit-header">
+        <div class="exhibit-label">Exhibit 1 · Controlled Cohort Evidence</div>
+        <div class="exhibit-title">8-Week Pilot Results: AI-Assisted Teams vs. Matched Controls</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>AI Pilot Teams (3)</th>
+              <th>Control Teams (3)</th>
+              <th>Strategic Signal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>PR Cycle Time</strong></td>
+              <td><strong>−20%</strong> vs. baseline</td>
+              <td>Flat</td>
+              <td><span class="tag tag--meta">Validated Velocity</span></td>
+            </tr>
+            <tr>
+              <td><strong>Minor Defect Rate</strong></td>
+              <td>+8% vs. baseline</td>
+              <td>Flat</td>
+              <td><span class="tag tag--coord">Requires Quality Floor</span></td>
+            </tr>
+            <tr>
+              <td><strong>Senior Dev Sentiment</strong></td>
+              <td>Neutral to negative (higher review burden)</td>
+              <td>Neutral</td>
+              <td><span class="tag tag--coord">Risk Signal</span></td>
+            </tr>
+            <tr>
+              <td><strong>Junior Dev Sentiment</strong></td>
+              <td>Strongly positive</td>
+              <td>Neutral</td>
+              <td><span class="tag tag--azure">Adoption Accelerator</span></td>
+            </tr>
+            <tr>
+              <td><strong>Complex Logic Rework</strong></td>
+              <td>Elevated in intricate/security modules</td>
+              <td>Stable</td>
+              <td><span class="tag tag--coord">Needs Domain Guardrail</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="balanced-scorecard">
+    <h2>The Final Balanced Scorecard &amp; Incentive Reset</h2>
+    <div class="exhibit">
+      <div class="exhibit-header">
+        <div class="exhibit-label">Exhibit 2 · Committed Governance Model</div>
+        <div class="exhibit-title">FinCore AI Adoption Balanced Scorecard</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Metric</th>
+              <th>Target / Boundary</th>
+              <th>Governance Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Primary KPI</strong></td>
+              <td>Feature cycle time</td>
+              <td>−20% within 12 months</td>
+              <td>Executive success measure</td>
+            </tr>
+            <tr>
+              <td><strong>Quality Guardrail</strong></td>
+              <td>Defect rate change</td>
+              <td>Must not exceed +5%</td>
+              <td>Non-negotiable quality floor</td>
+            </tr>
+            <tr>
+              <td><strong>Quality Guardrail</strong></td>
+              <td>Code review rework %</td>
+              <td>Must remain stable vs. baseline</td>
+              <td>Maintainability floor</td>
+            </tr>
+            <tr>
+              <td><strong>Leading Indicator</strong></td>
+              <td>Weekly AI tool usage &amp; AI-assisted PR %</td>
+              <td><strong>Tracked, never incentivized</strong></td>
+              <td>Program enablement visibility only</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="exhibit-note">
+        Removing adoption percentages from performance discussions was the single most consequential decision: teams shifted from chasing usage optics to deploying AI selectively where it genuinely improved outcomes.
+      </div>
+    </div>
+  </section>
+
+  <section id="twelve-month-impact">
+    <h2>12-Month Organizational Impact</h2>
+    <ul>
+      <li><strong>22% reduction in average feature cycle time</strong> across 150 engineers, unlocking an estimated <strong>$2.3M in productivity value</strong>.</li>
+      <li><strong>Defect variance held at +3.8%</strong> (comfortably inside the 5% cap) and stabilized in H2 as teams established clear norms separating routine scaffolding from high-complexity human-owned logic—averting an estimated $800K–$1.2M in technical debt.</li>
+      <li><strong>Developer experience improved across all seniority levels</strong>, including senior engineers who initially opposed the rollout.</li>
+      <li><strong>Zero incidents of metric gaming</strong> across four quarterly audits, with 11 of 12 teams organically adopting AI tooling and 3 additional business units replicating the governance framework.</li>
+    </ul>
+    <p style="font-size: 0.84rem; color: var(--ink-muted); font-style: italic;">
+      Note: Client name and figures are illustrative of G5InfoTech TPM engagement methodology and outcomes.
+    </p>
+  </section>
+
+  <section id="industry-digest">
+    <h2>Empirical Industry Evidence Digest</h2>
+    <p>
+      To calibrate executive expectations beyond vendor hype, G5InfoTech benchmarks every client
+      program against peer-reviewed and large-scale empirical findings:
+    </p>
+
+    <div class="exhibit">
+      <div class="exhibit-header">
+        <div class="exhibit-label">Exhibit 3 · Balanced Research Calibration</div>
+        <div class="exhibit-title">What Large-Scale Industry Studies Actually Measure</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Study / Source</th>
+              <th>Headline Finding</th>
+              <th>Executive Takeaway</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Google Internal RCT</strong></td>
+              <td>~21% faster enterprise task completion; ~10% org velocity gain; ~30% AI-assisted code</td>
+              <td>Meaningful enterprise gains exist—but look like 10%–22%, not effortless "10x overnight."</td>
+            </tr>
+            <tr>
+              <td><strong>Microsoft / MIT / Penn RCTs</strong></td>
+              <td>+26% weekly PRs completed (27–39% for juniors; 8–13% for seniors)</td>
+              <td>Gains skew toward scaffolding &amp; newer contributors; seniors need review-burden relief.</td>
+            </tr>
+            <tr>
+              <td><strong>Bain &amp; Company Analysis</strong></td>
+              <td>30% coding speedup translates to ~15% net developer efficiency across the full week</td>
+              <td>Coding is only one slice of engineering time; unclogging review &amp; coordination multiplies impact.</td>
+            </tr>
+            <tr>
+              <td><strong>GitClear (211M LOC) &amp; DORA</strong></td>
+              <td>Higher code duplication, lower refactoring, and delivery stability dip with unguarded AI</td>
+              <td>Speed without architectural guardrails and small batches silently compounds technical debt.</td>
+            </tr>
+            <tr>
+              <td><strong>JPMorgan COiN &amp; Klarna</strong></td>
+              <td>Massive routine compression (360K legal hrs; 2.3M chats), followed by human re-integration on complex cases</td>
+              <td>Automate high-volume routine work; protect human judgment on complex, high-stakes interactions.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout callout--navy">
+      <div class="callout-title">Navigating a Similar Standoff in Your Organization?</div>
+      <p style="font-size: 0.92rem; margin-bottom: 12px;">
+        Start by diagnosing your current alignment, measurement, and agent readiness—or connect
+        with Satya Gunampalli and G5InfoTech for a tailored executive briefing.
+      </p>
+      <a href={withBase('/toolkit/')} class="btn btn--primary" style="padding: 9px 16px; font-size: 0.86rem;">
+        Open Executive Lab &rarr;
+      </a>
+    </div>
+  </section>
+</PillarLayout>

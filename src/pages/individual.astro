@@ -1,0 +1,284 @@
+---
+import PillarLayout from '../layouts/PillarLayout.astro';
+import { withBase } from '../lib/url';
+
+const toc = [
+  { id: 'power-user', label: 'The AI Power User Shift' },
+  { id: 'systems-vs-vibe', label: 'Systems Thinking vs. Vibe Coding' },
+  { id: 'four-skills', label: 'Four Meta-Skills to Cultivate' },
+  { id: 'focus-time', label: 'Protecting Deep Focus Time' },
+  { id: 'role-rebalancing', label: 'Rebalancing Time by Role' },
+  { id: 'tpm-week', label: 'Exhibit: Rebuilding a TPM’s Week' },
+];
+---
+
+<PillarLayout
+  title="Individual AI Adoption & Power Users"
+  description="How individuals move from shallow prompting and reckless vibe coding to AI Power Users grounded in systems thinking, verification, focus time, and role rebalancing."
+  kicker="Pillar 02 · Layer 1 — Individual Mastery"
+  headline="Individual AI Adoption: From Passive Tool User to AI Power User"
+  lead="Most professionals use AI the way they used search engines in 2002. True individual leverage comes from pairing AI speed with systems thinking, verification rigor, and deliberate personal workflows."
+  readTime="10 min read"
+  pillarTag="Layer 1 · Individual"
+  toc={toc}
+  prev={{ label: 'Organizational AI Transformation', href: '/framework/' }}
+  next={{ label: 'Team-Level Adoption: The 90-Day Playbook', href: '/teams/' }}
+>
+  <section id="power-user">
+    <h2>From Tool User to Capability Amplifier</h2>
+    <p>
+      Across almost every company that distributes AI licenses, a stark bimodal pattern appears
+      within 60 days. Roughly six in ten employees open the tool occasionally to rewrite an email or
+      ask a quick question, seeing little change in their real work. Meanwhile, a small cohort of{' '}
+      <strong>AI Power Users</strong> quietly multiplies its problem-solving capacity.
+    </p>
+    <p>
+      An AI Power User is rarely the most senior technologist or the person who memorized the most
+      syntax. The differentiator is <strong>mindset and workflow discipline</strong>. Instead of
+      treating AI as an oracle that hands back a finished answer on prompt one, power users treat it
+      as a capability amplifier in an iterative dialogue:
+    </p>
+    <ul>
+      <li><strong>Context Framing:</strong> Supplying architectural invariants, constraints, business intent, and failure criteria up front.</li>
+      <li><strong>Hypothesis Expansion:</strong> Asking AI to propose three trade-off designs, stress-test assumptions, or surface edge cases before committing to implementation.</li>
+      <li><strong>Personal Workflow Automation:</strong> Turning repeated friction—PR summarization, log triage, meeting synthesis, test scaffolding—into durable reusable routines.</li>
+      <li><strong>Uncompromising Technical Judgment:</strong> Treating every machine output as a draft produced by a fast, tireless, occasionally overconfident junior collaborator.</li>
+    </ul>
+  </section>
+
+  <section id="systems-vs-vibe">
+    <h2>Systems Thinking vs. "Vibe Coding"</h2>
+    <p>
+      Intuitive, prompt-first generation—"vibe coding"—has dramatically lowered the cost of
+      prototyping and MVPs. Yet when teams apply an "Accept All" mentality to production software or
+      mission-critical operations without understanding the underlying system, velocity turns into
+      fragility. Empirical studies (GitClear, Stanford security research, and DORA) show that
+      unguarded AI generation correlates with higher code duplication, rising security gaps, and
+      increased delivery instability.
+    </p>
+
+    <div class="exhibit">
+      <div class="exhibit-header">
+        <div class="exhibit-label">Exhibit 1 · Individual Discipline Matrix</div>
+        <div class="exhibit-title">Unguided "Vibe Coding" vs. Systems-Informed AI Orchestration</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Unguided Vibe Coding (High Risk)</th>
+              <th>Systems-Informed AI Power User (Durable Leverage)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Starting Point</strong></td>
+              <td>Prompt straight to implementation; "code first, understand never."</td>
+              <td>Define system boundaries, module contracts, and failure modes first.</td>
+            </tr>
+            <tr>
+              <td><strong>Review Posture</strong></td>
+              <td>Skims output; clicks "Accept All" if the happy path runs.</td>
+              <td>Audits edge cases, security boundaries, coupling, and long-term maintainability.</td>
+            </tr>
+            <tr>
+              <td><strong>Best Fit</strong></td>
+              <td>Throwaway prototypes, UI explorations, one-off local scripts.</td>
+              <td>Production services, multi-team architectures, operational workflows.</td>
+            </tr>
+            <tr>
+              <td><strong>Debugging &amp; Debt</strong></td>
+              <td>"Debugging in the dark"; accelerating technical debt and 2.5&times; rework.</td>
+              <td>Root-cause analysis via feedback loops; high 30-day code survival rate.</td>
+            </tr>
+            <tr>
+              <td><strong>Skill Trajectory</strong></td>
+              <td>Gradual cognitive atrophy and loss of architectural intuition.</td>
+              <td>Compounding mastery—elevated from syntax typist to system designer.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout callout--navy">
+      <div class="callout-title">The Architectural Guardrail Rule</div>
+      <p style="margin: 0; font-size: 0.94rem;">
+        Use systems thinking to meticulously define <strong>boundaries, interfaces, and invariants</strong>.
+        Once contracts are crisp, AI can safely accelerate implementation <em>inside</em> those
+        boundaries without unleashing cascading cross-system side effects.
+      </p>
+    </div>
+  </section>
+
+  <section id="four-skills">
+    <h2>Four Core Meta-Skills for the AI Era</h2>
+    <p>
+      As AI absorbs routine drafting and boilerplate implementation, individual value shifts sharply
+      upward to four durable capabilities that leaders should explicitly cultivate in every role:
+    </p>
+    <div class="grid-2" style="margin-top: 20px;">
+      <div class="card">
+        <div class="card-meta">Skill 01</div>
+        <h3 style="margin-bottom: 8px;">Systems &amp; Architectural Thinking</h3>
+        <p style="font-size: 0.91rem;">
+          Seeing interconnectedness, feedback loops, time delays, and downstream ripple effects.
+          Applying SOLID, separation of concerns, high cohesion, and low coupling to keep AI-assisted
+          systems evolvable.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-meta">Skill 02</div>
+        <h3 style="margin-bottom: 8px;">Context &amp; Workflow Engineering</h3>
+        <p style="font-size: 0.91rem;">
+          Knowing what institutional context, constraints, examples, and verification criteria an AI
+          model needs—and codifying successful interactions into repeatable personal and team skills.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-meta">Skill 03</div>
+        <h3 style="margin-bottom: 8px;">Critical Evaluation &amp; Verification</h3>
+        <p style="font-size: 0.91rem;">
+          Spotting hallucinated APIs, silent logic flaws, security anti-patterns, and brittle
+          assumptions. Never delegating ownership of correctness to a probabilistic model.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-meta">Skill 04</div>
+        <h3 style="margin-bottom: 8px;">Agent Orchestration</h3>
+        <p style="font-size: 0.91rem;">
+          Decomposing ambiguous goals into verifiable work units, delegating bounded tasks to
+          specialized AI agents, and synthesizing outputs while keeping human judgment at the helm.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="focus-time">
+    <h2>Protecting Deep Focus Time</h2>
+    <p>
+      A surprising finding from developer productivity telemetry: high AI usage can still result in
+      flat delivery velocity when constant chat interactions fragment concentration. Every back-and-forth
+      prompt is a micro-interruption if poorly structured.
+    </p>
+    <p>
+      High-performing individuals and teams protect <strong>two-hour Focus Windows</strong>—uninterrupted
+      deep-work blocks where engineers pair AI tools with clear problem framing and fewer meeting
+      context switches. AI amplifies deep work; it cannot rescue a calendar shredded into 30-minute
+      fragments.
+    </p>
+  </section>
+
+  <section id="role-rebalancing">
+    <h2>Rebalancing Time by Role</h2>
+    <p>
+      Individual AI adoption is not complete when someone finishes tasks faster—it succeeds when the
+      recovered time shifts deliberately toward higher-leverage <em>Work</em> and{' '}
+      <em>Meta Work</em>. Seniority should progressively tilt a leader’s week toward redesigning the
+      system without severing them from real customers and real delivery.
+    </p>
+
+    <div class="exhibit">
+      <div class="exhibit-header">
+        <div class="exhibit-label">Exhibit 2 · Planning Framework</div>
+        <div class="exhibit-title">Directional Target Time Allocation Across Roles</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>Work</th>
+              <th>Work on Work</th>
+              <th>Meta Work</th>
+              <th>What Meta Work Looks Like</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Software Engineer</strong></td>
+              <td>65–75%</td>
+              <td>15–25%</td>
+              <td><span class="tag tag--meta">5–15%</span></td>
+              <td>Improving dev workflows, golden paths, CI/CD, AI test harnesses</td>
+            </tr>
+            <tr>
+              <td><strong>Product Manager</strong></td>
+              <td>45–60%</td>
+              <td>25–35%</td>
+              <td><span class="tag tag--meta">10–20%</span></td>
+              <td>Rethinking discovery, rapid customer prototyping, prioritization</td>
+            </tr>
+            <tr>
+              <td><strong>TPM</strong></td>
+              <td>40–55%</td>
+              <td>30–45%</td>
+              <td><span class="tag tag--meta">10–20%</span></td>
+              <td>Redesigning program operating models &amp; cross-team delivery flow</td>
+            </tr>
+            <tr>
+              <td><strong>Engineering Manager</strong></td>
+              <td>35–50%</td>
+              <td>30–45%</td>
+              <td><span class="tag tag--meta">15–20%</span></td>
+              <td>Building capability, coaching AI power users, improving team structure</td>
+            </tr>
+            <tr>
+              <td><strong>Director / VP</strong></td>
+              <td>25–40%</td>
+              <td>30–45%</td>
+              <td><span class="tag tag--meta">20–30%</span></td>
+              <td>Redesigning operating models, incentive architecture, platform bets</td>
+            </tr>
+            <tr>
+              <td><strong>CEO / Managing Partner</strong></td>
+              <td>20–35%</td>
+              <td>25–40%</td>
+              <td><span class="tag tag--meta">30–40%</span></td>
+              <td>Transforming how the company creates value &amp; reallocating capacity</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="exhibit-note">
+        Directional planning framework from <em>The Three Kinds of Work</em>. Model your own week interactively in the <a href={withBase('/toolkit/')}>Three Kinds of Work Simulator</a>.
+      </div>
+    </div>
+  </section>
+
+  <section id="tpm-week">
+    <h2>Exhibit: Rebuilding a TPM’s Week</h2>
+    <p>
+      Roles sitting at the center of organizational coordination—TPMs, project leads, and engineering
+      managers—experience the sharpest transformation when AI absorbs routine consolidation. The
+      manager’s job shifts from <em>coordinating activity</em> to <em>designing the system</em>.
+    </p>
+
+    <div class="grid-2">
+      <div class="card" style="border-top: 3px solid var(--coord-color);">
+        <div class="card-meta" style="color: var(--coord-color);">Today · Illustrative 40 Hours</div>
+        <h3 style="margin-bottom: 14px;">Coordination-Heavy Week</h3>
+        <ul style="font-size: 0.92rem; margin-bottom: 0;">
+          <li><strong>16 hrs</strong> — Program execution &amp; problem solving</li>
+          <li><strong>10 hrs</strong> — Manual status reporting &amp; executive decks</li>
+          <li><strong>8 hrs</strong> — Meetings &amp; status chasing</li>
+          <li><strong>2 hrs</strong> — Improving program processes (Meta Work)</li>
+          <li><strong>4 hrs</strong> — Other operational duties</li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-top: 3px solid var(--meta-color); background: var(--bg-tint-emerald);">
+        <div class="card-meta" style="color: var(--meta-color);">AI-Enabled · Illustrative 40 Hours</div>
+        <h3 style="margin-bottom: 14px;">System-Designer Week</h3>
+        <ul style="font-size: 0.92rem; margin-bottom: 0;">
+          <li><strong>18 hrs</strong> — Program execution &amp; hard dependency resolution</li>
+          <li><strong>4 hrs</strong> — Human oversight of AI-generated reporting</li>
+          <li><strong>6 hrs</strong> — High-leverage decision meetings</li>
+          <li><strong>8 hrs</strong> — Redesigning workflows &amp; operating model (<strong>4&times; Meta Work</strong>)</li>
+          <li><strong>4 hrs</strong> — Other operational duties</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</PillarLayout>

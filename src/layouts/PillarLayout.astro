@@ -1,0 +1,106 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { withBase } from '../lib/url';
+
+export interface TocItem {
+  id: string;
+  label: string;
+}
+
+interface NavLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  kicker: string;
+  headline: string;
+  lead: string;
+  readTime?: string;
+  pillarTag?: string;
+  toc: TocItem[];
+  prev?: NavLink;
+  next?: NavLink;
+}
+
+const {
+  title,
+  description,
+  kicker,
+  headline,
+  lead,
+  readTime = '10 min read',
+  pillarTag,
+  toc,
+  prev,
+  next,
+} = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="pillar-hero">
+    <div class="container">
+      <span class="kicker">{kicker}</span>
+      <h1 style="max-width: 24ch; margin-bottom: 18px;">{headline}</h1>
+      <p class="lead">{lead}</p>
+      <div class="pillar-meta-row">
+        <span>By <strong>Satya Gunampalli</strong> · G5InfoTech</span>
+        <span>&bull;</span>
+        <span>{readTime}</span>
+        {pillarTag && (
+          <>
+            <span>&bull;</span>
+            <span class="tag tag--azure">{pillarTag}</span>
+          </>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="pillar-grid">
+      <aside class="pillar-toc" aria-label="On this page">
+        <div class="toc-heading">On This Page</div>
+        <ul class="toc-list">
+          {toc.map((item) => (
+            <li>
+              <a href={`#${item.id}`}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+        <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border-hairline);">
+          <div class="toc-heading">Interactive Tools</div>
+          <a
+            href={withBase('/toolkit/')}
+            style="font-size: 0.84rem; font-weight: 600; color: var(--brand-navy); text-decoration: none;"
+          >
+            Open Executive Lab &rarr;
+          </a>
+        </div>
+      </aside>
+
+      <article class="pillar-body">
+        <slot />
+
+        {(prev || next) && (
+          <nav class="chapter-nav" aria-label="Framework progression">
+            {prev ? (
+              <a href={withBase(prev.href)} class="chapter-nav-card">
+                <span class="chapter-nav-dir">&larr; Previous Pillar</span>
+                <span class="chapter-nav-title">{prev.label}</span>
+              </a>
+            ) : <div />}
+            {next ? (
+              <a href={withBase(next.href)} class="chapter-nav-card chapter-nav-card--next">
+                <span class="chapter-nav-dir">Next Pillar &rarr;</span>
+                <span class="chapter-nav-title">{next.label}</span>
+              </a>
+            ) : <div />}
+          </nav>
+        )}
+      </article>
+    </div>
+  </div>
+</BaseLayout>

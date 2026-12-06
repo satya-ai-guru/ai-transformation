@@ -1,0 +1,281 @@
+---
+import PillarLayout from '../layouts/PillarLayout.astro';
+import { withBase } from '../lib/url';
+
+const toc = [
+  { id: 'adoption-theater', label: 'Escaping Adoption Theater' },
+  { id: 'three-layer-metrics', label: 'Three-Layer Metrics Architecture' },
+  { id: 'space-dora-ai', label: 'SPACE, DORA & Tension Metrics' },
+  { id: 'staged-maturity', label: '4-Stage Measurement Roadmap' },
+  { id: 'sei-platforms', label: 'Engineering Intelligence Platforms' },
+  { id: 'safety-charter', label: 'Psychological Safety Charter' },
+];
+---
+
+<PillarLayout
+  title="Measurement, Governance & Engineering Integrity"
+  description="The Three-Layer Metrics Architecture, SPACE and DORA frameworks, quality tension metrics (Defect Escape Rate, AI Revert %, Code Survival), and SEI platform comparison."
+  kicker="Pillar 05 · Measurement & Engineering Integrity"
+  headline="Measuring AI Impact Without Falling Into Adoption Theater or the Rework Trap"
+  lead="Lines of code and raw prompt volume reward motion, not value. Durable AI measurement separates leading adoption inputs from business outcomes—and protects long-term system integrity with hard quality guardrails."
+  readTime="11 min read"
+  pillarTag="Metrics & Integrity"
+  toc={toc}
+  prev={{ label: 'Context-Connected AI Agents as Teammates', href: '/agents/' }}
+  next={{ label: 'Case Studies & Field Evidence', href: '/case-studies/' }}
+>
+  <section id="adoption-theater">
+    <h2>Why Traditional Metrics Break in the AI Era</h2>
+    <p>
+      AI makes code and prose dramatically cheaper to generate. If leadership measures productivity
+      by lines of code written, pull requests opened, or daily AI prompt counts, teams will
+      rationally optimize for volume—triggering two predictable pathologies:
+    </p>
+    <ul>
+      <li>
+        <strong>Adoption Theater:</strong> Engineers keep AI tools open to satisfy usage targets
+        while doing real work manually, or accept superficial boilerplate suggestions without
+        meaningful integration.
+      </li>
+      <li>
+        <strong>The Rework Trap ("Fast Waste"):</strong> Coding speed increases while senior
+        engineers drown in code review, rework rises up to <strong>2.5&times;</strong>, and
+        delivery stability drops. Stanford research has observed environments where up to{' '}
+        <strong>40% of AI-assisted code is deleted or rewritten within 14 days</strong>.
+      </li>
+    </ul>
+
+    <blockquote class="pull-quote">
+      “The best metric systems do not just measure success. They define what success means—and make
+      gaming it harder than achieving it.”
+    </blockquote>
+  </section>
+
+  <section id="three-layer-metrics">
+    <h2>The Three-Layer Metrics Architecture</h2>
+    <p>
+      Resolving the classic tension between executive velocity expectations and engineering quality
+      standards starts with one architectural rule: <strong>explicitly subordinate AI adoption
+      metrics to leading indicators only</strong>. Never treat tool usage as a success KPI.
+    </p>
+
+    <div class="exhibit">
+      <div class="exhibit-header">
+        <div class="exhibit-label">Exhibit 1 · G5InfoTech Measurement Hierarchy</div>
+        <div class="exhibit-title">Three-Layer AI Metrics Framework</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Governance Purpose</th>
+              <th>Example Metrics</th>
+              <th>Primary Audience</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag tag--work">Layer 1 · Business Outcomes</span></td>
+              <td>Measure real value delivered to customers &amp; the business</td>
+              <td>Feature cycle time, cost per feature, decision velocity, incident rate</td>
+              <td>Board, CEO, CFO, VP Eng</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag--coord">Layer 2 · Engineering Health</span></td>
+              <td>Enforce non-negotiable quality &amp; sustainability guardrails</td>
+              <td>Defect Escape Rate, review rework %, AI Revert %, MTTR, DevEx / cognitive load</td>
+              <td>CTO, Principal Architects, Tech Leads</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag--azure">Layer 3 · AI Adoption (Input)</span></td>
+              <td>Track enablement leading indicators <em>only</em> (never incentivized)</td>
+              <td>Weekly active usage %, repeat rate (3/4 wks), AI-assisted PR %, workflow reuse</td>
+              <td>TPMs, AI Program Leads, Champions</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="space-dora-ai">
+    <h2>Integrating SPACE, DORA &amp; AI-Specific Tension Metrics</h2>
+    <p>
+      Top AI-native organizations combine three complementary lenses: <strong>SPACE</strong>{' '}
+      (Satisfaction, Performance, Activity, Collaboration, Efficiency), <strong>DORA</strong>{' '}
+      (Deployment Frequency, Lead Time for Changes, Change Failure Rate, Time to Restore Service),
+      and <strong>AI-era quality tension metrics</strong> that catch fast waste early.
+    </p>
+
+    <div class="exhibit">
+      <div class="exhibit-header">
+        <div class="exhibit-label">Exhibit 2 · AI-Era Quality Counterbalances</div>
+        <div class="exhibit-title">Essential Tension Metrics Every Engineering Leader Should Track</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Definition</th>
+              <th>Why It Matters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TrueThroughput / Weighted PRs</strong></td>
+              <td>Complexity-weighted change volume moving to production</td>
+              <td>Filters out low-complexity AI boilerplate churn from genuine feature delivery.</td>
+            </tr>
+            <tr>
+              <td><strong>Defect Escape Rate (DER)</strong></td>
+              <td>Production defects &divide; total defects found (target: catch &ge;90% pre-prod)</td>
+              <td>Measures whether QA and review pipelines remain resilient under AI speed.</td>
+            </tr>
+            <tr>
+              <td><strong>AI Revert Percentage</strong></td>
+              <td>(AI-generated lines reverted &divide; AI lines merged) &times; 100</td>
+              <td>Directly flags brittle AI patterns and unsafe logic regressions.</td>
+            </tr>
+            <tr>
+              <td><strong>30-Day Code Survival Rate</strong></td>
+              <td>% of AI-assisted code remaining intact after 30 days of refactoring</td>
+              <td>Separates durable architectural contributions from "fast waste."</td>
+            </tr>
+            <tr>
+              <td><strong>Flow Efficiency &amp; DevEx</strong></td>
+              <td>Active work time &divide; total cycle time + developer cognitive load pulse</td>
+              <td>Exposes when faster coding simply piles up in review queues or burns out seniors.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="staged-maturity">
+    <h2>A 4-Stage Measurement Maturity Roadmap</h2>
+    <p>Avoid metric overload on day one by phasing measurement depth as your program matures:</p>
+    <div class="grid-2" style="margin: 20px 0;">
+      <div class="card">
+        <div class="card-meta">Stage 1 · Months 0–6</div>
+        <h3 style="margin-bottom: 6px;">Experimentation &amp; Baseline</h3>
+        <p style="font-size: 0.9rem;">
+          Track aggregate weekly &amp; repeat adoption to ensure licenses aren’t collecting dust.
+          Capture clean pre-AI baselines for cycle time, defects, and DevEx.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-meta">Stage 2 · Months 6–12</div>
+        <h3 style="margin-bottom: 6px;">Controlled Pilots &amp; Guardrails</h3>
+        <p style="font-size: 0.9rem;">
+          Run matched A/B cohort trials (AI-enabled teams vs. control cohorts) across full delivery
+          cycles. Lock in quality floors (e.g., max defect variance, stable rework %).
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-meta">Stage 3 · Months 12–24</div>
+        <h3 style="margin-bottom: 6px;">Segmented Impact Analysis</h3>
+        <p style="font-size: 0.9rem;">
+          Segment DORA, Defect Escape Rate, and AI Revert % across cohorts and workflows to identify
+          high-leverage patterns vs. domains requiring stronger human review.
+        </p>
+      </div>
+      <div class="card" style="border-color: var(--meta-color); background: var(--bg-tint-emerald);">
+        <div class="card-meta" style="color: var(--meta-color);">Stage 4 · Months 24+</div>
+        <h3 style="margin-bottom: 6px;">Economic &amp; Platform Optimization</h3>
+        <p style="font-size: 0.9rem;">
+          Optimize license allocation, agent compute budgets, and R&amp;D capital efficiency based
+          on validated delivery value and sustained Meta-Work improvements.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sei-platforms">
+    <h2>Software Engineering Intelligence (SEI) Platform Landscape</h2>
+    <p>
+      Organizations scaling past 50–100 engineers often pair native Git/CI telemetry with a dedicated
+      Engineering Intelligence platform. Choose the tool aligned to your primary leadership need:
+    </p>
+
+    <div class="exhibit">
+      <div class="exhibit-header">
+        <div class="exhibit-label">Exhibit 3 · Market Comparison</div>
+        <div class="exhibit-title">Leading Platforms for Measuring AI Engineering Impact</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Primary Focus</th>
+              <th>Best For</th>
+              <th>Standout AI Capability</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>DX (GetDX)</strong></td>
+              <td>Developer Experience &amp; research-led Core 4</td>
+              <td>Holistic visibility from CXO to engineering managers</td>
+              <td>Point-of-work Experience Sampling paired with utilization &amp; TrueThroughput.</td>
+            </tr>
+            <tr>
+              <td><strong>Jellyfish</strong></td>
+              <td>Business Alignment &amp; DevFinOps</td>
+              <td>CFO/CTO capital allocation &amp; R&amp;D capitalization</td>
+              <td>Vendor-neutral multi-tool comparison (Copilot vs. Cursor vs. Claude).</td>
+            </tr>
+            <tr>
+              <td><strong>LinearB</strong></td>
+              <td>Workflow Automation &amp; Review Ops</td>
+              <td>Eliminating PR review drag and wait states</td>
+              <td>AI Insights across 24+ tools, automated review routing, and MCP querying.</td>
+            </tr>
+            <tr>
+              <td><strong>Waydev</strong></td>
+              <td>DORA &amp; Granular Delivery Telemetry</td>
+              <td>Delivery forecasting &amp; retrospective activity visibility</td>
+              <td>Predictability 2.0 forecasting &amp; low-performance masking detection.</td>
+            </tr>
+            <tr>
+              <td><strong>Appfire Flow</strong></td>
+              <td>Distributed Collaboration &amp; Sustainable Pace</td>
+              <td>Remote team health and coaching 1:1s</td>
+              <td>Work-habit analytics preventing high-burnout "contest cultures."</td>
+            </tr>
+            <tr>
+              <td><strong>Exceeds AI</strong></td>
+              <td>Code-Level Diff Mapping &amp; AI ROI</td>
+              <td>Separating AI-authored vs. human lines at the PR level</td>
+              <td>Commit-level AI Usage Diff Mapping to validate real code survival.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="safety-charter">
+    <h2>The Psychological Safety &amp; Telemetry Charter</h2>
+    <div class="callout callout--navy">
+      <div class="callout-title">Coach, Never Catch</div>
+      <p style="font-size: 0.94rem; margin-bottom: 10px;">
+        Measurement systems do not passively observe culture—they create it. Individual-level AI
+        tracking induces surveillance anxiety, kills honest experimentation, and produces gamed
+        dashboards.
+      </p>
+      <ul style="font-size: 0.92rem; margin-bottom: 0;">
+        <li><strong>Aggregate at team or department level</strong> for all executive scorecards.</li>
+        <li><strong>Remove AI tool usage rates from individual performance reviews</strong>—reward verified outcomes and smart, context-sensitive judgment instead.</li>
+        <li><strong>Publish transparent measurement definitions</strong> so every engineer knows exactly what is collected and why.</li>
+      </ul>
+    </div>
+    <p style="margin-top: 20px;">
+      See this exact measurement architecture in action in the{' '}
+      <a href={withBase('/case-studies/')}><strong>FinCore 150-Engineer Case Study</strong> &rarr;</a>
+    </p>
+  </section>
+</PillarLayout>

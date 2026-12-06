@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BOOK_PARTS } from '../data/book';
+import { withBase } from '../lib/url';
+---
+
+<BaseLayout
+  title="Book, Essays & Frameworks Library"
+  description="Engineering Intelligence: A Blueprint for 10x Developer Productivity in the Age of AI (17 chapters) plus flagship essays and case studies by Satya Gunampalli and G5InfoTech."
+>
+  <section class="pillar-hero">
+    <div class="container">
+      <span class="kicker">Publications · Satya Gunampalli · G5InfoTech</span>
+      <h1 style="max-width: 24ch; margin-bottom: 16px;">
+        Book, Executive Essays &amp; Research Library
+      </h1>
+      <p class="lead">
+        A curated catalog of Satya Gunampalli’s long-form essays, field case studies, and the full
+        six-part architecture of <em>Engineering Intelligence</em>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Flagship Essays & Briefings -->
+  <section class="section">
+    <div class="container">
+      <div style="margin-bottom: 28px;">
+        <span class="kicker">Core Monographs &amp; Field Playbooks</span>
+        <h2>Featured Executive Readings</h2>
+      </div>
+
+      <div class="grid-2">
+        <a href={withBase('/framework/')} class="card card--interactive">
+          <div class="card-meta">Organizational Design · Flagship Essay</div>
+          <div class="card-title">The Three Kinds of Work</div>
+          <p style="font-size: 0.92rem;">
+            Why AI’s biggest payoff won’t come from doing coordination faster—it will come from
+            absorbing <em>work on work</em> so leaders have the capacity to make <em>meta work</em>{' '}
+            everyone’s job.
+          </p>
+          <span class="card-link-hint">Read Framework &rarr;</span>
+        </a>
+
+        <a href={withBase('/teams/')} class="card card--interactive">
+          <div class="card-meta">Organizational Change · 90-Day Playbook</div>
+          <div class="card-title">How SMEs Can Turn AI Access into AI Advantage</div>
+          <p style="font-size: 0.92rem;">
+            Five ratio-scaled disciplines—Balanced Scorecard, Champion Network, Weekly Workflow
+            Challenge, Team Competition, and Productivity Pipeline—that close the adoption gap in
+            90 days.
+          </p>
+          <span class="card-link-hint">Read 90-Day Playbook &rarr;</span>
+        </a>
+
+        <a href={withBase('/agents/')} class="card card--interactive">
+          <div class="card-meta" style="color: var(--meta-color);">AI-Native Systems · Architecture Guide</div>
+          <div class="card-title">Context-Connected AI Agents as Digital Teammates</div>
+          <p style="font-size: 0.92rem;">
+            Moving beyond stateless chat copilots to specialized agents wired into live systems of
+            record that continuously refresh institutional memory under clear human accountability.
+          </p>
+          <span class="card-link-hint" style="color: var(--meta-color);">Explore Architecture &rarr;</span>
+        </a>
+
+        <a href={withBase('/case-studies/')} class="card card--interactive">
+          <div class="card-meta">Technology &amp; Operations · Case Study</div>
+          <div class="card-title">The Metrics That Matter (FinCore / G5InfoTech)</div>
+          <p style="font-size: 0.92rem;">
+            How a 150-engineer fintech resolved an executive-vs-architect standoff through an
+            8-week controlled pilot, Three-Layer Metrics, and a quality-protected Balanced Scorecard.
+          </p>
+          <span class="card-link-hint">Read Case Study &rarr;</span>
+        </a>
+
+        <a href={withBase('/individual/')} class="card card--interactive">
+          <div class="card-meta">Engineering Craft · Deep Dive</div>
+          <div class="card-title">Systems Thinking in the Age of Vibe Coding</div>
+          <p style="font-size: 0.92rem;">
+            Why intuitive AI generation makes systems thinking, architectural boundaries, and
+            critical verification more essential than ever—plus the 4 meta-skills of AI Power Users.
+          </p>
+          <span class="card-link-hint">Read Deep Dive &rarr;</span>
+        </a>
+
+        <a href={withBase('/measurement/')} class="card card--interactive">
+          <div class="card-meta">Telemetry &amp; DevEx · Research Synthesis</div>
+          <div class="card-title">Measuring AI’s Real Impact Across SPACE, DORA &amp; SEI Platforms</div>
+          <p style="font-size: 0.92rem;">
+            Escaping the Rework Trap with Defect Escape Rate, AI Revert %, 30-day Code Survival
+            Rate, and an objective buyer’s guide to DX, Jellyfish, LinearB, Waydev, Appfire Flow,
+            and Exceeds AI.
+          </p>
+          <span class="card-link-hint">Read Research Guide &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Book Showcase -->
+  <section class="section section--surface" id="book">
+    <div class="container">
+      <div style="max-width: 74ch; margin-bottom: 36px;">
+        <span class="kicker">Featured Book · 6 Parts · 17 Chapters</span>
+        <h2 style="margin-bottom: 12px;">
+          Engineering Intelligence: A Blueprint for 10x Developer Productivity in the Age of AI
+        </h2>
+        <p>
+          Software development is no longer a purely manual activity supported by static tools—it is
+          a collaborative system uniting human architectural judgment, internal developer platforms,
+          and intelligent agents. Below is the complete structural blueprint of the book.
+        </p>
+      </div>
+
+      <div class="grid-2" style="gap: 24px;">
+        {BOOK_PARTS.map((part) => (
+          <div class="card">
+            <div class="card-meta">{part.part}</div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.38rem; font-weight: 500; margin-bottom: 8px;">
+              {part.title}
+            </h3>
+            <p style="font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 16px;">
+              {part.summary}
+            </p>
+            <div style="border-top: 1px solid var(--border-hairline); padding-top: 14px; display: flex; flex-direction: column; gap: 10px;">
+              {part.chapters.map((ch) => (
+                <div>
+                  <div style="font-size: 0.89rem; font-weight: 700; color: var(--ink-primary);">
+                    <span style="font-family: var(--font-mono); color: var(--brand-azure-ink); margin-right: 6px;">
+                      Ch. {String(ch.number).padStart(2, '0')}
+                    </span>
+                    {ch.title}
+                  </div>
+                  <div style="font-size: 0.82rem; color: var(--ink-muted); margin-left: 44px;">
+                    {ch.focus}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- 8-Phase 10x Playbook Summary Callout -->
+      <div class="exhibit" style="margin-top: 36px;">
+        <div class="exhibit-header">
+          <div class="exhibit-label">Book Highlight · Chapter 15</div>
+          <div class="exhibit-title">The 8-Phase Compounding Playbook for AI-Native Engineering</div>
+        </div>
+        <div class="grid-4" style="gap: 14px;">
+          {[
+            ['Phase 1', 'Establish the Baseline', 'Instrument delivery flow, incidents, and friction before buying more tools.'],
+            ['Phase 2', 'AI-Assisted Dev', 'Target high-clarity wins: tests, boilerplate, debugging, and codebase search.'],
+            ['Phase 3', 'Cultivate Power Users', 'Identify early orchestrators and build peer communities of practice.'],
+            ['Phase 4', 'Embed in Workflows', 'Bring AI inside IDEs, PR reviews, CI/CD, and observability—not separate tabs.'],
+            ['Phase 5', 'Deploy Agents', 'Roll out specialized review, doc, incident, and coordination agents under oversight.'],
+            ['Phase 6', 'AI-Powered Platform', 'Standardize golden paths, RBAC, and the living organizational context layer.'],
+            ['Phase 7', 'Evolve Culture', 'Frame AI as capability amplification; reward outcomes and experimentation.'],
+            ['Phase 8', 'Optimize Continuously', 'Use Engineering Intelligence telemetry to compound small gains into 10x leverage.'],
+          ].map(([num, title, desc]) => (
+            <div style="background: var(--bg-canvas); border: 1px solid var(--border-hairline); border-radius: var(--radius-sm); padding: 14px;">
+              <div style="font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--brand-azure-ink); margin-bottom: 4px;">
+                {num}
+              </div>
+              <div style="font-weight: 700; font-size: 0.9rem; color: var(--ink-primary); margin-bottom: 4px;">
+                {title}
+              </div>
+              <p style="font-size: 0.82rem; color: var(--ink-muted); margin: 0;">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

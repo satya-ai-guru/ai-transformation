@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ExecutiveLab from '../components/tools/ExecutiveLab';
+import { withBase } from '../lib/url';
+---
+
+<BaseLayout
+  title="Interactive Executive Lab"
+  description="Self-serve AI transformation diagnostics: Readiness Scorecard, 90-Day SME Program Sizer, Three Kinds of Work Time-Mix Simulator, and AI Agent Teammate Blueprint Explorer."
+>
+  <section class="pillar-hero">
+    <div class="container">
+      <span class="kicker">G5InfoTech · Satya Gunampalli · Interactive Lab</span>
+      <h1 style="max-width: 24ch; margin-bottom: 16px;">
+        Executive Diagnostics &amp; Planning Workbenches
+      </h1>
+      <p class="lead">
+        Assess your operational readiness, size a 90-day champion network, diagnose your role’s
+        coordination trap, and inspect 10 context-connected AI agent teammates—privately in your
+        browser with zero sign-up required.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 40px;">
+    <div class="container">
+      <ExecutiveLab client:load />
+
+      <div
+        class="no-print"
+        style="margin-top: 48px; background: var(--bg-paper); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px;"
+      >
+        <div style="max-width: 64ch;">
+          <div class="kicker" style="margin-bottom: 6px;">Want a Tailored 15-Minute Gap Review?</div>
+          <h3 style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 500; margin-bottom: 6px;">
+            Turn Your Diagnostic Output into a 90-Day Executive Plan
+          </h3>
+          <p style="font-size: 0.94rem; color: var(--ink-muted); margin: 0;">
+            Satya Gunampalli and G5InfoTech partner with CEOs, COOs, CTOs, and VPs of Engineering at
+            50–500+ employee organizations to design adoption operating rhythms, balanced metrics,
+            and context-connected agent architectures.
+          </p>
+        </div>
+        <a href={withBase('/about/')} class="btn btn--primary">
+          Connect with Satya &amp; G5InfoTech &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

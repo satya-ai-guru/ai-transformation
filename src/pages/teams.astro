@@ -1,0 +1,380 @@
+---
+import PillarLayout from '../layouts/PillarLayout.astro';
+import { withBase } from '../lib/url';
+
+const toc = [
+  { id: 'why-training-fails', label: 'Why Training Campaigns Fail' },
+  { id: 'five-disciplines', label: 'The Five Disciplines' },
+  { id: 'scorecard', label: '1. Balanced Adoption Scorecard' },
+  { id: 'champions', label: '2. Peer Champion Network' },
+  { id: 'challenge', label: '3. Weekly Workflow Challenge' },
+  { id: 'competition', label: '4. Team Competition' },
+  { id: 'pipeline', label: '5. Productivity Pipeline' },
+  { id: 'roadmap-90', label: '90-Day Plan & Weekly Rhythm' },
+];
+---
+
+<PillarLayout
+  title="Team-Level AI Adoption Playbook"
+  description="The 5 disciplines, ratio-scaled champion network, 4-week workflow challenge, and 90-day operating rhythm that turn shallow AI access into durable team advantage."
+  kicker="Pillar 03 · Layer 2 — Team Operating System"
+  headline="Team-Level AI Adoption: Turning AI Access into Advantage in 90 Days"
+  lead="Training builds awareness; habits form only when teams solve their own real problems, learn from embedded peers, and run a visible weekly operating rhythm."
+  readTime="12 min read"
+  pillarTag="Layer 2 · Team Rhythm"
+  toc={toc}
+  prev={{ label: 'Individual AI Mastery & Systems Thinking', href: '/individual/' }}
+  next={{ label: 'Context-Connected AI Agents as Teammates', href: '/agents/' }}
+>
+  <section id="why-training-fails">
+    <div class="idea-brief">
+      <div class="idea-brief-header">Playbook Thesis</div>
+      <div class="idea-brief-grid">
+        <div class="idea-brief-item">
+          <h4>The Bottleneck</h4>
+          <p>
+            Licenses are bought and a kickoff workshop is held—yet adoption stalls around 60%
+            shallow usage. The bottleneck is behavioral change, not software access.
+          </p>
+        </div>
+        <div class="idea-brief-item">
+          <h4>The Structural Edge</h4>
+          <p>
+            Mid-market firms (50–500 employees) and focused business units can beat global
+            enterprises because short decision chains let one visible win shift a team’s habits in
+            a single week.
+          </p>
+        </div>
+        <div class="idea-brief-item">
+          <h4>The Operating Shift</h4>
+          <p>
+            Stop running AI as a learning campaign. Run it as a ratio-scaled operating transformation
+            with five mutually reinforcing disciplines and a 30-minute Friday leadership cadence.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <blockquote class="pull-quote">
+      “The goal is not that everyone has opened the AI tool. It is that more people return every
+      week, for increasingly valuable work.”
+    </blockquote>
+  </section>
+
+  <section id="five-disciplines">
+    <h2>Five Disciplines of Durable AI Adoption</h2>
+    <p>
+      All five disciplines reinforce one another and should run together from month one. Every element
+      scales by ratio rather than headcount—so the same operating system fits a 60-person advisory
+      firm and a 600-person enterprise division.
+    </p>
+
+    <div class="exhibit">
+      <div class="exhibit-header">
+        <div class="exhibit-label">Exhibit 1 · System Overview</div>
+        <div class="exhibit-title">The Five Disciplines at a Glance</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Discipline</th>
+              <th>Leadership Question Answered</th>
+              <th>Operational Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Adoption Scorecard</strong></td>
+              <td>Who is using AI, how deeply, and is repeat behavior rising?</td>
+              <td>Visibility and team-level accountability</td>
+            </tr>
+            <tr>
+              <td><strong>2. Champion Network</strong></td>
+              <td>Who helps colleagues change their real daily workflows?</td>
+              <td>Hands-on, local behavioral change</td>
+            </tr>
+            <tr>
+              <td><strong>3. Weekly Workflow Challenge</strong></td>
+              <td>How do we make AI a weekly habit, not a one-off event?</td>
+              <td>Repeat usage and expanding craft</td>
+            </tr>
+            <tr>
+              <td><strong>4. Team Competition</strong></td>
+              <td>How do we harness peer influence and leadership visibility?</td>
+              <td>Cross-department momentum</td>
+            </tr>
+            <tr>
+              <td><strong>5. Productivity Pipeline</strong></td>
+              <td>Is any of this producing verified business value?</td>
+              <td>Redesigned, measured, owned workflows</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="scorecard">
+    <h2>1. Build a Scorecard That Measures the Right Things</h2>
+    <p>
+      Counting logins or raw prompt volume invites gaming. Pair authorized admin telemetry with a
+      two-minute monthly pulse survey asking whether AI helped with meaningful work—and publish
+      results weekly, aggregated strictly by team.
+    </p>
+
+    <div class="exhibit">
+      <div class="exhibit-header">
+        <div class="exhibit-label">Exhibit 2 · Proposed 90-Day Targets</div>
+        <div class="exhibit-title">Balanced Team Adoption Scorecard</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Definition</th>
+              <th>90-Day Target</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Access Coverage</strong></td>
+              <td>Employees with approved enterprise access &divide; eligible employees</td>
+              <td><span class="tag tag--work">100%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Weekly Active Adoption</strong></td>
+              <td>Employees completing &ge;1 meaningful AI-assisted task in past 7 days</td>
+              <td><span class="tag tag--work">90%+</span></td>
+            </tr>
+            <tr>
+              <td><strong>Repeat Adoption</strong></td>
+              <td>Employees active in at least 3 of the last 4 weeks</td>
+              <td><span class="tag tag--azure">80%+</span></td>
+            </tr>
+            <tr>
+              <td><strong>Workflow Adoption</strong></td>
+              <td>Employees using at least one recurring, documented AI workflow</td>
+              <td><span class="tag tag--meta">75%+</span></td>
+            </tr>
+            <tr>
+              <td><strong>Productivity Evidence</strong></td>
+              <td>Workflows with validated time, quality, or cycle-time gains</td>
+              <td><span class="tag tag--meta">Rising weekly</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="exhibit-note">
+        <strong>Trust Guardrail:</strong> Report in aggregate only. Never inspect raw employee prompts or rank individuals by message count. In close-knit teams, surveillance kills authentic experimentation overnight.
+      </div>
+    </div>
+  </section>
+
+  <section id="champions">
+    <h2>2. Recruit Peer Champions, Not Trainers</h2>
+    <p>
+      No small central IT team can personally redesign every department’s daily habits. Embedded
+      peers can. Size the champion network strictly by ratio: <strong>1 champion per 15–20 employees</strong>
+      (~5%–7% of workforce), drawn across every function—operations, finance, sales, customer
+      service, and engineering—with <strong>2 formally protected hours per week</strong>.
+    </p>
+
+    <div class="grid-3" style="margin: 22px 0;">
+      <div class="card" style="border-top: 3px solid var(--brand-navy);">
+        <div class="card-meta">Monday · Find Friction</div>
+        <h3 style="margin-bottom: 8px;">Surface Real Pain</h3>
+        <p style="font-size: 0.91rem;">
+          Ask two colleagues which repetitive, draining task consumed the most time last week.
+        </p>
+      </div>
+      <div class="card" style="border-top: 3px solid var(--brand-azure);">
+        <div class="card-meta">Wednesday · Solve Live</div>
+        <h3 style="margin-bottom: 8px;">20–30 Min Hands-On Clinic</h3>
+        <p style="font-size: 0.91rem;">
+          Sit beside a colleague and redesign their actual task together using approved enterprise
+          tools.
+        </p>
+      </div>
+      <div class="card" style="border-top: 3px solid var(--meta-color);">
+        <div class="card-meta">Friday · Publish Reuse</div>
+        <h3 style="margin-bottom: 8px;">Document Once, Reuse Widely</h3>
+        <p style="font-size: 0.91rem;">
+          Publish instructions, verification steps, and measured benefits to the shared workflow
+          library so no team solves the same problem twice.
+        </p>
+      </div>
+    </div>
+
+    <p style="font-size: 0.94rem; color: var(--ink-muted);">
+      <strong>Weekly Champion Benchmarks:</strong> 90%+ champions active · 10%–15% of workforce
+      helped directly each week · ~1 reusable workflow published per champion · judge champions on
+      colleague repeat adoption, never session headcount.
+    </p>
+  </section>
+
+  <section id="challenge">
+    <h2>3. Replace Generic Training with a Weekly Workflow Challenge</h2>
+    <p>
+      People build lasting fluency by solving a real problem on their own desk. Run a repeating
+      four-week <strong>"AI Workflow of the Week"</strong> cycle with a lightweight five-question
+      submission (task chosen, old method, approved tool, verification method, and measured change)—and
+      openly welcome failed experiments so the organization learns what not to repeat.
+    </p>
+
+    <div class="grid-4" style="margin: 22px 0;">
+      <div class="card">
+        <div class="card-meta">Week 1</div>
+        <h3 style="margin-bottom: 6px;">Create</h3>
+        <p style="font-size: 0.88rem;">Draft or improve a document, proposal, test script, or code module.</p>
+      </div>
+      <div class="card">
+        <div class="card-meta">Week 2</div>
+        <h3 style="margin-bottom: 6px;">Analyze</h3>
+        <p style="font-size: 0.88rem;">Synthesize a dataset, customer escalation, document set, or program risk.</p>
+      </div>
+      <div class="card">
+        <div class="card-meta">Week 3</div>
+        <h3 style="margin-bottom: 6px;">Automate</h3>
+        <p style="font-size: 0.88rem;">Eliminate a repetitive multi-step handoff using approved integrations.</p>
+      </div>
+      <div class="card" style="border-color: var(--meta-color); background: var(--bg-tint-emerald);">
+        <div class="card-meta" style="color: var(--meta-color);">Week 4</div>
+        <h3 style="margin-bottom: 6px;">Reuse</h3>
+        <p style="font-size: 0.88rem;">Package the winning solution into a shared template, skill, or approved agent.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="competition">
+    <h2>4. Make Adoption a Team Sport</h2>
+    <p>
+      Friendly cross-department competition paired with monthly 5-minute live demos converts private
+      tinkering into public momentum—especially when senior executives demo their own workflows
+      (including what failed). Prevent a popularity contest by scoring every team on the same
+      <strong>Balanced Team Index</strong> and celebrating <em>most improved</em> teams:
+    </p>
+    <ul>
+      <li><strong>30%</strong> — Weekly active adoption</li>
+      <li><strong>25%</strong> — Repeat usage (active 3 of last 4 weeks)</li>
+      <li><strong>25%</strong> — Reusable workflows adopted <em>outside</em> the originating team</li>
+      <li><strong>20%</strong> — Validated productivity or quality improvement</li>
+    </ul>
+  </section>
+
+  <section id="pipeline">
+    <h2>5. Convert Adoption into Measured Productivity</h2>
+    <p>
+      Adoption is only the entry ticket. Ask each department head to name five high-value workflows
+      and move each candidate through a disciplined five-step pipeline:
+      <strong>Baseline &rarr; Redesign &rarr; 2-Week Pilot &rarr; Validate (Speed + Quality/Security) &rarr; Scale with Assigned Owner</strong>.
+    </p>
+
+    <div class="exhibit">
+      <div class="exhibit-header">
+        <div class="exhibit-label">Exhibit 3 · Cross-Functional Value Map</div>
+        <div class="exhibit-title">Where Teams Typically Capture Immediate, Verifiable Value</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Function</th>
+              <th>Workflow to Redesign</th>
+              <th>Success Measure</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Program / Project Mgmt</strong></td>
+              <td>Meeting notes &rarr; actions &rarr; risks &rarr; executive summary</td>
+              <td>Report prep time (e.g., 4 hrs &rarr; 1.5 hrs = ~130 hrs/yr per manager)</td>
+            </tr>
+            <tr>
+              <td><strong>Software Engineering</strong></td>
+              <td>Requirements &rarr; code &rarr; tests &rarr; pre-review guardrails</td>
+              <td>PR cycle time, defect rate, 30-day code survival</td>
+            </tr>
+            <tr>
+              <td><strong>IT / Operations / SRE</strong></td>
+              <td>Alerts &rarr; log correlation &rarr; root-cause analysis draft</td>
+              <td>Mean Time to Restore (MTTR), RCA completeness</td>
+            </tr>
+            <tr>
+              <td><strong>Finance &amp; Analytics</strong></td>
+              <td>Business question &rarr; query &rarr; variance commentary</td>
+              <td>Time to validated decision insight</td>
+            </tr>
+            <tr>
+              <td><strong>Sales &amp; Customer Service</strong></td>
+              <td>Customer inquiry &rarr; account research &rarr; tailored response</td>
+              <td>Response time, win rate, CSAT</td>
+            </tr>
+            <tr>
+              <td><strong>Executive Leadership</strong></td>
+              <td>Distributed updates &rarr; consolidated risks &amp; decisions</td>
+              <td>Prep time, decision latency</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap-90">
+    <h2>The 90-Day Execution Plan &amp; Weekly Leadership Rhythm</h2>
+    <div class="grid-2" style="margin: 22px 0;">
+      <div class="card">
+        <div class="card-meta">Days 1–14 · Foundation</div>
+        <h3 style="margin-bottom: 6px;">Establish Baseline &amp; Guardrails</h3>
+        <p style="font-size: 0.9rem;">
+          Baseline team adoption, publish privacy &amp; data rules, recruit champions (1:15–20),
+          identify top workflow opportunities (~1 per 10 employees), and launch the aggregate
+          scorecard.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-meta">Days 15–30 · Activate</div>
+        <h3 style="margin-bottom: 6px;">Launch Cadence &amp; Clinics</h3>
+        <p style="font-size: 0.9rem;">
+          Start weekly workflow challenges, kick off champion clinics, publish the first shared
+          workflows, begin friendly team competition, and clear access blockers for inactive users.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-meta">Days 31–60 · Habit Formation</div>
+        <h3 style="margin-bottom: 6px;">Drive Repeat Behavior</h3>
+        <p style="font-size: 0.9rem;">
+          Coach teams with weak repeat usage, spread proven workflows across departments, showcase
+          wins in leadership demos, validate pilot quality, and retire low-value rituals.
+        </p>
+      </div>
+      <div class="card" style="border-color: var(--meta-color); background: var(--bg-tint-emerald);">
+        <div class="card-meta" style="color: var(--meta-color);">Days 61–90 · Scale</div>
+        <h3 style="margin-bottom: 6px;">Institutionalize &amp; Assign Owners</h3>
+        <p style="font-size: 0.9rem;">
+          Surpass 90% meaningful weekly adoption, assign permanent workflow owners, report verified
+          redeployed capacity, and graduate top workflows into context-connected AI agents.
+        </p>
+      </div>
+    </div>
+
+    <div class="callout callout--navy">
+      <div class="callout-title">The 30-Minute Friday Leadership Review (4 Disciplined Questions)</div>
+      <ol style="margin: 8px 0 0; padding-left: 20px; font-size: 0.93rem;">
+        <li>Is meaningful weekly and repeat adoption increasing?</li>
+        <li>Which specific teams are stalling—and what is their concrete workflow blocker?</li>
+        <li>Which workflows are producing validated, cross-team reused value?</li>
+        <li>What <strong>single barrier</strong> should leadership remove next week?</li>
+      </ol>
+    </div>
+
+    <p style="margin-top: 20px;">
+      Want to calculate exact champion headcount, weekly activation pace, and annual released
+      manager capacity for your company? Open the{' '}
+      <a href={withBase('/toolkit/')}><strong>SME 90-Day Program Sizer</strong></a> in the Executive
+      Lab.
+    </p>
+  </section>
+</PillarLayout>

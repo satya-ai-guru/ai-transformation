@@ -1,0 +1,281 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ThreeLayerArchitecture from '../components/diagrams/ThreeLayerArchitecture.astro';
+import { withBase } from '../lib/url';
+---
+
+<BaseLayout
+  title="Executive Playbooks & Frameworks"
+  description="Turning AI access into durable organizational advantage: individual AI mastery, team operating rhythms, and context-connected AI agent teammates — by Satya Gunampalli and G5InfoTech."
+>
+  <!-- Editorial Hero -->
+  <section class="section" style="padding: 68px 0 56px; background: linear-gradient(180deg, #ffffff 0%, var(--bg-canvas) 100%); border-bottom: 1px solid var(--border-hairline);">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.75fr); gap: 48px; align-items: center;" class="hero-grid">
+        <div>
+          <span class="kicker">Satya Gunampalli · G5InfoTech · AI Transformation</span>
+          <h1 style="margin-bottom: 20px;">
+            Most organizations have bought AI tools. Few have redesigned how work gets done.
+          </h1>
+          <p class="lead" style="margin-bottom: 14px;">
+            AI’s biggest payoff will not come from drafting status decks faster. It will come from
+            building three compounding layers of organizational capability—<strong>AI Power Users</strong>,
+            <strong>disciplined team rhythms</strong>, and <strong>context-connected AI agent teammates</strong>—and
+            reinvesting the freed capacity into redesigning the system itself.
+          </p>
+          <p style="font-size: 0.96rem; color: var(--ink-muted); max-width: 60ch;">
+            Pragmatic thought leadership, operating frameworks, and self-serve executive diagnostics
+            grounded in 30+ years of enterprise infrastructure, SRE, and technical program leadership.
+          </p>
+          <div class="btn-group">
+            <a href={withBase('/framework/')} class="btn btn--primary">
+              Explore the Transformation Framework &rarr;
+            </a>
+            <a href={withBase('/toolkit/')} class="btn btn--secondary">
+              Run 3-Minute AI Readiness Diagnostic
+            </a>
+          </div>
+        </div>
+
+        <aside style="background: var(--bg-paper); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-md);">
+          <div style="display: flex; align-items: center; gap: 12px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--border-hairline);">
+            <img src={withBase('/images/g5infotech-logo.png')} alt="G5 InfoTech" style="height: 36px; width: auto;" />
+            <div>
+              <div style="font-family: var(--font-serif); font-weight: 600; font-size: 1rem; color: var(--ink-primary);">Executive Briefings</div>
+              <div style="font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted);">G5InfoTech Advisory Practice</div>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <a href={withBase('/framework/')} style="text-decoration: none; display: block; padding-bottom: 12px; border-bottom: 1px solid var(--border-hairline);">
+              <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--brand-azure-ink); font-weight: 700; text-transform: uppercase;">Flagship Essay</div>
+              <div style="font-family: var(--font-serif); font-size: 1.06rem; color: var(--ink-primary); font-weight: 500;">The Three Kinds of Work &amp; Breaking the Coordination Trap &rarr;</div>
+            </a>
+            <a href={withBase('/teams/')} style="text-decoration: none; display: block; padding-bottom: 12px; border-bottom: 1px solid var(--border-hairline);">
+              <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--brand-azure-ink); font-weight: 700; text-transform: uppercase;">90-Day SME Playbook</div>
+              <div style="font-family: var(--font-serif); font-size: 1.06rem; color: var(--ink-primary); font-weight: 500;">How Organizations Turn AI Access into Durable Advantage &rarr;</div>
+            </a>
+            <a href={withBase('/agents/')} style="text-decoration: none; display: block;">
+              <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--meta-color); font-weight: 700; text-transform: uppercase;">AI-Native Frontier</div>
+              <div style="font-family: var(--font-serif); font-size: 1.06rem; color: var(--ink-primary); font-weight: 500;">Context-Connected AI Agents as Digital Teammates &rarr;</div>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Empirical Evidence Strip -->
+  <section class="section--tight" style="border-bottom: 1px solid var(--border-hairline);">
+    <div class="container">
+      <div class="grid-4">
+        <div class="stat-card">
+          <div class="stat-value">58–63%</div>
+          <div class="stat-label">Time Lost to "Work on Work"</div>
+          <div class="stat-sub">Knowledge workers spend most of their week chasing status and coordinating instead of creating value.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">~60%</div>
+          <div class="stat-label">Shallow License Usage</div>
+          <div class="stat-sub">Most SMEs issue AI tools, yet usage stays episodic because adoption is run as training, not operating change.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">−22%</div>
+          <div class="stat-label">Verified Cycle-Time Drop</div>
+          <div class="stat-sub">FinCore case study outcome when velocity targets were paired with strict defect guardrails and zero usage quotas.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color: var(--meta-color);">4&times;</div>
+          <div class="stat-label">Meta-Work Dividend</div>
+          <div class="stat-sub">When context-connected agents absorb reporting, leaders reinvest freed hours into system redesign.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three Compounding Layers Architecture -->
+  <section class="section">
+    <div class="container">
+      <div style="max-width: 72ch; margin-bottom: 24px;">
+        <span class="kicker">The Unifying Architecture</span>
+        <h2 style="margin-bottom: 12px;">How Durable AI Capabilities Compound Across an Organization</h2>
+        <p>
+          Buying individual licenses without a team operating system produces isolated enthusiasts.
+          Deploying autonomous agents without living organizational context and quality guardrails
+          produces faster technical debt. Lasting transformation connects all three layers on top of
+          a balanced measurement and governance foundation.
+        </p>
+      </div>
+
+      <ThreeLayerArchitecture />
+    </div>
+  </section>
+
+  <!-- Five Core Pillars Grid -->
+  <section class="section section--surface">
+    <div class="container">
+      <div style="max-width: 68ch; margin-bottom: 36px;">
+        <span class="kicker">Core Frameworks</span>
+        <h2 style="margin-bottom: 10px;">Navigate Every Layer of AI Transformation</h2>
+        <p>
+          Each pillar synthesizes original field frameworks, empirical benchmarks, and executable
+          playbooks for executives, engineering leaders, and technical program managers.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <a href={withBase('/framework/')} class="card card--interactive">
+          <div class="card-meta">Pillar 01 · Organizational Design</div>
+          <div class="card-title">The Three Kinds of Work &amp; Operating Redesign</div>
+          <p style="font-size: 0.92rem;">
+            Diagnose the coordination trap, apply useful subtraction before automation, govern data
+            privacy and shadow AI, and frame CFO-ready capacity economics.
+          </p>
+          <span class="card-link-hint">Read Organizational Thesis &rarr;</span>
+        </a>
+
+        <a href={withBase('/individual/')} class="card card--interactive">
+          <div class="card-meta">Pillar 02 · Individual Mastery</div>
+          <div class="card-title">AI Power Users &amp; Systems Thinking</div>
+          <p style="font-size: 0.92rem;">
+            Move individuals from passive prompts and reckless "vibe coding" to disciplined AI
+            orchestration, verification habits, deep-focus protection, and role rebalancing.
+          </p>
+          <span class="card-link-hint">Explore Individual Mastery &rarr;</span>
+        </a>
+
+        <a href={withBase('/teams/')} class="card card--interactive">
+          <div class="card-meta">Pillar 03 · Team Operating System</div>
+          <div class="card-title">The 90-Day Playbook &amp; Five Disciplines</div>
+          <p style="font-size: 0.92rem;">
+            Scale adoption from 60% to 90%+ meaningful weekly usage through embedded peer champions
+            (1:15–20), weekly workflow challenges, balanced scorecards, and a Mon–Fri cadence.
+          </p>
+          <span class="card-link-hint">Open 90-Day Playbook &rarr;</span>
+        </a>
+
+        <a href={withBase('/agents/')} class="card card--interactive" style="border-color: rgba(4, 120, 87, 0.32);">
+          <div class="card-meta" style="color: var(--meta-color);">Pillar 04 · AI-Native Frontier</div>
+          <div class="card-title">Context-Connected AI Agents as Teammates</div>
+          <p style="font-size: 0.92rem;">
+            Move beyond stateless copilots. Connect agents to live systems of record so they
+            continuously update organizational memory, absorb coordination, and operate under clear
+            human accountability.
+          </p>
+          <span class="card-link-hint" style="color: var(--meta-color);">Explore Agent Architecture &rarr;</span>
+        </a>
+
+        <a href={withBase('/measurement/')} class="card card--interactive">
+          <div class="card-meta">Pillar 05 · Measurement &amp; Integrity</div>
+          <div class="card-title">Three-Layer Metrics Without Adoption Theater</div>
+          <p style="font-size: 0.92rem;">
+            Unite executive ROI with engineering integrity using SPACE, DORA, Defect Escape Rate,
+            AI Revert %, Code Survival Rate, and an objective comparison of 6 SEI platforms.
+          </p>
+          <span class="card-link-hint">Inspect Metrics Stack &rarr;</span>
+        </a>
+
+        <a href={withBase('/case-studies/')} class="card card--interactive">
+          <div class="card-meta">Pillar 06 · Field Evidence</div>
+          <div class="card-title">The Metrics That Matter: FinCore Case Study</div>
+          <p style="font-size: 0.92rem;">
+            How a 150-engineer fintech resolved an executive-vs-architect standoff with an 8-week
+            controlled pilot, unlocking 22% faster delivery and $2.3M in productivity value.
+          </p>
+          <span class="card-link-hint">Read Full Case Study &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Executive Lab Highlight -->
+  <section class="section">
+    <div class="container">
+      <div style="background: var(--brand-navy-deep); color: #ffffff; border-radius: var(--radius-lg); padding: 48px 42px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 36px; align-items: center;" class="hero-grid">
+        <div>
+          <span class="kicker" style="color: #7dd3fc;">Interactive Executive Lab</span>
+          <h2 style="color: #ffffff; margin-bottom: 14px;">
+            Diagnose Your Readiness Before You Launch Another Initiative
+          </h2>
+          <p style="color: rgba(248,250,252,0.84); margin-bottom: 24px;">
+            Use four browser-based executive workbenches—built directly from G5InfoTech’s advisory
+            frameworks—to benchmark operational readiness, size a 90-day champion network, rebalance
+            leadership time, and map your first context-connected AI teammates.
+          </p>
+          <div class="btn-group" style="margin-top: 0;">
+            <a href={withBase('/toolkit/')} class="btn btn--azure">
+              Launch Executive Lab &rarr;
+            </a>
+            <a href={withBase('/about/')} class="btn btn--ghost-light">
+              Work With Satya &amp; G5InfoTech
+            </a>
+          </div>
+        </div>
+
+        <div style="display: grid; gap: 12px;">
+          <div style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: var(--radius-sm); padding: 14px 16px;">
+            <div style="font-family: var(--font-mono); font-size: 0.72rem; color: #7dd3fc; font-weight: 700;">01 · SELF-ASSESSMENT</div>
+            <div style="font-weight: 600; color: #ffffff;">AI Readiness Diagnostic Scorecard (Level 1–5 + Printable Brief)</div>
+          </div>
+          <div style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: var(--radius-sm); padding: 14px 16px;">
+            <div style="font-family: var(--font-mono); font-size: 0.72rem; color: #7dd3fc; font-weight: 700;">02 · RATIO PLANNER</div>
+            <div style="font-weight: 600; color: #ffffff;">90-Day SME Program Sizer &amp; CFO Capacity Model</div>
+          </div>
+          <div style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: var(--radius-sm); padding: 14px 16px;">
+            <div style="font-family: var(--font-mono); font-size: 0.72rem; color: #7dd3fc; font-weight: 700;">03 · ROLE SIMULATOR</div>
+            <div style="font-weight: 600; color: #ffffff;">Three Kinds of Work Time-Mix Diagnostic (SWE to CEO)</div>
+          </div>
+          <div style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: var(--radius-sm); padding: 14px 16px;">
+            <div style="font-family: var(--font-mono); font-size: 0.72rem; color: #7dd3fc; font-weight: 700;">04 · AGENT CATALOG</div>
+            <div style="font-weight: 600; color: #ffffff;">10 Context-Connected AI Agent Teammate Blueprints</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Book & Author Preview -->
+  <section class="section section--surface">
+    <div class="container">
+      <div class="grid-2" style="align-items: center; gap: 42px;">
+        <div>
+          <span class="kicker">Featured Book &amp; Publications</span>
+          <h2 style="margin-bottom: 14px;">Engineering Intelligence: A Blueprint for 10x Developer Productivity in the Age of AI</h2>
+          <p>
+            Drawing on three decades of enterprise infrastructure, reliability engineering, cloud
+            transformation, and technical program leadership, Satya Gunampalli lays out a six-part,
+            17-chapter blueprint connecting developer experience, internal platforms, AI engineering
+            agents, and cultural change.
+          </p>
+          <div class="btn-group">
+            <a href={withBase('/library/')} class="btn btn--primary">Browse Book &amp; Full Essays &rarr;</a>
+            <a href={withBase('/about/')} class="btn btn--secondary">About Satya Gunampalli</a>
+          </div>
+        </div>
+
+        <div class="card" style="background: var(--bg-canvas);">
+          <div class="card-meta">Six-Part Structure</div>
+          <ol style="margin: 0; padding-left: 20px; font-size: 0.93rem;">
+            <li style="margin-bottom: 8px;"><strong>Understanding Developer Productivity</strong> — Escaping activity metrics</li>
+            <li style="margin-bottom: 8px;"><strong>The Developer Experience System</strong> — Friction mapping &amp; Internal Platforms</li>
+            <li style="margin-bottom: 8px;"><strong>AI &amp; New Engineering Intelligence</strong> — From copilots to agents &amp; power users</li>
+            <li style="margin-bottom: 8px;"><strong>Measuring AI-Driven Productivity</strong> — Observable telemetry &amp; guardrails</li>
+            <li style="margin-bottom: 8px;"><strong>Driving Organizational Adoption</strong> — Why programs fail &amp; leading change</li>
+            <li><strong>Building the AI-Native Organization</strong> — The 8-phase compounding playbook</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr !important;
+      padding: 0 !important;
+    }
+    section > .container > .hero-grid[style*="padding: 48px"] {
+      padding: 28px 22px !important;
+    }
+  }
+</style>
