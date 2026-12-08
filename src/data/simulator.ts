@@ -1,3 +1,9 @@
+export interface WorkMix {
+  workPct: number;
+  coordPct: number;
+  metaPct: number;
+}
+
 export interface OrgProfile {
   id: 'midmarket' | 'growth' | 'enterprise';
   name: string;
@@ -7,6 +13,8 @@ export interface OrgProfile {
   annualPayrollM: number;
   aiBudgetM: number;
   tagline: string;
+  startingChallenge: string;
+  baselineMix: WorkMix;
 }
 
 export interface DecisionDelta {
@@ -39,9 +47,14 @@ export interface DecisionOption {
 export interface SimLevel {
   level: number;
   code: string;
+  shortName: string;
   stageName: string;
   quarter: string;
   themeColor: string;
+  stateSummary: string;
+  whyTeamsStall: string;
+  workMixShiftFocus: string;
+  unlockGoal: string;
   headline: string;
   situation: string;
   stakeholderQuote: {
@@ -53,7 +66,7 @@ export interface SimLevel {
   humanTasks: string[];
   agentRoleTitle: string;
   agentTasks: string[];
-  swarmTopology: string[]; // visual nodes showing how humans & agents connect at this stage
+  swarmTopology: string[];
   options: DecisionOption[];
 }
 
@@ -67,6 +80,8 @@ export const ORG_PROFILES: OrgProfile[] = [
     annualPayrollM: 28,
     aiBudgetM: 0.9,
     tagline: 'Short decision chains, high agility, zero appetite for wasted license spend.',
+    startingChallenge: 'Coordination is already taking 53% of the week; one visible 90-day win can transform habits company-wide.',
+    baselineMix: { workPct: 40, coordPct: 53, metaPct: 7 },
   },
   {
     id: 'growth',
@@ -77,6 +92,8 @@ export const ORG_PROFILES: OrgProfile[] = [
     annualPayrollM: 96,
     aiBudgetM: 3.4,
     tagline: 'Scaling fast—coordination overhead is exploding and architects fear AI rework.',
+    startingChallenge: 'Cross-team dependencies pushed Work on Work to 59%; executive speed mandates clash with architectural integrity.',
+    baselineMix: { workPct: 35, coordPct: 59, metaPct: 6 },
   },
   {
     id: 'enterprise',
@@ -87,33 +104,44 @@ export const ORG_PROFILES: OrgProfile[] = [
     annualPayrollM: 240,
     aiBudgetM: 8.5,
     tagline: 'Complex legacy systems, strict compliance, and massive $18M+ annual ROI upside.',
+    startingChallenge: 'Bureaucracy and status reporting consume 63% of capacity; requires a Golden Path LLM Gateway and 10% Champion Rule.',
+    baselineMix: { workPct: 31, coordPct: 63, metaPct: 6 },
   },
 ];
 
 export const SIM_LEVELS: SimLevel[] = [
   {
     level: 1,
-    code: 'STAGE 01',
+    code: 'STATE 01',
+    shortName: 'Individual Advantage',
     stageName: 'Individual Productivity → The Human Advantage',
     quarter: 'Quarter 1 · Days 1–30',
     themeColor: '#184070',
+    stateSummary:
+      'In State 01, the company has issued AI seats, yet most staff use AI like an occasional search engine while a handful of enthusiasts experiment informally. Output volume rises, but without shared standards, quality variance widens and shadow AI creeps in.',
+    whyTeamsStall:
+      'Leaders mistake tool access or prompt quotas for transformation—rewarding raw activity instead of taste, problem clarity, and verification.',
+    workMixShiftFocus:
+      'Clear shadow-AI friction and sharpen problem framing so individuals reclaim the first ~6–8% of wasted coordination overhead into value creation and early Meta Work.',
+    unlockGoal:
+      'Establish safe zero-retention sandboxes, psychological safety (aggregate telemetry only), and higher human thinking standards.',
     headline: 'The AI Productivity Paradox Hits Your Floor',
     situation:
-      'You rolled out enterprise AI licenses 60 days ago. Usage stalled at 58% shallow prompting, coordination consumes 61% of the week, and two engineers just shipped unreviewed “vibe-coded” features that broke staging. Meanwhile, 10% of staff are quietly pasting proprietary docs into personal consumer accounts.',
+      'You rolled out enterprise AI licenses 60 days ago. Usage stalled at 58% shallow prompting, manual coordination consumes over half the week, and two engineers just shipped unreviewed “vibe-coded” features that broke staging. Meanwhile, 10% of staff are quietly pasting proprietary docs into personal consumer accounts.',
     stakeholderQuote: {
       speaker: 'Marcus Vance',
       role: 'VP of Engineering',
       quote:
         '“We’re paying for seats across the org—why not mandate 50% AI-generated code and put weekly prompt counts on every manager’s dashboard?”',
     },
-    humanRoleTitle: 'What Humans Do (Stage 1)',
+    humanRoleTitle: 'What Humans Do (State 01)',
     humanTasks: [
       'Shift from task producer to Intelligence Director',
       'Decompose ambiguous problems clearly before prompting',
       'Practice Taste & Adversarial Self-Critique on AI drafts',
       'Verify truth independently—never equate polish with correctness',
     ],
-    agentRoleTitle: 'What AI Agents Do (Stage 1)',
+    agentRoleTitle: 'What AI Agents Do (State 01)',
     agentTasks: [
       'Stateless chat & IDE autocomplete inside single files',
       'Draft boilerplate code, test stubs & first-pass memos',
@@ -170,9 +198,9 @@ export const SIM_LEVELS: SimLevel[] = [
           qualityDelta: 3,
           trustDelta: -6,
           adoptionDelta: -14,
-          workDelta: 0,
+          workDelta: -1,
           coordDelta: 3,
-          metaDelta: -3,
+          metaDelta: -2,
           roiBoostPct: -10,
         },
       },
@@ -198,8 +226,8 @@ export const SIM_LEVELS: SimLevel[] = [
           trustDelta: 14,
           adoptionDelta: 14,
           workDelta: 5,
-          coordDelta: -7,
-          metaDelta: 2,
+          coordDelta: -8,
+          metaDelta: 3,
           roiBoostPct: 55,
         },
       },
@@ -207,27 +235,36 @@ export const SIM_LEVELS: SimLevel[] = [
   },
   {
     level: 2,
-    code: 'STAGE 02',
+    code: 'STATE 02',
+    shortName: 'AI-Powered Teams',
     stageName: 'Isolated Power Users → AI-Powered Teams',
     quarter: 'Quarter 2 · Days 31–90',
     themeColor: '#006c99',
+    stateSummary:
+      'In State 02, individual breakthroughs must become repeatable team operating habits. Instead of isolated power users, squads share reusable workflows, peer champions coach colleagues live, and unnecessary coordination meetings are subtracted before automation.',
+    whyTeamsStall:
+      'Organizations run passive training webinars instead of operating-model change, leaving adoption stuck near ~60% while executives and architects argue over metrics.',
+    workMixShiftFocus:
+      'A Shopify-style Subtraction Sprint plus peer-shared AI workflows slashes recurring status overhead (−11% Coord), shifting meaningful capacity into Value Creation (+6%) and Meta Work (+5%).',
+    unlockGoal:
+      'Reach 85–90%+ repeat team adoption backed by matched controlled pilot data and embedded Peer Champions (1 per 15–20 staff).',
     headline: 'Resolve the Executive-vs-Architect Standoff & Scale Team Habits',
     situation:
-      'Your top 15% power users are saving 3.5+ hours/week, yet 60% of teams remain stuck in old habits and spend 55%+ of their week in recurring status meetings and manual decks. Your Principal Architect warns that blind scaling will corrupt core systems.',
+      'Your top 15% power users are saving 3.5+ hours/week, yet 60% of teams remain stuck in old habits and spend most of their week in recurring status meetings and manual decks. Your Principal Architect warns that blind scaling will corrupt core systems.',
     stakeholderQuote: {
       speaker: 'Dr. Elena Rostova',
       role: 'Principal Systems Architect',
       quote:
         '“Show me empirical proof that AI accelerates real team delivery without raising our defect escape rate—otherwise we’re just scaling technical debt.”',
     },
-    humanRoleTitle: 'What Humans Do (Stage 2)',
+    humanRoleTitle: 'What Humans Do (State 02)',
     humanTasks: [
       'Peer Champions (1:15–20) host 30-min Wednesday workflow clinics',
       'Teams run a 2-week Subtraction Sprint to purge useless meetings',
       'Managers run a disciplined 30-minute Friday scorecard review',
       'Cross-functional squads publish winning workflows to shared library',
     ],
-    agentRoleTitle: 'What AI Agents Do (Stage 2)',
+    agentRoleTitle: 'What AI Agents Do (State 02)',
     agentTasks: [
       'Execute standardized team workflow templates across squads',
       'Draft automated PR pre-reviews, unit test suites & meeting actions',
@@ -284,8 +321,8 @@ export const SIM_LEVELS: SimLevel[] = [
           qualityDelta: 10,
           trustDelta: 15,
           adoptionDelta: 20,
-          workDelta: 8,
-          coordDelta: -13,
+          workDelta: 6,
+          coordDelta: -11,
           metaDelta: 5,
           roiBoostPct: 95,
         },
@@ -311,9 +348,9 @@ export const SIM_LEVELS: SimLevel[] = [
           qualityDelta: -11,
           trustDelta: -4,
           adoptionDelta: 10,
-          workDelta: 1,
-          coordDelta: 2,
-          metaDelta: -3,
+          workDelta: -1,
+          coordDelta: 3,
+          metaDelta: -2,
           roiBoostPct: -18,
         },
       },
@@ -321,10 +358,19 @@ export const SIM_LEVELS: SimLevel[] = [
   },
   {
     level: 3,
-    code: 'STAGE 03',
+    code: 'STATE 03',
+    shortName: 'SDD & Living Context',
     stageName: 'Vibe Coding → Spec-Driven Development & Living Context',
     quarter: 'Quarter 3 · Scaling Engineering',
     themeColor: '#047857',
+    stateSummary:
+      'In State 03, AI coding velocity exposes the downstream Speed-Review Bottleneck and institutional context rot. Winning teams invert the workflow: living specifications, API contracts, and a governed Context Plane become the durable source of truth before agents write code.',
+    whyTeamsStall:
+      'Coding is only ~16% of developer work—accelerating code generation without specs, living docs, and automated verification gates simply clogs PR review and creates 40% "fast waste."',
+    workMixShiftFocus:
+      'Moving alignment upstream into Living Specs and automated verification gates cuts review/rework drag (−10% Coord), elevating Value Creation (+5%) and platform Meta Work (+5%).',
+    unlockGoal:
+      'Embed Spec-Driven Development (OpenSpec / Spec Kit), 80–90% automated test & contract gates, and a Centralized LLM Gateway.',
     headline: 'Break the Speed-Review Bottleneck & Eliminate Context Rot',
     situation:
       'Engineering PR volume jumped 35%, creating a massive Speed-Review Bottleneck: senior engineers spend half their day deciphering 1,200-line AI diffs with missing context, while wikis and ADRs drift months behind production.',
@@ -334,14 +380,14 @@ export const SIM_LEVELS: SimLevel[] = [
       quote:
         '“Coding is only 16% of our engineers’ week! If we don’t fix specs, verification gates, and living context, faster coding just clogs our review funnel.”',
     },
-    humanRoleTitle: 'What Humans Do (Stage 3)',
+    humanRoleTitle: 'What Humans Do (State 03)',
     humanTasks: [
       'PM, TPM, Security & Architects align upfront on 2-page Living Specs',
       'Author repository constitution, API contracts & architectural invariants',
       'Review spec conformance & high-level trade-offs instead of boilerplate',
       'Own Golden Path IDP & Centralized LLM Gateway governance',
     ],
-    agentRoleTitle: 'What AI Agents Do (Stage 3)',
+    agentRoleTitle: 'What AI Agents Do (State 03)',
     agentTasks: [
       'Read live GitHub, Jira, ADRs & telemetry via governed Context Plane',
       'Decompose specs into atomic tasks executed in fresh subagent contexts',
@@ -398,8 +444,8 @@ export const SIM_LEVELS: SimLevel[] = [
           qualityDelta: 16,
           trustDelta: 10,
           adoptionDelta: 10,
-          workDelta: 6,
-          coordDelta: -11,
+          workDelta: 5,
+          coordDelta: -10,
           metaDelta: 5,
           roiBoostPct: 105,
         },
@@ -435,10 +481,19 @@ export const SIM_LEVELS: SimLevel[] = [
   },
   {
     level: 4,
-    code: 'STAGE 04',
+    code: 'STATE 04',
+    shortName: 'Agent Swarms',
     stageName: 'Single Agents → Orchestrating Swarms of Specialized Agents',
     quarter: 'Quarter 4 · Agentic Scale',
     themeColor: '#102b4d',
+    stateSummary:
+      'In State 04, teams move beyond one-human-one-assistant prompts to directing persistent, multi-agent swarms. A Lead Orchestrator coordinates specialized Research, Engineering, Testing, Critic, and Program agents while humans govern scope, risk, and final approvals.',
+    whyTeamsStall:
+      'Leaders either unleash unsupervised "lights-out" bots on high-stakes decisions (triggering customer/security blowups) OR lock agents in read-only mode forever.',
+    workMixShiftFocus:
+      'Program & Ops Agent Swarms absorb cross-team dependency tracking and status synthesis (−12% Coord), propelling direct Value Creation (+5%) and doubling system-design Meta Work (+7%).',
+    unlockGoal:
+      'Operate hierarchical swarms across a Stage 1→3 Autonomy Ladder with adversarial Critic Agents and explicit human accountability floors.',
     headline: 'Deploy Persistent, Long-Running Multi-Agent Swarms Across the Enterprise',
     situation:
       'Your teams are ready for the leap from single copilots to persistent, multi-agent swarms that research, architect, code, test, monitor incidents, and coordinate dependencies across 40+ concurrent initiatives. How do you govern autonomy?',
@@ -448,14 +503,14 @@ export const SIM_LEVELS: SimLevel[] = [
       quote:
         '“Competitors are bragging about replacing entire customer and program teams with fully unsupervised autonomous bots. Should we go full lights-out automation?”',
     },
-    humanRoleTitle: 'What Humans Do (Stage 4)',
+    humanRoleTitle: 'What Humans Do (State 04)',
     humanTasks: [
       'Act as Human Directors setting vision, constraints & stop conditions',
       'Own accountable sign-off on financial, security, legal & complex customer calls',
       'Review Critic-Agent challenges and cross-verified primary evidence',
       'Reinvest freed coordination hours into customer & system breakthroughs',
     ],
-    agentRoleTitle: 'What Agent Swarms Do (Stage 4)',
+    agentRoleTitle: 'What Agent Swarms Do (State 04)',
     agentTasks: [
       'Lead Orchestrator decomposes work & maintains persistent decision logs',
       'Research, Engineering & Testing Agents execute specialized slices in parallel',
@@ -505,7 +560,7 @@ export const SIM_LEVELS: SimLevel[] = [
         qualityTier: 'optimal',
         outcomeHeadline: 'Department-of-One Leverage! Coordination Plunges & Quality Holds!',
         boardReaction:
-          'Program agents eliminate 60% of manual status decks, Critic agents catch logic flaws pre-human review, and TPM/Manager Meta Work quadruples (4×)—while zero unsupervised compliance incidents occur!',
+          'Program agents eliminate 60% of manual status decks, Critic agents catch logic flaws pre-human review, and TPM/Manager Meta Work surges—while zero unsupervised compliance incidents occur!',
         frameworkLesson:
           'Never assign a monolithic problem to one agent. Combine hierarchical delegation, adversarial Critic agents, and explicit escalation checkpoints.',
         frameworkLinkLabel: 'Inspect Long-Running Agent Model',
@@ -517,9 +572,9 @@ export const SIM_LEVELS: SimLevel[] = [
           qualityDelta: 12,
           trustDelta: 12,
           adoptionDelta: 8,
-          workDelta: 7,
-          coordDelta: -15,
-          metaDelta: 8,
+          workDelta: 5,
+          coordDelta: -12,
+          metaDelta: 7,
           roiBoostPct: 125,
         },
       },
@@ -554,10 +609,19 @@ export const SIM_LEVELS: SimLevel[] = [
   },
   {
     level: 5,
-    code: 'STAGE 05',
+    code: 'STATE 05',
+    shortName: 'AI-Native Org',
     stageName: 'AI-Powered Teams → The AI-Native Enterprise',
     quarter: 'Year 2 · Boardroom Compounding',
     themeColor: '#047857',
+    stateSummary:
+      'In State 05, AI is no longer a bolt-on initiative—it is the operating fabric of the company. Three Observability Layers (System, Engineering Intelligence, AI Observability) power Workflow-Improvement Swarms that continuously surface Meta Work while finance tracks hard capacity redeployment.',
+    whyTeamsStall:
+      'Executives pitch flimsy "hours saved × salary" ROI math that CFOs distrust, or disband the operating cadence once licenses are rolled out—allowing bureaucracy to creep right back.',
+    workMixShiftFocus:
+      'Institutionalizing Workflow-Improvement Swarms and quarterly subtraction sprints compresses residual coordination (−10% Coord), driving Value Creation (+4%) and locking Meta Work near 30% (+6%).',
+    unlockGoal:
+      'Prove CFO-grade Capacity Redeployed & 3-Year Net ROI while institutionalizing continuous Meta-Work compounding.',
     headline: 'The Boardroom CFO Review: Turn Freed Capacity into Compounding Advantage',
     situation:
       'You enter the annual Board Strategy Review. Teams have reclaimed thousands of hours, agent swarms absorb routine reporting, and engineering flow is surging. Your CFO leans forward and asks how you will prove hard ROI and sustain compounding advantage.',
@@ -567,14 +631,14 @@ export const SIM_LEVELS: SimLevel[] = [
       quote:
         '“Please don’t show me ‘estimated hours saved multiplied by salary.’ Show me verified capacity redeployed to revenue, true TCO, and how this doesn’t decay next year.”',
     },
-    humanRoleTitle: 'What Humans Do (AI-Native Org)',
+    humanRoleTitle: 'What Humans Do (State 05 · AI-Native)',
     humanTasks: [
-      'Executives invest 25–40% of time in Meta Work & new value creation',
+      'Executives invest 25–35% of time in Meta Work & new value creation',
       'Engineers operate as AI Workflow Designers, Architects & Product Builders',
       'Leadership continuously subtracts obsolete bureaucracy every quarter',
       'Finance tracks Capacity Redeployed, TrueThroughput & 3-Year Net ROI',
     ],
-    agentRoleTitle: 'What Agent Swarms Do (AI-Native Org)',
+    agentRoleTitle: 'What Agent Swarms Do (State 05 · AI-Native)',
     agentTasks: [
       'Workflow-Improvement Swarms mine wait states & propose Meta-Work redesigns',
       '3 Observability Layers unify System, Engineering Intelligence & AI telemetry',
@@ -636,9 +700,9 @@ export const SIM_LEVELS: SimLevel[] = [
           qualityDelta: 8,
           trustDelta: 10,
           adoptionDelta: 5,
-          workDelta: 6,
-          coordDelta: -11,
-          metaDelta: 5,
+          workDelta: 4,
+          coordDelta: -10,
+          metaDelta: 6,
           roiBoostPct: 115,
         },
       },
@@ -664,8 +728,8 @@ export const SIM_LEVELS: SimLevel[] = [
           trustDelta: 1,
           adoptionDelta: 0,
           workDelta: 1,
-          coordDelta: -1,
-          metaDelta: 0,
+          coordDelta: -2,
+          metaDelta: 1,
           roiBoostPct: 25,
         },
       },
@@ -744,7 +808,7 @@ export function evaluateArchetype(
     maturityLevel: 'Level 2 · Pocket Experimentation',
     badgeColor: 'var(--coord-color)',
     diagnosis:
-      'You kept risk low, but treating AI as passive training or read-only assistance left 55%+ of your organization trapped in manual coordination while AI-native competitors pulled ahead.',
+      'You kept risk low, but treating AI as passive training or read-only assistance left most of your organization trapped in manual coordination while AI-native competitors pulled ahead.',
     boardVerdict:
       'Stable operations, weak strategic ROI. The Board wants a bolder, structured 90-day operating shift that converts safe access into measurable capacity redeployment.',
     topActions: [

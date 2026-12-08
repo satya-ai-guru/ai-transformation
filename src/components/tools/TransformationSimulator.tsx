@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ORG_PROFILES,
   SIM_LEVELS,
   evaluateArchetype,
   type OrgProfile,
   type DecisionOption,
+  type WorkMix,
 } from '../../data/simulator';
 
 interface TransformationSimulatorProps {
@@ -14,10 +15,10 @@ interface TransformationSimulatorProps {
 interface GameStats {
   valueM: number;
   debtSavedM: number;
-  cycleTimePct: number; // negative = faster
-  quality: number;      // 0-100
-  trust: number;        // 0-100
-  adoption: number;     // 0-100
+  cycleTimePct: number;
+  quality: number;
+  trust: number;
+  adoption: number;
   workPct: number;
   coordPct: number;
   metaPct: number;
@@ -26,35 +27,43 @@ interface GameStats {
 
 interface DecisionRecord {
   level: number;
+  code: string;
   stageName: string;
   chosen: DecisionOption;
+  beforeMix: WorkMix;
+  afterMix: WorkMix;
 }
 
-const INITIAL_STATS: GameStats = {
-  valueM: 0,
-  debtSavedM: 0,
-  cycleTimePct: 0,
-  quality: 74,
-  trust: 68,
-  adoption: 58,
-  workPct: 33,
-  coordPct: 61,
-  metaPct: 6,
-  roiPct: 0,
-};
+function makeInitialStats(profile: OrgProfile): GameStats {
+  return {
+    valueM: 0,
+    debtSavedM: 0,
+    cycleTimePct: 0,
+    quality: 74,
+    trust: 68,
+    adoption: 58,
+    workPct: profile.baselineMix.workPct,
+    coordPct: profile.baselineMix.coordPct,
+    metaPct: profile.baselineMix.metaPct,
+    roiPct: 0,
+  };
+}
 
 function clamp(val: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, val));
 }
 
-function normalizeWorkMix(work: number, coord: number, meta: number) {
-  let w = clamp(work, 15, 70);
-  let c = clamp(coord, 14, 72);
-  let m = clamp(meta, 3, 40);
+function applyWorkMixDelta(current: WorkMix, workDelta: number, coordDelta: number, metaDelta: number): WorkMix {
+  let w = clamp(current.workPct + workDelta, 15, 68);
+  let c = clamp(current.coordPct + coordDelta, 8, 72);
+  let m = clamp(current.metaPct + metaDelta, 3, 42);
   const sum = w + c + m;
   w = Math.round((w / sum) * 100);
   m = Math.round((m / sum) * 100);
-  c = 100 - w - m;
+  c = Math.max(6, 100 - w - m);
+  if (w + c + m !== 100) {
+    w = 100 - c - m;
+  }
   return { workPct: w, coordPct: c, metaPct: m };
 }
 
@@ -70,36 +79,81 @@ function fmtMoney(val: number): string {
   return `${sign}$${abs.toFixed(1)}M`;
 }
 
+function fmtSigned(val: number, suffix = '%'): string {
+  if (val > 0) return `+${val}${suffix}`;
+  if (val < 0) return `−${Math.abs(val)}${suffix}`;
+  return `0${suffix}`;
+}
+
 export default function TransformationSimulator({ baseUrl }: TransformationSimulatorProps) {
   const [phase, setPhase] = useState<'intro' | 'playing' | 'summary'>('intro');
   const [selectedProfile, setSelectedProfile] = useState<OrgProfile>(ORG_PROFILES[1]);
   const [levelIdx, setLevelIdx] = useState(0);
-  const [stats, setStats] = useState<GameStats>(INITIAL_STATS);
+  const [stats, setStats] = useState<GameStats>(() => makeInitialStats(ORG_PROFILES[1]));
   const [activeDecision, setActiveDecision] = useState<DecisionOption | null>(null);
+  const [lastMixShift, setLastMixShift] = useState<{ before: WorkMix; after: WorkMix } | null>(null);
   const [history, setHistory] = useState<DecisionRecord[]>([]);
   const [copied, setCopied] = useState(false);
 
+  // Sync with ?org=midmarket|growth|enterprise deep links from the Framework -> Simulator dropdown
+  useEffect(() => {
+    const syncFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const orgParam = params.get('org');
+      if (!orgParam) return;
+      const found = ORG_PROFILES.find((p) => p.id === orgParam);
+      if (found) {
+        setSelectedProfile(found);
+        setStats(makeInitialStats(found));
+        setLevelIdx(0);
+        setActiveDecision(null);
+        setLastMixShift(null);
+        setHistory([]);
+        setPhase('playing');
+      }
+    };
+    syncFromUrl();
+    window.addEventListener('popstate', syncFromUrl);
+    return () => window.removeEventListener('popstate', syncFromUrl);
+  }, []);
+
   const currentLevel = SIM_LEVELS[levelIdx];
+
+  // Selecting a profile on Intro screen immediately updates the Live Work Mix & HUD baseline
+  const handleSelectProfile = (profile: OrgProfile) => {
+    setSelectedProfile(profile);
+    if (phase === 'intro') {
+      setStats(makeInitialStats(profile));
+    }
+  };
 
   const startGame = (profile: OrgProfile) => {
     setSelectedProfile(profile);
-    setStats(INITIAL_STATS);
+    setStats(makeInitialStats(profile));
     setLevelIdx(0);
     setActiveDecision(null);
+    setLastMixShift(null);
     setHistory([]);
     setCopied(false);
     setPhase('playing');
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      url.searchParams.set('org', profile.id);
+      window.history.replaceState({}, '', url.toString());
+    }
   };
 
   const handleChoose = (opt: DecisionOption) => {
     const d = opt.delta;
+    const beforeMix: WorkMix = {
+      workPct: stats.workPct,
+      coordPct: stats.coordPct,
+      metaPct: stats.metaPct,
+    };
+    const afterMix = applyWorkMixDelta(beforeMix, d.workDelta, d.coordDelta, d.metaDelta);
+
     const rawValue = stats.valueM + selectedProfile.annualPayrollM * d.valueMFactor;
     const rawDebt = stats.debtSavedM + selectedProfile.annualPayrollM * d.debtSavedMFactor;
-    const mix = normalizeWorkMix(
-      stats.workPct + d.workDelta,
-      stats.coordPct + d.coordDelta,
-      stats.metaPct + d.metaDelta
-    );
 
     const nextStats: GameStats = {
       valueM: Math.max(-selectedProfile.aiBudgetM, Number(rawValue.toFixed(2))),
@@ -108,26 +162,31 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
       quality: clamp(stats.quality + d.qualityDelta, 15, 100),
       trust: clamp(stats.trust + d.trustDelta, 15, 100),
       adoption: clamp(stats.adoption + d.adoptionDelta, 20, 97),
-      workPct: mix.workPct,
-      coordPct: mix.coordPct,
-      metaPct: mix.metaPct,
+      workPct: afterMix.workPct,
+      coordPct: afterMix.coordPct,
+      metaPct: afterMix.metaPct,
       roiPct: clamp(stats.roiPct + d.roiBoostPct, -90, 460),
     };
 
     setStats(nextStats);
     setActiveDecision(opt);
+    setLastMixShift({ before: beforeMix, after: afterMix });
     setHistory((prev) => [
       ...prev,
       {
         level: currentLevel.level,
+        code: currentLevel.code,
         stageName: currentLevel.stageName,
         chosen: opt,
+        beforeMix,
+        afterMix,
       },
     ]);
   };
 
   const handleNextLevel = () => {
     setActiveDecision(null);
+    setLastMixShift(null);
     if (levelIdx + 1 < SIM_LEVELS.length) {
       setLevelIdx((i) => i + 1);
     } else {
@@ -141,7 +200,8 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
   const netAnnualImpactM = Number((stats.valueM + Math.max(0, stats.debtSavedM)).toFixed(1));
   const paybackMonths =
     stats.valueM > 0.2 ? Math.max(5, Math.min(36, Math.round((fullTcoM / stats.valueM) * 12))) : null;
-  const metaMultiplier = Number((stats.metaPct / INITIAL_STATS.metaPct).toFixed(1));
+  const baselineMeta = selectedProfile.baselineMix.metaPct;
+  const metaMultiplier = Number((stats.metaPct / baselineMeta).toFixed(1));
 
   const copySummary = () => {
     const lines = [
@@ -155,9 +215,9 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
       `- 3-Year Net ROI: ${stats.roiPct > 0 ? '+' : ''}${stats.roiPct}%${paybackMonths ? ` (~${paybackMonths} mo payback)` : ''}`,
       `- Delivery Cycle Time Change: ${stats.cycleTimePct > 0 ? '+' : ''}${stats.cycleTimePct}%`,
       `- Codebase & Quality Integrity: ${stats.quality}/100 | Org Trust: ${stats.trust}/100`,
-      `- Work Mix Transformation: Work ${stats.workPct}% · Coordination ${stats.coordPct}% (from 61%) · Meta Work ${stats.metaPct}% (${metaMultiplier}x)`,
+      `- Work Mix Transformation: Work ${selectedProfile.baselineMix.workPct}% -> ${stats.workPct}% · Coord ${selectedProfile.baselineMix.coordPct}% -> ${stats.coordPct}% · Meta Work ${selectedProfile.baselineMix.metaPct}% -> ${stats.metaPct}% (${metaMultiplier}x)`,
       ``,
-      `Play the simulation: https://satya-ai-guru.github.io/ai-transformation/simulator/`,
+      `Play the simulation: https://satya-ai-guru.github.io/ai-transformation/simulator/?org=${selectedProfile.id}`,
     ];
     navigator.clipboard?.writeText(lines.join('\n')).then(() => {
       setCopied(true);
@@ -173,7 +233,7 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
           <div className="sim-hud-org">
             <span className="sim-hud-badge">
               {phase === 'intro'
-                ? 'Executive Simulation'
+                ? 'Select Org · Baseline Preview'
                 : phase === 'summary'
                   ? 'Final Boardroom Review'
                   : `${currentLevel.code} · ${currentLevel.quarter}`}
@@ -182,27 +242,19 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
               {selectedProfile.name} ({selectedProfile.employees.toLocaleString()} Staff)
             </span>
           </div>
-          <div className="sim-hud-sub">
-            Payroll: ${selectedProfile.annualPayrollM}M · AI TCO (incl. +35% enablement): ${fullTcoM}M
-            {phase !== 'intro' && (
+          <div className="sim-hud-switcher">
+            <span className="sim-hud-sub">Switch Company:</span>
+            {ORG_PROFILES.map((prof) => (
               <button
+                key={prof.id}
                 type="button"
-                onClick={() => setPhase('intro')}
-                style={{
-                  marginLeft: '14px',
-                  background: 'rgba(255,255,255,0.12)',
-                  color: '#fff',
-                  border: '1px solid rgba(255,255,255,0.28)',
-                  borderRadius: '4px',
-                  padding: '3px 9px',
-                  fontSize: '0.72rem',
-                  cursor: 'pointer',
-                  fontFamily: 'var(--font-mono)',
-                }}
+                className={`sim-org-pill ${selectedProfile.id === prof.id ? 'is-active' : ''}`}
+                onClick={() => (phase === 'intro' ? handleSelectProfile(prof) : startGame(prof))}
+                title={`Switch to ${prof.name} (${prof.employees} staff)`}
               >
-                Restart
+                {prof.employees} Staff
               </button>
-            )}
+            ))}
           </div>
         </div>
 
@@ -237,7 +289,7 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
               {stats.roiPct > 0 ? `+${stats.roiPct}%` : `${stats.roiPct}%`}
             </div>
             <div className="sim-kpi-sub">
-              {paybackMonths ? `~${paybackMonths} mo payback` : 'Baseline stage'}
+              {paybackMonths ? `~${paybackMonths} mo payback` : `TCO $${fullTcoM}M`}
             </div>
           </div>
 
@@ -255,7 +307,7 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
               {stats.cycleTimePct > 0 ? `+${stats.cycleTimePct}%` : `${stats.cycleTimePct}%`}
             </div>
             <div className="sim-kpi-sub">
-              {stats.cycleTimePct < 0 ? 'Faster time-to-market' : stats.cycleTimePct > 0 ? 'Slower (rework drag)' : 'Current baseline'}
+              {stats.cycleTimePct < 0 ? 'Faster time-to-market' : stats.cycleTimePct > 0 ? 'Rework drag' : 'Current baseline'}
             </div>
           </div>
 
@@ -295,14 +347,23 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
         {/* Live Animated Three Kinds of Work Bar */}
         <div className="sim-workmix-wrap">
           <div className="sim-workmix-legend">
-            <span>LIVE ORGANIZATIONAL WORK MIX (THREE KINDS OF WORK)</span>
+            <span>
+              LIVE ORGANIZATIONAL WORK MIX{' '}
+              <strong style={{ color: '#7dd3fc' }}>
+                ({phase === 'intro' ? `${selectedProfile.name} Baseline` : phase === 'summary' ? 'Final State' : `${currentLevel.code} Live`})
+              </strong>
+            </span>
             <span>
               Work (Value): <strong>{stats.workPct}%</strong> · Work on Work (Coord):{' '}
               <strong>{stats.coordPct}%</strong> · Meta Work (Redesign):{' '}
               <strong style={{ color: '#6ee7b7' }}>{stats.metaPct}% ({metaMultiplier}×)</strong>
             </span>
           </div>
-          <div className="sim-workmix-bar" role="img" aria-label={`Work ${stats.workPct}%, Coordination ${stats.coordPct}%, Meta Work ${stats.metaPct}%`}>
+          <div
+            className="sim-workmix-bar"
+            role="img"
+            aria-label={`Live Organizational Work Mix: Work ${stats.workPct}%, Coordination ${stats.coordPct}%, Meta Work ${stats.metaPct}%`}
+          >
             <div style={{ width: `${stats.workPct}%`, background: '#00a0e0' }}>
               Work {stats.workPct}%
             </div>
@@ -316,11 +377,12 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
         </div>
       </div>
 
-      {/* 5-Stage Progress Rail */}
+      {/* 5-State Progress Rail */}
       <div className="sim-rail">
         {SIM_LEVELS.map((lv, idx) => {
           const isDone = phase === 'summary' || (phase === 'playing' && idx < levelIdx);
           const isActive = phase === 'playing' && idx === levelIdx;
+          const stepRecord = history.find((h) => h.level === lv.level);
           return (
             <div
               key={lv.level}
@@ -330,13 +392,12 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
                 {isDone ? '✓ ' : ''}
                 {lv.code}
               </span>
-              <span className="sim-rail-name">
-                {lv.level === 1 && 'Individual Advantage'}
-                {lv.level === 2 && 'AI-Powered Teams'}
-                {lv.level === 3 && 'SDD & Living Context'}
-                {lv.level === 4 && 'Agent Swarms'}
-                {lv.level === 5 && 'AI-Native Org'}
-              </span>
+              <span className="sim-rail-name">{lv.shortName}</span>
+              {stepRecord && (
+                <span className="sim-rail-mix">
+                  {stepRecord.afterMix.workPct}/{stepRecord.afterMix.coordPct}/{stepRecord.afterMix.metaPct}
+                </span>
+              )}
             </div>
           );
         })}
@@ -347,21 +408,22 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
         {phase === 'intro' && (
           <div>
             <div className="sim-intro-head">
-              <span className="kicker">Interactive C-Suite Strategy Game · 5 Stages · 4 Minutes</span>
+              <span className="kicker">Interactive C-Suite Strategy Game · 5 States · 4 Minutes</span>
               <h2 style={{ marginBottom: '10px' }}>
-                Step Into the CTO / CEO Seat: Transform Your Organization Into an AI-Native Enterprise
+                Step Into the CEO / CTO Seat: Transform Your Company Across Five AI-Native States
               </h2>
               <p style={{ fontSize: '0.96rem' }}>
-                Guide your company across five realistic transformation stages—from chaotic individual
-                tool access to AI-powered teams orchestrating governed swarms of specialized agents.
-                At every level, inspect <strong>what humans do vs. what agents do</strong>, make a
-                high-stakes boardroom decision, and watch your live CFO ROI, delivery velocity, code
-                integrity, and organizational work mix respond in real time.
+                Select an organization below—notice how each company size starts with a different{' '}
+                <strong>Live Organizational Work Mix</strong> above (larger enterprises lose up to{' '}
+                <strong>63%</strong> of capacity to coordination overhead). Guide your company
+                across all five states, see <strong>what humans do vs. what AI agents do</strong>,
+                and watch your live CFO ROI, cycle time, quality, and Work Mix evolve after every
+                boardroom decision.
               </p>
             </div>
 
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.74rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--brand-navy)' }}>
-              Step 1 · Choose Your Organization Scale (Calibrates Live CFO Financial Math)
+              Step 1 · Choose Your Organization Scale (Live Work Mix &amp; CFO Math Update Immediately)
             </div>
 
             <div className="sim-profile-grid">
@@ -372,7 +434,7 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
                     key={prof.id}
                     type="button"
                     className={`sim-profile-card ${isSel ? 'is-selected' : ''}`}
-                    onClick={() => setSelectedProfile(prof)}
+                    onClick={() => handleSelectProfile(prof)}
                   >
                     <span className="tag tag--azure">{prof.label}</span>
                     <div style={{ fontFamily: 'var(--font-serif)', fontSize: '1.3rem', fontWeight: 600, color: 'var(--ink-primary)' }}>
@@ -384,8 +446,11 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
                       <div><strong>${prof.annualPayrollM}M</strong> Payroll</div>
                       <div><strong>${prof.aiBudgetM}M</strong> AI Budget</div>
                     </div>
-                    <p style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)', margin: 0 }}>
-                      {prof.tagline}
+                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', fontWeight: 700, color: 'var(--brand-navy)' }}>
+                      Starting Mix: {prof.baselineMix.workPct}% Work · {prof.baselineMix.coordPct}% Coord · {prof.baselineMix.metaPct}% Meta
+                    </div>
+                    <p style={{ fontSize: '0.83rem', color: 'var(--ink-secondary)', margin: 0 }}>
+                      {prof.startingChallenge}
                     </p>
                   </button>
                 );
@@ -394,7 +459,10 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
 
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px', paddingTop: '8px' }}>
               <div style={{ fontSize: '0.88rem', color: 'var(--ink-muted)' }}>
-                <strong>Starting Baseline:</strong> 58% shallow AI usage · 61% time lost to coordination · 6% Meta Work · $0 verified ROI.
+                <strong>Starting Baseline ({selectedProfile.name}):</strong>{' '}
+                {selectedProfile.baselineMix.workPct}% Value Work ·{' '}
+                {selectedProfile.baselineMix.coordPct}% Work on Work ·{' '}
+                {selectedProfile.baselineMix.metaPct}% Meta Work · $0 verified ROI.
               </div>
               <button
                 type="button"
@@ -402,7 +470,7 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
                 style={{ padding: '14px 26px', fontSize: '0.98rem' }}
                 onClick={() => startGame(selectedProfile)}
               >
-                Launch Stage 01 as {selectedProfile.name} CEO &rarr;
+                Launch State 01 as {selectedProfile.name} CEO &rarr;
               </button>
             </div>
           </div>
@@ -410,18 +478,48 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
 
         {phase === 'playing' && (
           <div>
+            {/* State Explainer Card: Explains this state clearly before decision */}
+            <div className="sim-state-explainer">
+              <div className="sim-state-explainer-top">
+                <span className="tag tag--work">Understanding {currentLevel.code}</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', fontWeight: 700, color: 'var(--brand-azure-ink)' }}>
+                  Current Live Mix: {stats.workPct}% Work · {stats.coordPct}% Coord · {stats.metaPct}% Meta
+                </span>
+              </div>
+              <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.38rem', fontWeight: 600, marginBottom: '8px' }}>
+                {currentLevel.stageName}
+              </h3>
+              <p style={{ fontSize: '0.91rem', color: 'var(--ink-primary)', marginBottom: '12px' }}>
+                {currentLevel.stateSummary}
+              </p>
+              <div className="sim-explainer-grid">
+                <div className="sim-explainer-cell">
+                  <div className="sim-explainer-label">Why Orgs Stall Here</div>
+                  <p>{currentLevel.whyTeamsStall}</p>
+                </div>
+                <div className="sim-explainer-cell">
+                  <div className="sim-explainer-label">How Work Mix Shifts</div>
+                  <p>{currentLevel.workMixShiftFocus}</p>
+                </div>
+                <div className="sim-explainer-cell sim-explainer-cell--unlock">
+                  <div className="sim-explainer-label" style={{ color: 'var(--meta-color)' }}>What Unlocks Next State</div>
+                  <p>{currentLevel.unlockGoal}</p>
+                </div>
+              </div>
+            </div>
+
             {/* Human vs Agent Swarm Split Theater */}
             <div className="sim-theater">
               <div className="sim-theater-top">
                 <div>
                   <span className="kicker" style={{ marginBottom: '2px' }}>
-                    Operating Model Blueprint · {currentLevel.code}
+                    Human–Agent Operating Blueprint · {currentLevel.code}
                   </span>
-                  <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.35rem', fontWeight: 600 }}>
-                    {currentLevel.stageName}
-                  </h3>
+                  <h4 style={{ fontSize: '1.05rem', color: 'var(--ink-primary)', margin: 0 }}>
+                    How Work Splits Between Humans &amp; AI Agents in {currentLevel.code}
+                  </h4>
                 </div>
-                <span className="tag tag--work">Human–Agent Division of Labor</span>
+                <span className="tag tag--meta">Swarm Evolution</span>
               </div>
 
               <div className="sim-topology-flow" aria-label="Operating Topology">
@@ -499,7 +597,7 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
                     marginBottom: '12px',
                   }}
                 >
-                  Make Your Executive Call (Impacts Live CFO ROI, Integrity &amp; Work Mix)
+                  Make Your Executive Call (Updates Live CFO ROI, Quality &amp; Organizational Work Mix)
                 </div>
 
                 <div className="sim-options-grid">
@@ -551,6 +649,50 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
                   {activeDecision.boardReaction}
                 </p>
 
+                {/* Inline Live Work-Mix Shift Visualizer (Before -> After for this State) */}
+                {lastMixShift && (
+                  <div className="sim-debrief-mix">
+                    <div className="sim-debrief-mix-head">
+                      <span>WORK MIX UPDATED ({currentLevel.code} IMPACT)</span>
+                      <span>
+                        Work: <strong>{lastMixShift.before.workPct}% &rarr; {lastMixShift.after.workPct}%</strong> ({fmtSigned(lastMixShift.after.workPct - lastMixShift.before.workPct)}) ·{' '}
+                        Coord: <strong>{lastMixShift.before.coordPct}% &rarr; {lastMixShift.after.coordPct}%</strong> ({fmtSigned(lastMixShift.after.coordPct - lastMixShift.before.coordPct)}) ·{' '}
+                        Meta: <strong>{lastMixShift.before.metaPct}% &rarr; {lastMixShift.after.metaPct}%</strong> ({fmtSigned(lastMixShift.after.metaPct - lastMixShift.before.metaPct)})
+                      </span>
+                    </div>
+                    <div className="sim-debrief-bars">
+                      <div className="sim-debrief-bar-row">
+                        <span className="sim-debrief-bar-lbl">Before {currentLevel.code}</span>
+                        <div className="sim-workmix-bar" style={{ height: '18px' }}>
+                          <div style={{ width: `${lastMixShift.before.workPct}%`, background: '#00a0e0', opacity: 0.7 }}>
+                            {lastMixShift.before.workPct}%
+                          </div>
+                          <div style={{ width: `${lastMixShift.before.coordPct}%`, background: '#d97706', opacity: 0.7 }}>
+                            {lastMixShift.before.coordPct}%
+                          </div>
+                          <div style={{ width: `${lastMixShift.before.metaPct}%`, background: '#059669', opacity: 0.7 }}>
+                            {lastMixShift.before.metaPct}%
+                          </div>
+                        </div>
+                      </div>
+                      <div className="sim-debrief-bar-row">
+                        <span className="sim-debrief-bar-lbl" style={{ color: 'var(--brand-navy)' }}>After Choice {activeDecision.id}</span>
+                        <div className="sim-workmix-bar" style={{ height: '22px' }}>
+                          <div style={{ width: `${lastMixShift.after.workPct}%`, background: '#00a0e0' }}>
+                            Work {lastMixShift.after.workPct}%
+                          </div>
+                          <div style={{ width: `${lastMixShift.after.coordPct}%`, background: '#d97706' }}>
+                            Coord {lastMixShift.after.coordPct}%
+                          </div>
+                          <div style={{ width: `${lastMixShift.after.metaPct}%`, background: '#059669' }}>
+                            Meta {lastMixShift.after.metaPct}%
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 <div className="sim-deltas-row">
                   <span
                     className={`sim-delta-pill ${
@@ -565,40 +707,28 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
                       activeDecision.delta.roiBoostPct >= 0 ? 'sim-delta-pill--pos' : 'sim-delta-pill--neg'
                     }`}
                   >
-                    3-Yr ROI: {activeDecision.delta.roiBoostPct >= 0 ? '+' : ''}
-                    {activeDecision.delta.roiBoostPct}%
+                    3-Yr ROI: {fmtSigned(activeDecision.delta.roiBoostPct)}
                   </span>
                   <span
                     className={`sim-delta-pill ${
                       activeDecision.delta.cycleTimeDelta <= 0 ? 'sim-delta-pill--pos' : 'sim-delta-pill--neg'
                     }`}
                   >
-                    Cycle Time: {activeDecision.delta.cycleTimeDelta > 0 ? '+' : ''}
-                    {activeDecision.delta.cycleTimeDelta}%
+                    Cycle Time: {fmtSigned(activeDecision.delta.cycleTimeDelta)}
                   </span>
                   <span
                     className={`sim-delta-pill ${
                       activeDecision.delta.qualityDelta >= 0 ? 'sim-delta-pill--pos' : 'sim-delta-pill--neg'
                     }`}
                   >
-                    Quality: {activeDecision.delta.qualityDelta >= 0 ? '+' : ''}
-                    {activeDecision.delta.qualityDelta}
+                    Quality: {fmtSigned(activeDecision.delta.qualityDelta, '')}
                   </span>
                   <span
                     className={`sim-delta-pill ${
                       activeDecision.delta.trustDelta >= 0 ? 'sim-delta-pill--pos' : 'sim-delta-pill--neg'
                     }`}
                   >
-                    Trust: {activeDecision.delta.trustDelta >= 0 ? '+' : ''}
-                    {activeDecision.delta.trustDelta}
-                  </span>
-                  <span
-                    className={`sim-delta-pill ${
-                      activeDecision.delta.coordDelta <= 0 ? 'sim-delta-pill--pos' : 'sim-delta-pill--neg'
-                    }`}
-                  >
-                    Coord Overhead: {activeDecision.delta.coordDelta > 0 ? '+' : ''}
-                    {activeDecision.delta.coordDelta}%
+                    Trust: {fmtSigned(activeDecision.delta.trustDelta, '')}
                   </span>
                 </div>
 
@@ -620,7 +750,7 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
                 <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'flex-end' }}>
                   <button type="button" className="btn btn--primary" onClick={handleNextLevel}>
                     {levelIdx + 1 < SIM_LEVELS.length
-                      ? `Advance to Stage 0${levelIdx + 2} →`
+                      ? `Advance to State 0${levelIdx + 2} →`
                       : 'View Final Boardroom ROI Scorecard →'}
                   </button>
                 </div>
@@ -699,7 +829,7 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
                 </div>
                 <div className="stat-label">Meta-Work Dividend</div>
                 <div className="stat-sub">
-                  Coordination cut from 61% &rarr; {stats.coordPct}%; Meta Work up 6% &rarr; {stats.metaPct}%
+                  Coord cut {selectedProfile.baselineMix.coordPct}% &rarr; {stats.coordPct}%; Meta up {baselineMeta}% &rarr; {stats.metaPct}%
                 </div>
               </div>
             </div>
@@ -707,17 +837,20 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
             {/* Decision Log + Next Actions */}
             <div className="grid-2" style={{ gap: '22px', marginBottom: '26px' }}>
               <div className="card" style={{ padding: '20px' }}>
-                <div className="card-meta">5-Stage Decision Audit Trail</div>
-                <h3 style={{ marginBottom: '12px' }}>How Your Transformation Unfolded</h3>
+                <div className="card-meta">5-State Decision &amp; Work-Mix Audit Trail</div>
+                <h3 style={{ marginBottom: '12px' }}>How Your Organization Transformed</h3>
                 <div style={{ border: '1px solid var(--border-hairline)', borderRadius: '6px' }}>
                   {history.map((item) => (
                     <div key={item.level} className="sim-history-row">
                       <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', fontWeight: 700, color: 'var(--brand-navy)' }}>
-                        STAGE 0{item.level}
+                        {item.code}
                       </span>
                       <div>
                         <div style={{ fontWeight: 700, color: 'var(--ink-primary)' }}>{item.chosen.title}</div>
-                        <div style={{ fontSize: '0.77rem', color: 'var(--ink-muted)' }}>{item.chosen.outcomeHeadline}</div>
+                        <div style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
+                          Mix: {item.beforeMix.workPct}/{item.beforeMix.coordPct}/{item.beforeMix.metaPct} &rarr;{' '}
+                          <strong>{item.afterMix.workPct}/{item.afterMix.coordPct}/{item.afterMix.metaPct}</strong>
+                        </div>
                       </div>
                       <span
                         className={`tag ${
@@ -773,7 +906,10 @@ export default function TransformationSimulator({ baseUrl }: TransformationSimul
                 <button
                   type="button"
                   className="btn btn--primary"
-                  onClick={() => setPhase('intro')}
+                  onClick={() => {
+                    setPhase('intro');
+                    setStats(makeInitialStats(selectedProfile));
+                  }}
                 >
                   Play Again / Try Another Org Size
                 </button>

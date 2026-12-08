@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TransformationSimulator from '../components/tools/TransformationSimulator';
+import { ORG_PROFILES, SIM_LEVELS } from '../data/simulator';
 import { withBase } from '../lib/url';
 import '../styles/simulator.css';
 
@@ -9,19 +10,20 @@ const baseUrl = import.meta.env.BASE_URL;
 
 <BaseLayout
   title="AI-Native Enterprise Simulator — Interactive Executive Strategy Game"
-  description="Play the 5-stage executive browser simulation game: lead your organization from individual AI productivity to AI-powered teams orchestrating governed swarms of agents—and see live CFO ROI, delivery cycle time, quality integrity, and Meta-Work outcomes."
+  description="Play the 5-state executive browser simulation game: lead ApexFin (150), NovaCloud (500), or GlobalCore (1,200) from individual AI productivity to governed agent swarms with live Work Mix and CFO ROI."
 >
   <section class="pillar-hero" style="padding: 44px 0 32px;">
     <div class="container">
-      <span class="kicker">Interactive Executive Simulation Game · Play in Browser</span>
+      <span class="kicker">Framework · Interactive Executive Simulation Game</span>
       <h1 style="max-width: 26ch; margin-bottom: 12px;">
         AI-Native Enterprise: The Executive Transformation Simulator
       </h1>
       <p class="lead" style="margin-bottom: 0; font-size: 1.05rem;">
-        Experience how an organization evolves from shallow individual prompting to AI-powered
-        teams orchestrating swarms of specialized agents. Inspect <strong>what humans do vs. what
-        agents do</strong> at every stage—and see how your boardroom decisions drive real CFO ROI,
-        delivery speed, and codebase integrity.
+        Step into the CEO/CTO seat across five organizational states—from shallow individual
+        prompting to AI-powered teams orchestrating governed swarms of agents. See{' '}
+        <strong>what humans do vs. what agents do</strong> at every state, and watch your{' '}
+        <strong>Live Organizational Work Mix</strong> and <strong>CFO ROI</strong> respond in
+        real time.
       </p>
     </div>
   </section>
@@ -32,28 +34,106 @@ const baseUrl = import.meta.env.BASE_URL;
     </div>
   </section>
 
-  <section class="section section--surface">
+  <!-- Detailed Guide: Explaining Each of the 5 Organizational States -->
+  <section class="section section--surface" id="states-guide">
     <div class="container">
-      <div style="max-width: 72ch; margin-bottom: 26px;">
-        <span class="kicker">Why Play This With Your Leadership Team?</span>
-        <h2 style="margin-bottom: 10px;">Five Minutes That Prevent Five Quarters of Adoption Theater</h2>
+      <div style="max-width: 74ch; margin-bottom: 32px;">
+        <span class="kicker">How This Simulation Works · The 5 States Explained</span>
+        <h2 style="margin-bottom: 10px;">
+          Inside the Five States of an AI-Native Enterprise Transformation
+        </h2>
         <p>
-          Every dilemma in this simulation is modeled directly on empirical field engagements
-          (including the FinCore 150-engineer controlled pilot, the 1,200-developer Golden Path
-          roadmap, and real-world autonomy failures). Run it live in a leadership offsite to spark
-          candid debate on quotas, verification gates, agent swarms, and CFO capacity framing.
+          Every organization starts trapped in the Coordination Paradox—losing 53%–63% of capacity
+          to status reporting, meetings, and manual alignment (“Work on Work”). Below is how
+          human leadership, AI agent swarms, and your Live Work Mix evolve across all five states:
         </p>
       </div>
-      <div class="btn-group" style="margin-top: 0;">
-        <a href={withBase('/slides/')} class="btn btn--primary">
-          Open 12-Slide Executive Overview Deck &rarr;
-        </a>
-        <a href={withBase('/toolkit/')} class="btn btn--secondary">
-          Run 3-Minute Readiness Diagnostic
-        </a>
-        <a href={withBase('/spec-driven-development/')} class="btn btn--secondary">
-          Explore Spec-Driven Development (SDD)
-        </a>
+
+      <div style="display: flex; flex-direction: column; gap: 18px; margin-bottom: 44px;">
+        {SIM_LEVELS.map((lv) => (
+          <article class="card" style={`border-left: 4px solid ${lv.themeColor}; padding: 22px 24px;`}>
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px;">
+              <span class="tag tag--work">{lv.code} · {lv.quarter}</span>
+              <span style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--brand-azure-ink);">
+                {lv.swarmTopology.join(' → ')}
+              </span>
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.38rem; font-weight: 500; margin-bottom: 8px;">
+              {lv.stageName}
+            </h3>
+            <p style="font-size: 0.93rem; margin-bottom: 14px;">{lv.stateSummary}</p>
+
+            <div class="grid-3" style="gap: 14px;">
+              <div style="background: var(--bg-canvas); border: 1px solid var(--border-hairline); border-radius: 6px; padding: 12px 14px;">
+                <div style="font-family: var(--font-mono); font-size: 0.67rem; font-weight: 700; text-transform: uppercase; color: var(--brand-navy); margin-bottom: 5px;">
+                  What Humans Do
+                </div>
+                <ul style="margin: 0; padding-left: 16px; font-size: 0.82rem; line-height: 1.48; color: var(--ink-secondary);">
+                  {lv.humanTasks.slice(0, 3).map((t) => (
+                    <li style="margin-bottom: 3px;">{t}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div style="background: var(--bg-tint-emerald); border: 1px solid rgba(4,120,87,0.22); border-radius: 6px; padding: 12px 14px;">
+                <div style="font-family: var(--font-mono); font-size: 0.67rem; font-weight: 700; text-transform: uppercase; color: var(--meta-color); margin-bottom: 5px;">
+                  What AI Agents Do
+                </div>
+                <ul style="margin: 0; padding-left: 16px; font-size: 0.82rem; line-height: 1.48; color: var(--ink-secondary);">
+                  {lv.agentTasks.slice(0, 3).map((t) => (
+                    <li style="margin-bottom: 3px;">{t}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div style="background: var(--bg-tint-navy); border: 1px solid rgba(24,64,112,0.18); border-radius: 6px; padding: 12px 14px;">
+                <div style="font-family: var(--font-mono); font-size: 0.67rem; font-weight: 700; text-transform: uppercase; color: var(--brand-azure-ink); margin-bottom: 5px;">
+                  Work-Mix Shift &amp; Unlock Goal
+                </div>
+                <p style="font-size: 0.81rem; line-height: 1.48; color: var(--ink-primary); margin: 0 0 6px;">
+                  {lv.workMixShiftFocus}
+                </p>
+                <p style="font-size: 0.79rem; line-height: 1.42; color: var(--ink-muted); margin: 0;">
+                  <strong>Unlock:</strong> {lv.unlockGoal}
+                </p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Direct Launch Cards for All 3 Simulated Companies -->
+      <div style="margin-bottom: 20px;">
+        <span class="kicker">Three Organizational Scenarios</span>
+        <h2 style="margin-bottom: 8px;">Jump Directly Into Any Company Profile</h2>
+        <p style="max-width: 68ch;">
+          Each organization begins with a distinct starting Work Mix, payroll scale, and TCO profile.
+          Launch any scenario directly (also accessible from <strong>Framework &rarr; Simulator</strong> in the top navigation):
+        </p>
+      </div>
+
+      <div class="grid-3" style="gap: 18px;">
+        {ORG_PROFILES.map((prof) => (
+          <div class="card" style="display: flex; flex-direction: column;">
+            <span class="tag tag--azure" style="align-self: flex-start; margin-bottom: 8px;">{prof.label}</span>
+            <h3 style="font-family: var(--font-serif); font-size: 1.32rem; margin-bottom: 6px;">
+              {prof.name}
+            </h3>
+            <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--brand-navy); font-weight: 700; margin-bottom: 8px;">
+              {prof.employees.toLocaleString()} Staff · ${prof.annualPayrollM}M Payroll · Baseline {prof.baselineMix.workPct}/{prof.baselineMix.coordPct}/{prof.baselineMix.metaPct}
+            </div>
+            <p style="font-size: 0.87rem; color: var(--ink-secondary); margin-bottom: 16px;">
+              {prof.startingChallenge}
+            </p>
+            <a
+              href={withBase(`/simulator/?org=${prof.id}`)}
+              class="btn btn--primary"
+              style="margin-top: auto; padding: 10px 14px; font-size: 0.85rem;"
+            >
+              Launch as {prof.name} CEO &rarr;
+            </a>
+          </div>
+        ))}
       </div>
     </div>
   </section>

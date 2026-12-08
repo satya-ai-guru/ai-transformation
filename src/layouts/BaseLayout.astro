@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, NAV_ITEMS, TOOLKIT_NAV, type NavItem } from '../data/site';
+import { SITE, NAV_ITEMS, TOOLKIT_NAV, type NavItem, type NavChildItem } from '../data/site';
 import { withBase } from '../lib/url';
 
 interface Props {
@@ -18,16 +18,22 @@ const {
 const fullTitle = title ? `${title} | ${SITE.title} — ${SITE.subtitle}` : `${SITE.title} — ${SITE.subtitle}`;
 
 function isActive(href: string): boolean {
-  const cleanHref = href.split('#')[0];
+  const cleanHref = href.split('#')[0].split('?')[0];
   const target = withBase(cleanHref).replace(/\/+$/, '');
   const current = currentPath.replace(/\/+$/, '');
   return current === target;
 }
 
+function isChildActive(child: NavChildItem): boolean {
+  if (isActive(child.href)) return true;
+  if (child.children) return child.children.some((grand) => isActive(grand.href));
+  return false;
+}
+
 function isGroupActive(item: NavItem): boolean {
   if (isActive(item.href)) return true;
   if (!item.children) return false;
-  return item.children.some((c) => isActive(c.href));
+  return item.children.some((c) => isChildActive(c));
 }
 ---
 
@@ -79,23 +85,62 @@ function isGroupActive(item: NavItem): boolean {
                     <span>{item.label}</span>
                     <span class="nav-caret" aria-hidden="true">&#9662;</span>
                   </button>
-                  <div class="nav-dropdown-panel" role="menu">
+                  <div
+                    class={`nav-dropdown-panel ${item.align === 'left' ? 'nav-dropdown-panel--left' : ''}`}
+                    role="menu"
+                  >
                     <div class="nav-dropdown-header">
-                      Dev Productivity &amp; Spec-Driven Development
+                      {item.dropdownHeader ?? item.label}
                     </div>
-                    {item.children.map((child) => (
-                      <a
-                        href={withBase(child.href)}
-                        role="menuitem"
-                        class={`nav-dropdown-item ${isActive(child.href) && !child.href.includes('#') ? 'is-active' : ''}`}
-                      >
-                        <div class="nav-dropdown-item-top">
-                          <span class="nav-dropdown-item-title">{child.label}</span>
-                          {child.tag && <span class="nav-dropdown-tag">{child.tag}</span>}
+                    {item.children.map((child) =>
+                      child.children ? (
+                        <div class="nav-subdropdown" data-nav-subdropdown>
+                          <a
+                            href={withBase(child.href)}
+                            role="menuitem"
+                            aria-haspopup="true"
+                            class={`nav-dropdown-item nav-subdropdown-trigger ${isChildActive(child) ? 'is-active' : ''}`}
+                          >
+                            <div class="nav-dropdown-item-top">
+                              <span class="nav-dropdown-item-title">{child.label}</span>
+                              {child.tag && <span class="nav-dropdown-tag nav-dropdown-tag--accent">{child.tag}</span>}
+                            </div>
+                            <span class="nav-dropdown-item-desc">{child.desc}</span>
+                          </a>
+
+                          <div class="nav-subdropdown-panel" role="menu" aria-label={`${child.label} companies`}>
+                            <div class="nav-dropdown-header">
+                              Choose Organization to Simulate
+                            </div>
+                            {child.children.map((grand) => (
+                              <a
+                                href={withBase(grand.href)}
+                                role="menuitem"
+                                class="nav-dropdown-item"
+                              >
+                                <div class="nav-dropdown-item-top">
+                                  <span class="nav-dropdown-item-title">{grand.label}</span>
+                                  {grand.tag && <span class="nav-dropdown-tag">{grand.tag}</span>}
+                                </div>
+                                <span class="nav-dropdown-item-desc">{grand.desc}</span>
+                              </a>
+                            ))}
+                          </div>
                         </div>
-                        <span class="nav-dropdown-item-desc">{child.desc}</span>
-                      </a>
-                    ))}
+                      ) : (
+                        <a
+                          href={withBase(child.href)}
+                          role="menuitem"
+                          class={`nav-dropdown-item ${isActive(child.href) && !child.href.includes('#') ? 'is-active' : ''}`}
+                        >
+                          <div class="nav-dropdown-item-top">
+                            <span class="nav-dropdown-item-title">{child.label}</span>
+                            {child.tag && <span class="nav-dropdown-tag">{child.tag}</span>}
+                          </div>
+                          <span class="nav-dropdown-item-desc">{child.desc}</span>
+                        </a>
+                      )
+                    )}
                   </div>
                 </div>
               ) : (
@@ -132,12 +177,23 @@ function isGroupActive(item: NavItem): boolean {
             <div class="mobile-nav-group">
               <div class="mobile-nav-group-label">{item.label}</div>
               {item.children.map((child) => (
-                <a
-                  href={withBase(child.href)}
-                  class={`nav-link mobile-nav-child ${isActive(child.href) && !child.href.includes('#') ? 'is-active' : ''}`}
-                >
-                  {child.label}
-                </a>
+                <>
+                  <a
+                    href={withBase(child.href)}
+                    class={`nav-link mobile-nav-child ${isActive(child.href) && !child.href.includes('#') ? 'is-active' : ''}`}
+                  >
+                    {child.label}
+                  </a>
+                  {child.children && (
+                    <div class="mobile-nav-sublist">
+                      {child.children.map((grand) => (
+                        <a href={withBase(grand.href)} class="nav-link mobile-nav-grandchild">
+                          &rarr; {grand.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </>
               ))}
             </div>
           ) : (
@@ -236,8 +292,16 @@ function isGroupActive(item: NavItem): boolean {
         if (!trigger) return;
         trigger.addEventListener('click', (e) => {
           e.stopPropagation();
-          const isOpen = dd.classList.toggle('is-open');
-          trigger.setAttribute('aria-expanded', String(isOpen));
+          const willOpen = !dd.classList.contains('is-open');
+          dropdowns.forEach((other) => {
+            other.classList.remove('is-open');
+            const ot = other.querySelector('.nav-dropdown-trigger');
+            if (ot) ot.setAttribute('aria-expanded', 'false');
+          });
+          if (willOpen) {
+            dd.classList.add('is-open');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
         });
       });
 

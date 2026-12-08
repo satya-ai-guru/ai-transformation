@@ -397,6 +397,55 @@ p:last-child {
   z-index: 140;
 }
 
+.nav-dropdown-panel--left {
+  right: auto;
+  left: -12px;
+}
+
+/* Nested Sub-Dropdown Flyout (Framework -> Simulator -> Companies) */
+.nav-subdropdown {
+  position: relative;
+}
+
+.nav-subdropdown-panel {
+  position: absolute;
+  top: -10px;
+  left: calc(100% + 10px);
+  width: 350px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 10px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-6px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+  z-index: 150;
+}
+
+/* Hover bridge between parent dropdown item and right-opening sub-panel */
+.nav-subdropdown::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  bottom: -10px;
+  left: 100%;
+  width: 14px;
+}
+
+.nav-subdropdown:hover .nav-subdropdown-panel,
+.nav-subdropdown:focus-within .nav-subdropdown-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+.nav-dropdown-tag--accent {
+  background: var(--bg-tint-emerald);
+  color: var(--meta-color);
+}
+
 /* Invisible hover bridge so moving mouse down into panel never closes it */
 .nav-dropdown::after {
   content: '';
@@ -500,6 +549,21 @@ p:last-child {
 .mobile-nav-child {
   padding: 9px 12px !important;
   font-size: 0.92rem !important;
+}
+
+.mobile-nav-sublist {
+  padding-left: 16px;
+  margin: 2px 0 6px;
+  border-left: 2px solid rgba(24, 64, 112, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mobile-nav-grandchild {
+  padding: 7px 10px !important;
+  font-size: 0.84rem !important;
+  color: var(--ink-muted) !important;
 }
 
 /* Buttons */
