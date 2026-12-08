@@ -1,0 +1,50 @@
+---
+import { CAPABILITY_SPRINT_90 } from '../../data/humanAdvantage';
+---
+
+<div class="exhibit">
+  <div class="exhibit-header">
+    <div class="exhibit-label">Exhibit 3 · Deliberate Practice Blueprint</div>
+    <div class="exhibit-title">The 90-Day Capability Acceleration Roadmap</div>
+  </div>
+
+  <div class="grid-3" style="gap: 18px; align-items: stretch;">
+    {CAPABILITY_SPRINT_90.map((item) => (
+      <div
+        style={`display: flex; flex-direction: column; border: 1px solid var(--border-strong); border-radius: var(--radius-md); overflow: hidden; background: var(--bg-paper);`}
+      >
+        <div style={`background: ${item.accent}; color: #ffffff; padding: 16px 18px;`}>
+          <div style="font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.88; margin-bottom: 4px;">
+            {item.days} · {item.phase}
+          </div>
+          <div style="font-family: var(--font-serif); font-size: 1.24rem; font-weight: 500; line-height: 1.2; color: #ffffff;">
+            {item.title}
+          </div>
+        </div>
+
+        <div style="padding: 18px; display: flex; flex-direction: column; flex: 1;">
+          <ul style="margin: 0 0 18px; padding-left: 18px; font-size: 0.87rem; line-height: 1.55; color: var(--ink-secondary);">
+            {item.actions.map((act) => (
+              <li style="margin-bottom: 8px;">{act}</li>
+            ))}
+          </ul>
+
+          <div
+            style={`margin-top: auto; background: ${item.bgTint}; border: 1px solid ${item.accent}; border-radius: var(--radius-sm); padding: 12px 14px;`}
+          >
+            <div style={`font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: ${item.accent}; margin-bottom: 4px;`}>
+              Key Deliverable
+            </div>
+            <div style="font-size: 0.84rem; font-weight: 600; color: var(--ink-primary); line-height: 1.45;">
+              {item.deliverable}
+            </div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="exhibit-note">
+    Source: Satya Gunampalli, <em>The Human Advantage in the Age of AI</em> (December 2026). Human advantage cannot be acquired passively through webinars—it must be forged through structured, high-feedback practice.
+  </div>
+</div>

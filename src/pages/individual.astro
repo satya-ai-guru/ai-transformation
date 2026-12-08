@@ -1,56 +1,265 @@
 ---
 import PillarLayout from '../layouts/PillarLayout.astro';
+import CapabilityStackDiagram from '../components/diagrams/CapabilityStackDiagram.astro';
+import NinetyDayCapabilityRoadmap from '../components/diagrams/NinetyDayCapabilityRoadmap.astro';
+import {
+  HUMAN_ADVANTAGE_META,
+  OPERATING_SHIFT_TABLE,
+  EIGHT_CAPABILITIES,
+} from '../data/humanAdvantage';
 import { withBase } from '../lib/url';
 
 const toc = [
-  { id: 'power-user', label: 'The AI Power User Shift' },
+  { id: 'idea-in-brief', label: 'Idea in Brief & The Paradox' },
+  { id: 'intelligence-director', label: 'Task Producer → Intelligence Director' },
+  { id: 'cognitive-core', label: 'Part I: Taste, Vision, Clarity & Judgment' },
+  { id: 'systems-impact', label: 'Part II: Systems, Agents, Curiosity & Influence' },
+  { id: 'capability-stack', label: 'Exhibit 1: 5-Layer Capability Stack' },
+  { id: 'capability-sprint', label: 'Exhibit 3: 90-Day Acceleration Sprint' },
   { id: 'systems-vs-vibe', label: 'Systems Thinking vs. Vibe Coding' },
-  { id: 'four-skills', label: 'Four Meta-Skills to Cultivate' },
   { id: 'focus-time', label: 'Protecting Deep Focus Time' },
-  { id: 'role-rebalancing', label: 'Rebalancing Time by Role' },
-  { id: 'tpm-week', label: 'Exhibit: Rebuilding a TPM’s Week' },
+  { id: 'role-rebalancing', label: 'Rebalancing Time & TPM Week' },
 ];
+
+const partOneCaps = EIGHT_CAPABILITIES.filter((c) => c.part.startsWith('Part I ·'));
+const partTwoCaps = EIGHT_CAPABILITIES.filter((c) => c.part.startsWith('Part II ·'));
 ---
 
 <PillarLayout
-  title="Individual AI Adoption & Power Users"
-  description="How individuals move from shallow prompting and reckless vibe coding to AI Power Users grounded in systems thinking, verification, focus time, and role rebalancing."
-  kicker="Pillar 02 · Layer 1 — Individual Mastery"
-  headline="Individual AI Adoption: From Passive Tool User to AI Power User"
-  lead="Most professionals use AI the way they used search engines in 2002. True individual leverage comes from pairing AI speed with systems thinking, verification rigor, and deliberate personal workflows."
-  readTime="10 min read"
-  pillarTag="Layer 1 · Individual"
+  title="The Human Advantage in the Age of AI"
+  description="Developing taste, vision, judgment, and clarity of thought when intelligence becomes abundant — the 8 foundational capabilities, 5-layer Human Capability Stack, and 90-day deliberate practice sprint by Satya Gunampalli."
+  kicker="Pillar 02 · Layer 1 — Executive Whitepaper (December 2026)"
+  headline="The Human Advantage in the Age of AI"
+  lead="When autonomous systems can research, write, architect, and execute at extraordinary speed, competitive advantage no longer belongs to those who know the most tools. It belongs to leaders with the taste to recognize excellence, the clarity to frame the right problems, and the judgment to direct machine intelligence toward enduring outcomes."
+  readTime="15 min read"
+  pillarTag="Layer 1 · Human Advantage"
   toc={toc}
   prev={{ label: 'Organizational AI Transformation', href: '/framework/' }}
   next={{ label: 'Team-Level Adoption: The 90-Day Playbook', href: '/teams/' }}
 >
-  <section id="power-user">
-    <h2>From Tool User to Capability Amplifier</h2>
+  <section id="idea-in-brief">
+    <div class="idea-brief">
+      <div class="idea-brief-header">Executive Summary · Idea in Brief</div>
+      <div class="idea-brief-grid">
+        <div class="idea-brief-item">
+          <h4>The Paradox</h4>
+          <p>
+            AI now gives a single individual the productive leverage of an entire multidisciplinary
+            team. Yet identical access to frontier models and agents is{' '}
+            <strong>widening—not narrowing—the performance gap</strong>. One person produces
+            breakthroughs; another produces average work, faster.
+          </p>
+        </div>
+        <div class="idea-brief-item">
+          <h4>The Shift</h4>
+          <p>
+            Technical syntax, tool inventory, and prompt tricks commoditize rapidly. As the marginal
+            cost of generating code, prose, and analysis approaches zero, human value shifts from{' '}
+            <strong>producing work</strong> to{' '}
+            <strong>recognizing, framing, directing, evaluating, and elevating work</strong>.
+          </p>
+        </div>
+        <div class="idea-brief-item">
+          <h4>The Imperative</h4>
+          <p>
+            Leaders and knowledge workers must deliberately cultivate an{' '}
+            <strong>eight-pillar capability portfolio</strong>—anchored by taste, vision, clarity,
+            judgment, systems thinking, agent orchestration, curiosity, and influence—forged through
+            a structured <strong>90-day practice sprint</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <h2>The Emerging AI Productivity Paradox</h2>
     <p>
-      Across almost every company that distributes AI licenses, a stark bimodal pattern appears
-      within 60 days. Roughly six in ten employees open the tool occasionally to rewrite an email or
-      ask a quick question, seeing little change in their real work. Meanwhile, a small cohort of{' '}
-      <strong>AI Power Users</strong> quietly multiplies its problem-solving capacity.
+      We have crossed a historic threshold in the economics of cognitive labor. For the first time,
+      a single professional can command capabilities that once required an entire cross-functional
+      organization: researchers, software engineers, financial analysts, writers, designers, and
+      strategists—all accessible on demand through frontier AI models and autonomous agents. One
+      determined individual can now execute at the scale of a department.
     </p>
     <p>
-      An AI Power User is rarely the most senior technologist or the person who memorized the most
-      syntax. The differentiator is <strong>mindset and workflow discipline</strong>. Instead of
-      treating AI as an oracle that hands back a finished answer on prompt one, power users treat it
-      as a capability amplifier in an iterative dialogue:
+      Yet beneath this unprecedented democratization lies a striking paradox. Give two executives or
+      engineers the exact same models, tools, and autonomous workflows: one delivers
+      category-defining strategy and elegant systems; the other generates polished mediocrity at
+      industrial speed. The true differentiator is rarely tool fluency—it is the quality of a
+      person’s underlying thinking, the calibration of their judgment, and their capacity to direct
+      abundant intelligence toward outcomes that genuinely matter.
     </p>
-    <ul>
-      <li><strong>Context Framing:</strong> Supplying architectural invariants, constraints, business intent, and failure criteria up front.</li>
-      <li><strong>Hypothesis Expansion:</strong> Asking AI to propose three trade-off designs, stress-test assumptions, or surface edge cases before committing to implementation.</li>
-      <li><strong>Personal Workflow Automation:</strong> Turning repeated friction—PR summarization, log triage, meeting synthesis, test scaffolding—into durable reusable routines.</li>
-      <li><strong>Uncompromising Technical Judgment:</strong> Treating every machine output as a draft produced by a fast, tireless, occasionally overconfident junior collaborator.</li>
-    </ul>
+
+    <blockquote class="pull-quote">
+      “{HUMAN_ADVANTAGE_META.signatureQuote}”
+      <cite>— {HUMAN_ADVANTAGE_META.author}, {HUMAN_ADVANTAGE_META.title} ({HUMAN_ADVANTAGE_META.date})</cite>
+    </blockquote>
+  </section>
+
+  <section id="intelligence-director">
+    <h2>From Task Producer to Intelligence Director</h2>
+    <p>
+      To thrive in an era of abundant synthetic intelligence, professionals must consciously migrate
+      from the legacy operating model of individual production to an executive model of cognitive
+      direction:
+    </p>
+
+    <div class="exhibit">
+      <div class="exhibit-header">
+        <div class="exhibit-label">Operating Model Migration</div>
+        <div class="exhibit-title">Legacy Production Model vs. AI-Era Human Advantage</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Legacy Production Model</th>
+              <th>AI-Era Human Advantage</th>
+            </tr>
+          </thead>
+          <tbody>
+            {OPERATING_SHIFT_TABLE.map((row) => (
+              <tr>
+                <td><strong>{row.dimension}</strong></td>
+                <td>{row.legacy}</td>
+                <td style="background: var(--bg-tint-navy); color: var(--ink-primary); font-weight: 600;">{row.aiEra}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="cognitive-core">
+    <h2>Part I — The Cognitive &amp; Strategic Core</h2>
+    <p>
+      Making the transition from task producer to intelligence director is neither automatic nor
+      purely technical. It starts with four distinctly human cognitive capabilities that become
+      exponentially more valuable as machine intelligence grows more powerful.
+    </p>
+
+    <div style="display: flex; flex-direction: column; gap: 22px; margin-top: 24px;">
+      {partOneCaps.map((cap) => (
+        <article class="card" style="border-top: 3px solid var(--brand-navy);">
+          <div class="card-meta">Capability {cap.number} · {cap.part}</div>
+          <h3 style="font-family: var(--font-serif); font-size: 1.48rem; font-weight: 500; margin-bottom: 4px;">
+            {cap.title}
+          </h3>
+          <div style="font-size: 0.92rem; font-weight: 600; color: var(--brand-azure-ink); margin-bottom: 12px;">
+            {cap.subtitle}
+          </div>
+          <p style="font-size: 0.94rem;">{cap.summary}</p>
+
+          <div class={cap.highlights.length === 3 ? 'grid-3' : 'grid-2'} style="gap: 14px; margin-top: 14px;">
+            {cap.highlights.map((h) => (
+              <div style="background: var(--bg-canvas); border: 1px solid var(--border-hairline); border-radius: var(--radius-sm); padding: 14px;">
+                <div style="font-weight: 700; font-size: 0.87rem; color: var(--ink-primary); margin-bottom: 4px;">
+                  {h.label}
+                </div>
+                <p style="font-size: 0.84rem; color: var(--ink-secondary); margin: 0; line-height: 1.5;">
+                  {h.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {cap.callout && (
+            <div class={`callout callout--${cap.callout.variant}`} style="margin: 18px 0 0;">
+              <div class="callout-title">{cap.callout.kicker} — {cap.callout.title}</div>
+              <p style="margin: 0; font-size: 0.92rem; font-style: italic; color: var(--ink-primary);">
+                {cap.callout.body}
+              </p>
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="systems-impact">
+    <h2>Part II — Systems, Orchestration &amp; Organizational Impact</h2>
+    <p>
+      Sharp individual judgment must be paired with systemic execution leverage. Capabilities 05
+      through 08 connect cognitive clarity to end-to-end enterprise value chains, long-running
+      autonomous agent teams, rapid domain learning, and stakeholder alignment.
+    </p>
+
+    <div style="display: flex; flex-direction: column; gap: 22px; margin-top: 24px;">
+      {partTwoCaps.map((cap) => (
+        <article class="card" style="border-top: 3px solid var(--meta-color);">
+          <div class="card-meta" style="color: var(--meta-color);">Capability {cap.number} · {cap.part}</div>
+          <h3 style="font-family: var(--font-serif); font-size: 1.48rem; font-weight: 500; margin-bottom: 4px;">
+            {cap.title}
+          </h3>
+          <div style="font-size: 0.92rem; font-weight: 600; color: var(--brand-navy); margin-bottom: 12px;">
+            {cap.subtitle}
+          </div>
+          <p style="font-size: 0.94rem;">{cap.summary}</p>
+
+          <div class={cap.highlights.length === 3 ? 'grid-3' : 'grid-2'} style="gap: 14px; margin-top: 14px;">
+            {cap.highlights.map((h) => (
+              <div style="background: var(--bg-canvas); border: 1px solid var(--border-hairline); border-radius: var(--radius-sm); padding: 14px;">
+                <div style="font-weight: 700; font-size: 0.87rem; color: var(--ink-primary); margin-bottom: 4px;">
+                  {h.label}
+                </div>
+                <p style="font-size: 0.84rem; color: var(--ink-secondary); margin: 0; line-height: 1.5;">
+                  {h.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {cap.number === '06' && (
+            <div style="margin-top: 14px; font-size: 0.88rem;">
+              Deep dive into hierarchical delegation, weak vs. strong directives, and domain verification gates in{' '}
+              <a href={withBase('/agents/#long-running-agents')}>
+                <strong>Pillar 04: Operating Model for Long-Running AI Agents &rarr;</strong>
+              </a>
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="capability-stack">
+    <h2>The AI-Era Human Capability Stack</h2>
+    <p>
+      Together, these eight capabilities form a five-layer reinforcing architecture. Notably,
+      hands-on technical proficiency with AI tools occupies only one layer of the stack. A
+      professional who masters agent tooling without judgment or taste simply scales mediocre
+      output; conversely, a strategist with sharp judgment who cannot orchestrate AI forfeits
+      massive execution leverage. Extraordinary leaders integrate all five layers.
+    </p>
+
+    <CapabilityStackDiagram />
+  </section>
+
+  <section id="capability-sprint">
+    <h2>Deliberate Practice Blueprint: The 90-Day Capability Sprint</h2>
+    <p>
+      Human advantage in the age of AI cannot be acquired passively by reading articles or attending
+      webinars. It must be forged through deliberate, high-feedback practice across three structured
+      30-day phases—each anchored to a concrete, verifiable deliverable.
+    </p>
+
+    <NinetyDayCapabilityRoadmap />
+
+    <div class="callout callout--navy">
+      <div class="callout-title">Executive Alignment Tip</div>
+      <p style="margin: 0; font-size: 0.93rem;">
+        Want to see how this 90-day personal capability sprint synchronizes with a company-wide
+        rollout? Review <strong>Slide 11 (The Dual-Track 90-Day Roadmap)</strong> in the{' '}
+        <a href={withBase('/slides/')}><strong>Executive Overview Slides &rarr;</strong></a>
+      </p>
+    </div>
   </section>
 
   <section id="systems-vs-vibe">
-    <h2>Systems Thinking vs. "Vibe Coding"</h2>
+    <h2>Systems Thinking vs. “Vibe Coding”</h2>
     <p>
-      Intuitive, prompt-first generation—"vibe coding"—has dramatically lowered the cost of
-      prototyping and MVPs. Yet when teams apply an "Accept All" mentality to production software or
+      Intuitive, prompt-first generation—“vibe coding”—has dramatically lowered the cost of
+      prototyping and MVPs. Yet when teams apply an “Accept All” mentality to production software or
       mission-critical operations without understanding the underlying system, velocity turns into
       fragility. Empirical studies (GitClear, Stanford security research, and DORA) show that
       unguarded AI generation correlates with higher code duplication, rising security gaps, and
@@ -59,8 +268,8 @@ const toc = [
 
     <div class="exhibit">
       <div class="exhibit-header">
-        <div class="exhibit-label">Exhibit 1 · Individual Discipline Matrix</div>
-        <div class="exhibit-title">Unguided "Vibe Coding" vs. Systems-Informed AI Orchestration</div>
+        <div class="exhibit-label">Applied Discipline Matrix</div>
+        <div class="exhibit-title">Unguided “Vibe Coding” vs. Systems-Informed AI Orchestration</div>
       </div>
       <div class="table-wrap">
         <table class="data-table">
@@ -74,12 +283,12 @@ const toc = [
           <tbody>
             <tr>
               <td><strong>Starting Point</strong></td>
-              <td>Prompt straight to implementation; "code first, understand never."</td>
+              <td>Prompt straight to implementation; “code first, understand never.”</td>
               <td>Define system boundaries, module contracts, and failure modes first.</td>
             </tr>
             <tr>
               <td><strong>Review Posture</strong></td>
-              <td>Skims output; clicks "Accept All" if the happy path runs.</td>
+              <td>Skims output; clicks “Accept All” if the happy path runs.</td>
               <td>Audits edge cases, security boundaries, coupling, and long-term maintainability.</td>
             </tr>
             <tr>
@@ -89,13 +298,13 @@ const toc = [
             </tr>
             <tr>
               <td><strong>Debugging &amp; Debt</strong></td>
-              <td>"Debugging in the dark"; accelerating technical debt and 2.5&times; rework.</td>
+              <td>“Debugging in the dark”; accelerating technical debt and 2.5&times; rework.</td>
               <td>Root-cause analysis via feedback loops; high 30-day code survival rate.</td>
             </tr>
             <tr>
               <td><strong>Skill Trajectory</strong></td>
               <td>Gradual cognitive atrophy and loss of architectural intuition.</td>
-              <td>Compounding mastery—elevated from syntax typist to system designer.</td>
+              <td>Compounding mastery—elevated from syntax typist to intelligence director.</td>
             </tr>
           </tbody>
         </table>
@@ -112,55 +321,12 @@ const toc = [
     </div>
   </section>
 
-  <section id="four-skills">
-    <h2>Four Core Meta-Skills for the AI Era</h2>
-    <p>
-      As AI absorbs routine drafting and boilerplate implementation, individual value shifts sharply
-      upward to four durable capabilities that leaders should explicitly cultivate in every role:
-    </p>
-    <div class="grid-2" style="margin-top: 20px;">
-      <div class="card">
-        <div class="card-meta">Skill 01</div>
-        <h3 style="margin-bottom: 8px;">Systems &amp; Architectural Thinking</h3>
-        <p style="font-size: 0.91rem;">
-          Seeing interconnectedness, feedback loops, time delays, and downstream ripple effects.
-          Applying SOLID, separation of concerns, high cohesion, and low coupling to keep AI-assisted
-          systems evolvable.
-        </p>
-      </div>
-      <div class="card">
-        <div class="card-meta">Skill 02</div>
-        <h3 style="margin-bottom: 8px;">Context &amp; Workflow Engineering</h3>
-        <p style="font-size: 0.91rem;">
-          Knowing what institutional context, constraints, examples, and verification criteria an AI
-          model needs—and codifying successful interactions into repeatable personal and team skills.
-        </p>
-      </div>
-      <div class="card">
-        <div class="card-meta">Skill 03</div>
-        <h3 style="margin-bottom: 8px;">Critical Evaluation &amp; Verification</h3>
-        <p style="font-size: 0.91rem;">
-          Spotting hallucinated APIs, silent logic flaws, security anti-patterns, and brittle
-          assumptions. Never delegating ownership of correctness to a probabilistic model.
-        </p>
-      </div>
-      <div class="card">
-        <div class="card-meta">Skill 04</div>
-        <h3 style="margin-bottom: 8px;">Agent Orchestration</h3>
-        <p style="font-size: 0.91rem;">
-          Decomposing ambiguous goals into verifiable work units, delegating bounded tasks to
-          specialized AI agents, and synthesizing outputs while keeping human judgment at the helm.
-        </p>
-      </div>
-    </div>
-  </section>
-
   <section id="focus-time">
     <h2>Protecting Deep Focus Time</h2>
     <p>
       A surprising finding from developer productivity telemetry: high AI usage can still result in
-      flat delivery velocity when constant chat interactions fragment concentration. Every back-and-forth
-      prompt is a micro-interruption if poorly structured.
+      flat delivery velocity when constant chat interactions fragment concentration. Every
+      back-and-forth prompt is a micro-interruption if poorly structured.
     </p>
     <p>
       High-performing individuals and teams protect <strong>two-hour Focus Windows</strong>—uninterrupted
@@ -171,7 +337,7 @@ const toc = [
   </section>
 
   <section id="role-rebalancing">
-    <h2>Rebalancing Time by Role</h2>
+    <h2>Rebalancing Time by Role &amp; Rebuilding a TPM’s Week</h2>
     <p>
       Individual AI adoption is not complete when someone finishes tasks faster—it succeeds when the
       recovered time shifts deliberately toward higher-leverage <em>Work</em> and{' '}
@@ -181,7 +347,7 @@ const toc = [
 
     <div class="exhibit">
       <div class="exhibit-header">
-        <div class="exhibit-label">Exhibit 2 · Planning Framework</div>
+        <div class="exhibit-label">Planning Framework</div>
         <div class="exhibit-title">Directional Target Time Allocation Across Roles</div>
       </div>
       <div class="table-wrap">
@@ -242,22 +408,13 @@ const toc = [
         </table>
       </div>
       <div class="exhibit-note">
-        Directional planning framework from <em>The Three Kinds of Work</em>. Model your own week interactively in the <a href={withBase('/toolkit/')}>Three Kinds of Work Simulator</a>.
+        Model your own week interactively in the <a href={withBase('/toolkit/')}>Three Kinds of Work Simulator</a>.
       </div>
     </div>
-  </section>
 
-  <section id="tpm-week">
-    <h2>Exhibit: Rebuilding a TPM’s Week</h2>
-    <p>
-      Roles sitting at the center of organizational coordination—TPMs, project leads, and engineering
-      managers—experience the sharpest transformation when AI absorbs routine consolidation. The
-      manager’s job shifts from <em>coordinating activity</em> to <em>designing the system</em>.
-    </p>
-
-    <div class="grid-2">
+    <div class="grid-2" style="margin-top: 24px;">
       <div class="card" style="border-top: 3px solid var(--coord-color);">
-        <div class="card-meta" style="color: var(--coord-color);">Today · Illustrative 40 Hours</div>
+        <div class="card-meta" style="color: var(--coord-color);">Today · Illustrative 40-Hour TPM Week</div>
         <h3 style="margin-bottom: 14px;">Coordination-Heavy Week</h3>
         <ul style="font-size: 0.92rem; margin-bottom: 0;">
           <li><strong>16 hrs</strong> — Program execution &amp; problem solving</li>
@@ -269,7 +426,7 @@ const toc = [
       </div>
 
       <div class="card" style="border-top: 3px solid var(--meta-color); background: var(--bg-tint-emerald);">
-        <div class="card-meta" style="color: var(--meta-color);">AI-Enabled · Illustrative 40 Hours</div>
+        <div class="card-meta" style="color: var(--meta-color);">AI-Enabled · Illustrative 40-Hour TPM Week</div>
         <h3 style="margin-bottom: 14px;">System-Designer Week</h3>
         <ul style="font-size: 0.92rem; margin-bottom: 0;">
           <li><strong>18 hrs</strong> — Program execution &amp; hard dependency resolution</li>
@@ -280,5 +437,13 @@ const toc = [
         </ul>
       </div>
     </div>
+
+    <blockquote class="pull-quote" style="margin-top: 40px;">
+      “{HUMAN_ADVANTAGE_META.concludingQuote} The organizations and leaders who prevail in the
+      decade ahead will not be the ones running the most prompts—they will be the ones raising the
+      standard of human thinking high enough to direct machine intelligence toward work that truly
+      endures.”
+      <cite>— Satya Gunampalli, The Leadership Imperative</cite>
+    </blockquote>
   </section>
 </PillarLayout>

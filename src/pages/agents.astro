@@ -1,11 +1,14 @@
 ---
 import PillarLayout from '../layouts/PillarLayout.astro';
 import LivingContextDiagram from '../components/diagrams/LivingContextDiagram.astro';
+import LongRunningAgentModel from '../components/diagrams/LongRunningAgentModel.astro';
 import AgentExplorer from '../components/tools/AgentExplorer';
+import { VERIFICATION_GATES } from '../data/humanAdvantage';
 
 const toc = [
   { id: 'beyond-copilots', label: 'Why Stateless Copilots Plateau' },
   { id: 'living-context', label: 'The Living Org Context Layer' },
+  { id: 'long-running-agents', label: 'Operating Model: Long-Running Agents' },
   { id: 'continuous-refresh', label: 'Continuously Updating Context' },
   { id: 'agent-blueprints', label: '10 AI Agent Teammates' },
   { id: 'autonomy-ladder', label: 'Autonomy Ladder & Boundaries' },
@@ -14,12 +17,12 @@ const toc = [
 ---
 
 <PillarLayout
-  title="Context-Connected AI Agents as Teammates"
-  description="How AI agents connect to live organizational systems, continuously update institutional context, absorb work on work, and collaborate as governed digital teammates."
+  title="Context-Connected & Long-Running AI Agents"
+  description="How AI agents connect to live organizational systems, run hierarchical multi-agent workflows with independent verification gates, continuously update institutional context, and act as governed digital teammates."
   kicker="Pillar 04 · Layer 3 — The AI-Native Frontier"
-  headline="Context-Connected AI Agents That Continuously Update Org Memory and Act as Teammates"
-  lead="First-wave copilots wait passively in a chat window and forget everything when the tab closes. AI-native organizations wire specialized agents directly into live organizational context—so they act as teammates that keep institutional memory perpetually current."
-  readTime="13 min read"
+  headline="Context-Connected & Long-Running AI Agents as Governed Digital Teammates"
+  lead="First-wave copilots wait passively in a chat window and forget everything when the tab closes. AI-native organizations wire hierarchical, long-running agents into live organizational context—enforcing persistent memory, independent verification gates, and accountable human sign-off."
+  readTime="15 min read"
   pillarTag="Layer 3 · AI Teammates"
   toc={toc}
   prev={{ label: 'Team-Level Adoption: The 90-Day Playbook', href: '/teams/' }}
@@ -119,6 +122,96 @@ const toc = [
     </p>
 
     <LivingContextDiagram />
+  </section>
+
+  <section id="long-running-agents">
+    <h2>Operating Model for Long-Running AI Agents (Six Disciplines)</h2>
+    <p>
+      As detailed in <em>The Human Advantage in the Age of AI</em>, enterprise execution is moving
+      rapidly beyond short conversational loops toward persistent, long-running agents that
+      research, code, inspect repositories, run test suites, analyze datasets, and coordinate peer
+      agents over extended horizons. Directing this workforce shifts the human role from task
+      executor to <strong>execution architect</strong> across six disciplines:
+    </p>
+
+    <LongRunningAgentModel />
+
+    <h3>A. Define Outcomes and Quality Standards, Not Vague Tasks</h3>
+    <div class="exhibit" style="margin-top: 14px;">
+      <div class="exhibit-header">
+        <div class="exhibit-label">Directive Craft · Activity vs. Outcome</div>
+        <div class="exhibit-title">From Vague Delegation to Evidence-Backed Execution</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 34%;">Weak Directive (Activity-Focused)</th>
+              <th style="width: 66%;">Strong Directive (Outcome &amp; Quality-Focused)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color: var(--ink-muted);">“Research competitors and prepare a report.”</td>
+              <td style="background: var(--bg-tint-emerald); color: var(--ink-primary);">
+                “Identify our ten most relevant competitors. Compare product capabilities, pricing
+                tiers, target segments, distribution models, and defensible differentiation using
+                primary sources. Cite evidence for every factual claim, flag information gaps, and
+                produce an executive brief recommending our optimal market position.”
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3>B. Persistent Context &amp; C. Hierarchical Delegation</h3>
+    <p>
+      Autonomous agents operating without durable context repeatedly rediscover facts and drift
+      into inconsistent decisions. High-performing environments maintain structured project briefs,
+      architectural constraints, decision logs, explicit definitions of success, known risk
+      registers, and live task state—paired with clear role separation across a Lead Orchestrator
+      and specialized Research, Engineering, Testing, and Critic agents.
+    </p>
+
+    <h3>D. Embed Independent Verification Gates into Every Workflow</h3>
+    <p>
+      Never confuse task completion with outcome validation. Every long-running agent workflow must
+      prove correctness against objective domain gates before advancing to human sign-off:
+    </p>
+    <div class="exhibit" style="margin-top: 14px;">
+      <div class="exhibit-header">
+        <div class="exhibit-label">Verification Architecture</div>
+        <div class="exhibit-title">Mandatory Domain Verification Gates</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 28%;">Domain</th>
+              <th style="width: 72%;">Mandatory Verification Gates</th>
+            </tr>
+          </thead>
+          <tbody>
+            {VERIFICATION_GATES.map((row) => (
+              <tr>
+                <td><strong>{row.domain}</strong></td>
+                <td>{row.gates}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3>E. Orchestrate Deliberately &amp; F. Govern Without Micromanaging</h3>
+    <p>
+      Skilled directors know when a single agent suffices, when two independent agents should
+      investigate the same problem for cross-verification, and when a human domain expert must
+      intervene. Replace micromanagement with explicit governance checkpoints: scope boundaries,
+      permitted actions, mandatory stop conditions, approval gates, and escalation triggers—creating
+      disciplined autonomy rather than unchecked activity.
+    </p>
   </section>
 
   <section id="continuous-refresh">

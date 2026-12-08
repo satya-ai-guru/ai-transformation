@@ -11,52 +11,60 @@ import { withBase } from '../lib/url';
   <!-- Editorial Hero -->
   <section class="section" style="padding: 68px 0 56px; background: linear-gradient(180deg, #ffffff 0%, var(--bg-canvas) 100%); border-bottom: 1px solid var(--border-hairline);">
     <div class="container">
-      <div style="display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.75fr); gap: 48px; align-items: center;" class="hero-grid">
+      <div style="display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.78fr); gap: 48px; align-items: center;" class="hero-grid">
         <div>
           <span class="kicker">Satya Gunampalli · G5InfoTech · AI Transformation</span>
           <h1 style="margin-bottom: 20px;">
-            Most organizations have bought AI tools. Few have redesigned how work gets done.
+            When intelligence becomes abundant, human taste, clarity, and operating design decide who wins.
           </h1>
           <p class="lead" style="margin-bottom: 14px;">
-            AI’s biggest payoff will not come from drafting status decks faster. It will come from
-            building three compounding layers of organizational capability—<strong>AI Power Users</strong>,
-            <strong>disciplined team rhythms</strong>, and <strong>context-connected AI agent teammates</strong>—and
-            reinvesting the freed capacity into redesigning the system itself.
+            Identical access to frontier AI is widening—not narrowing—the performance gap. Durable
+            advantage comes from uniting three compounding layers—<strong>the Human Advantage</strong>
+            (taste, vision, clarity, and judgment), <strong>disciplined team rhythms</strong>, and{' '}
+            <strong>context-connected AI teammates</strong>—to redesign how work itself gets done.
           </p>
           <p style="font-size: 0.96rem; color: var(--ink-muted); max-width: 60ch;">
-            Pragmatic thought leadership, operating frameworks, and self-serve executive diagnostics
-            grounded in 30+ years of enterprise infrastructure, SRE, and technical program leadership.
+            Executive whitepapers, boardroom overview slides, operating frameworks, and self-serve
+            diagnostics grounded in 30+ years of enterprise infrastructure, SRE, and technical program
+            leadership.
           </p>
           <div class="btn-group">
-            <a href={withBase('/framework/')} class="btn btn--primary">
-              Explore the Transformation Framework &rarr;
+            <a href={withBase('/slides/')} class="btn btn--primary">
+              View Executive Overview Slides &rarr;
+            </a>
+            <a href={withBase('/individual/')} class="btn btn--secondary">
+              Read: The Human Advantage
             </a>
             <a href={withBase('/toolkit/')} class="btn btn--secondary">
-              Run 3-Minute AI Readiness Diagnostic
+              3-Min Readiness Diagnostic
             </a>
           </div>
         </div>
 
-        <aside style="background: var(--bg-paper); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-md);">
-          <div style="display: flex; align-items: center; gap: 12px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--border-hairline);">
+        <aside style="background: var(--bg-paper); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow-md);">
+          <div style="display: flex; align-items: center; gap: 12px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--border-hairline);">
             <img src={withBase('/images/g5infotech-logo.png')} alt="G5 InfoTech" style="height: 36px; width: auto;" />
             <div>
               <div style="font-family: var(--font-serif); font-weight: 600; font-size: 1rem; color: var(--ink-primary);">Executive Briefings</div>
               <div style="font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted);">G5InfoTech Advisory Practice</div>
             </div>
           </div>
-          <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="display: flex; flex-direction: column; gap: 13px;">
+            <a href={withBase('/individual/')} style="text-decoration: none; display: block; padding-bottom: 12px; border-bottom: 1px solid var(--border-hairline);">
+              <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--meta-color); font-weight: 700; text-transform: uppercase;">New Whitepaper · Dec 2026</div>
+              <div style="font-family: var(--font-serif); font-size: 1.05rem; color: var(--ink-primary); font-weight: 600;">The Human Advantage in the Age of AI: Taste, Vision &amp; Judgment &rarr;</div>
+            </a>
+            <a href={withBase('/slides/')} style="text-decoration: none; display: block; padding-bottom: 12px; border-bottom: 1px solid var(--border-hairline);">
+              <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--brand-azure-ink); font-weight: 700; text-transform: uppercase;">Boardroom Deck · 12 Slides</div>
+              <div style="font-family: var(--font-serif); font-size: 1.05rem; color: var(--ink-primary); font-weight: 500;">Executive Overview &amp; Leadership Roadmap Guide &rarr;</div>
+            </a>
             <a href={withBase('/framework/')} style="text-decoration: none; display: block; padding-bottom: 12px; border-bottom: 1px solid var(--border-hairline);">
               <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--brand-azure-ink); font-weight: 700; text-transform: uppercase;">Flagship Essay</div>
-              <div style="font-family: var(--font-serif); font-size: 1.06rem; color: var(--ink-primary); font-weight: 500;">The Three Kinds of Work &amp; Breaking the Coordination Trap &rarr;</div>
+              <div style="font-family: var(--font-serif); font-size: 1.05rem; color: var(--ink-primary); font-weight: 500;">The Three Kinds of Work &amp; Breaking the Coordination Trap &rarr;</div>
             </a>
-            <a href={withBase('/teams/')} style="text-decoration: none; display: block; padding-bottom: 12px; border-bottom: 1px solid var(--border-hairline);">
-              <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--brand-azure-ink); font-weight: 700; text-transform: uppercase;">90-Day SME Playbook</div>
-              <div style="font-family: var(--font-serif); font-size: 1.06rem; color: var(--ink-primary); font-weight: 500;">How Organizations Turn AI Access into Durable Advantage &rarr;</div>
-            </a>
-            <a href={withBase('/agents/')} style="text-decoration: none; display: block;">
-              <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--meta-color); font-weight: 700; text-transform: uppercase;">AI-Native Frontier</div>
-              <div style="font-family: var(--font-serif); font-size: 1.06rem; color: var(--ink-primary); font-weight: 500;">Context-Connected AI Agents as Digital Teammates &rarr;</div>
+            <a href={withBase('/teams/')} style="text-decoration: none; display: block;">
+              <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--brand-navy); font-weight: 700; text-transform: uppercase;">90-Day SME Playbook</div>
+              <div style="font-family: var(--font-serif); font-size: 1.05rem; color: var(--ink-primary); font-weight: 500;">Turning AI Access into Durable Advantage in 90 Days &rarr;</div>
             </a>
           </div>
         </aside>
@@ -74,9 +82,9 @@ import { withBase } from '../lib/url';
           <div class="stat-sub">Knowledge workers spend most of their week chasing status and coordinating instead of creating value.</div>
         </div>
         <div class="stat-card">
-          <div class="stat-value">~60%</div>
-          <div class="stat-label">Shallow License Usage</div>
-          <div class="stat-sub">Most SMEs issue AI tools, yet usage stays episodic because adoption is run as training, not operating change.</div>
+          <div class="stat-value">8 Pillars</div>
+          <div class="stat-label">The AI-Era Human Advantage</div>
+          <div class="stat-sub">Taste, vision, clarity, judgment, systems thinking, agent orchestration, curiosity, and influence.</div>
         </div>
         <div class="stat-card">
           <div class="stat-value">−22%</div>
@@ -92,6 +100,31 @@ import { withBase } from '../lib/url';
     </div>
   </section>
 
+  <!-- Executive Overview Slides Spotlight -->
+  <section class="section--tight" style="background: var(--bg-tint-navy); border-bottom: 1px solid var(--border-hairline);">
+    <div class="container">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; background: var(--bg-paper); border: 1px solid var(--border-strong); border-left: 5px solid var(--brand-navy); border-radius: var(--radius-md); padding: 26px 30px; box-shadow: var(--shadow-sm);">
+        <div style="max-width: 68ch;">
+          <span class="kicker" style="margin-bottom: 6px;">New · Interactive 12-Slide Boardroom Presentation + Print/PDF Deck</span>
+          <h2 style="font-size: clamp(1.35rem, 2.2vw, 1.75rem); margin-bottom: 8px;">
+            Executive Overview Slides: How Leadership Thinks About AI &amp; Builds Its Own Roadmap
+          </h2>
+          <p style="font-size: 0.94rem; color: var(--ink-secondary); margin: 0;">
+            Walk your CEO, COO, CTO, and VPs through the AI Productivity Paradox, the 5-Layer Human
+            Capability Stack, Long-Running Agent Orchestration, CFO Economics, and the Dual-Track
+            90-Day Roadmap—complete with executive talking points, offsite discussion prompts, and
+            one-click landscape PDF export.
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; flex-shrink: 0;">
+          <a href={withBase('/slides/')} class="btn btn--primary">
+            Open Executive Slides (12) &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Three Compounding Layers Architecture -->
   <section class="section">
     <div class="container">
@@ -99,10 +132,10 @@ import { withBase } from '../lib/url';
         <span class="kicker">The Unifying Architecture</span>
         <h2 style="margin-bottom: 12px;">How Durable AI Capabilities Compound Across an Organization</h2>
         <p>
-          Buying individual licenses without a team operating system produces isolated enthusiasts.
-          Deploying autonomous agents without living organizational context and quality guardrails
-          produces faster technical debt. Lasting transformation connects all three layers on top of
-          a balanced measurement and governance foundation.
+          Buying individual licenses without cultivating human taste and judgment produces high-speed
+          average output. Deploying autonomous agents without living organizational context and
+          verification gates produces faster technical debt. Lasting transformation connects all
+          three layers on top of a balanced measurement and governance foundation.
         </p>
       </div>
 
@@ -110,7 +143,7 @@ import { withBase } from '../lib/url';
     </div>
   </section>
 
-  <!-- Five Core Pillars Grid -->
+  <!-- Six Core Pillars Grid -->
   <section class="section section--surface">
     <div class="container">
       <div style="max-width: 68ch; margin-bottom: 36px;">
@@ -133,14 +166,14 @@ import { withBase } from '../lib/url';
           <span class="card-link-hint">Read Organizational Thesis &rarr;</span>
         </a>
 
-        <a href={withBase('/individual/')} class="card card--interactive">
-          <div class="card-meta">Pillar 02 · Individual Mastery</div>
-          <div class="card-title">AI Power Users &amp; Systems Thinking</div>
+        <a href={withBase('/individual/')} class="card card--interactive" style="border-color: rgba(24, 64, 112, 0.35);">
+          <div class="card-meta">Pillar 02 · Dec 2026 Whitepaper</div>
+          <div class="card-title">The Human Advantage: Taste, Vision, Clarity &amp; Judgment</div>
           <p style="font-size: 0.92rem;">
-            Move individuals from passive prompts and reckless "vibe coding" to disciplined AI
-            orchestration, verification habits, deep-focus protection, and role rebalancing.
+            Migrate from task producer to intelligence director via the 8 foundational capabilities,
+            the 5-Layer Human Capability Stack, adversarial critique, and a 90-day acceleration sprint.
           </p>
-          <span class="card-link-hint">Explore Individual Mastery &rarr;</span>
+          <span class="card-link-hint">Read Full Whitepaper &rarr;</span>
         </a>
 
         <a href={withBase('/teams/')} class="card card--interactive">
@@ -155,11 +188,10 @@ import { withBase } from '../lib/url';
 
         <a href={withBase('/agents/')} class="card card--interactive" style="border-color: rgba(4, 120, 87, 0.32);">
           <div class="card-meta" style="color: var(--meta-color);">Pillar 04 · AI-Native Frontier</div>
-          <div class="card-title">Context-Connected AI Agents as Teammates</div>
+          <div class="card-title">Long-Running &amp; Context-Connected AI Teammates</div>
           <p style="font-size: 0.92rem;">
-            Move beyond stateless copilots. Connect agents to live systems of record so they
-            continuously update organizational memory, absorb coordination, and operate under clear
-            human accountability.
+            Move beyond stateless copilots to hierarchical multi-agent execution wired into live
+            systems of record—enforcing persistent memory, verification gates, and human approval.
           </p>
           <span class="card-link-hint" style="color: var(--meta-color);">Explore Agent Architecture &rarr;</span>
         </a>

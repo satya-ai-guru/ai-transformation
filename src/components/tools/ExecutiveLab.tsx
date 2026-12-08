@@ -28,12 +28,12 @@ const QUESTIONS: DiagnosticQuestion[] = [
   {
     id: 'q4',
     dimension: 'Individual Mastery',
-    prompt: 'People use AI as a workflow and systems-thinking partner—not merely as an occasional search engine or "accept-all" code generator.',
+    prompt: 'Leaders and teams decompose ambiguous problems clearly and cultivate taste, first-principles vision, and adversarial self-critique—rather than accepting default AI output.',
   },
   {
     id: 'q5',
     dimension: 'Individual Mastery',
-    prompt: 'Teams pair AI usage with strict verification standards and protected deep-focus windows to prevent technical debt and rework.',
+    prompt: 'Teams pair AI orchestration with independent domain verification gates (tests, primary sources, reproducible math) and protected deep-focus windows to prevent rework.',
   },
   {
     id: 'q6',

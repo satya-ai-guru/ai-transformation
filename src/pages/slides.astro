@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ExecutiveDeck from '../components/slides/ExecutiveDeck';
+import { withBase } from '../lib/url';
+import '../styles/slides.css';
+
+const baseUrl = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="Executive Overview Slides — AI Transformation & Leadership Roadmap"
+  description="Interactive 12-slide executive briefing deck capturing the essence of AI transformation, the Human Advantage in the Age of AI, and how leadership teams design their own 90-day organizational roadmap."
+>
+  <section class="pillar-hero no-print" style="padding: 44px 0 32px;">
+    <div class="container">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px;">
+        <div style="max-width: 72ch;">
+          <span class="kicker">Boardroom Briefing · 12-Slide Executive Overview Deck</span>
+          <h1 style="margin-bottom: 12px;">
+            Executive Overview: The Transformation Thesis &amp; Leadership Roadmap
+          </h1>
+          <p class="lead" style="margin-bottom: 0; font-size: 1.06rem;">
+            A concise, presentation-ready deck distilling <em>The Human Advantage in the Age of AI</em>,{' '}
+            <em>The Three Kinds of Work</em>, and our 90-day organizational playbook—designed to help
+            executive teams align on how to think about AI and build an executable roadmap in their
+            own organizations.
+          </p>
+        </div>
+        <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted); background: var(--bg-paper); border: 1px solid var(--border-hairline); border-radius: var(--radius-sm); padding: 10px 14px;">
+          <strong>Shortcuts:</strong> &larr; / &rarr; Navigate &middot; <strong>G</strong> All Slides &middot; <strong>N</strong> Notes &middot; <strong>Print / PDF</strong> for Landscape Deck
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding: 32px 0 56px;">
+    <div class="container">
+      <ExecutiveDeck client:load baseUrl={baseUrl} />
+    </div>
+  </section>
+
+  <!-- Companion Leadership Offsite Guide -->
+  <section class="section section--surface no-print">
+    <div class="container">
+      <div style="max-width: 70ch; margin-bottom: 28px;">
+        <span class="kicker">How to Use This Deck in Your Organization</span>
+        <h2 style="margin-bottom: 10px;">Run a 60-Minute Executive Roadmap Alignment Session</h2>
+        <p>
+          Rather than treating AI strategy as a passive readout, use this deck with your CEO, COO,
+          CTO, CFO, and functional VPs to produce a concrete 90-day charter in one sitting:
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" style="border-top: 3px solid var(--brand-navy);">
+          <div class="card-meta">Minutes 0–20 · Slides 01–05</div>
+          <h3 style="margin-bottom: 8px;">Align on the Mental Model</h3>
+          <p style="font-size: 0.9rem;">
+            Establish shared vocabulary around the AI Productivity Paradox, the shift from Task
+            Producer to Intelligence Director, and the Three Kinds of Work. Use each slide’s
+            built-in discussion prompt to surface where coordination is crowding out Meta Work.
+          </p>
+        </div>
+
+        <div class="card" style="border-top: 3px solid var(--brand-azure-ink);">
+          <div class="card-meta">Minutes 20–40 · Slides 06–09</div>
+          <h3 style="margin-bottom: 8px;">Commit to Guardrails &amp; Architecture</h3>
+          <p style="font-size: 0.9rem;">
+            Agree on the 5-Layer Human Capability Stack, peer champion ratio (1:15–20), verification
+            gates for long-running agents, zero-retention privacy tiers, and CFO capacity
+            redeployment math—preventing adoption theater before kickoff.
+          </p>
+        </div>
+
+        <div class="card" style="border-top: 3px solid var(--meta-color); background: var(--bg-tint-emerald);">
+          <div class="card-meta" style="color: var(--meta-color);">Minutes 40–60 · Slides 10–12</div>
+          <h3 style="margin-bottom: 8px;">Lock Your Dual-Track 90-Day Roadmap</h3>
+          <p style="font-size: 0.9rem;">
+            Score your current Level 1–5 readiness in the Executive Lab, calculate exact champion
+            ratios, assign Track A (Leadership Capability Sprint) and Track B (Team Operating
+            Rhythm) owners, and book your first 30-minute Friday review.
+          </p>
+        </div>
+      </div>
+
+      <div class="btn-group" style="margin-top: 32px;">
+        <a href={withBase('/toolkit/')} class="btn btn--primary">
+          Open Readiness Diagnostic &amp; 90-Day Sizer &rarr;
+        </a>
+        <a href={withBase('/individual/')} class="btn btn--secondary">
+          Read Full Whitepaper: The Human Advantage
+        </a>
+        <a href={withBase('/about/')} class="btn btn--secondary">
+          Book a Facilitated Executive Briefing
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

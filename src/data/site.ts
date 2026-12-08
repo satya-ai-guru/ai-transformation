@@ -2,7 +2,7 @@ export const SITE = {
   title: 'AI Transformation Playbook',
   subtitle: 'Satya Gunampalli · G5InfoTech',
   description:
-    'Executive frameworks, operating rhythms, and agent architectures for turning AI access into durable organizational advantage — by Satya Gunampalli and G5InfoTech.',
+    'Executive frameworks, the Human Advantage in the Age of AI, operating rhythms, agent architectures, and leadership overview decks for turning AI access into durable organizational advantage — by Satya Gunampalli and G5InfoTech.',
   author: 'Satya Gunampalli',
   org: 'G5InfoTech',
   email: 'tpm@g5infotech.com',
@@ -17,12 +17,13 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
+  { label: 'Exec Deck', href: '/slides/' },
   { label: 'Framework', href: '/framework/' },
-  { label: 'Individual', href: '/individual/' },
+  { label: 'Human Advantage', href: '/individual/' },
   { label: 'Teams', href: '/teams/' },
   { label: 'AI Teammates', href: '/agents/' },
   { label: 'Measurement', href: '/measurement/' },
-  { label: 'Case Studies', href: '/case-studies/' },
+  { label: 'Cases', href: '/case-studies/' },
   { label: 'Library', href: '/library/' },
   { label: 'About', href: '/about/' },
 ];
