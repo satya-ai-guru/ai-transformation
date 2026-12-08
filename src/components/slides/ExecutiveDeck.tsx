@@ -562,7 +562,7 @@ function SlideCanvas({
               <div>
                 <div className="sl-closing-kicker">Ready to Build Your Custom Roadmap?</div>
                 <div className="sl-closing-text">
-                  Run the 3-Minute Readiness Diagnostic &amp; 90-Day Program Sizer in the Executive Lab — or contact Satya Gunampalli · G5InfoTech (tpm@g5infotech.com).
+                  Run the 3-Minute Readiness Diagnostic &amp; 90-Day Program Sizer in the Executive Lab — or contact Satya Gunampalli · G5InfoTech (Satya@G5InfoTech.com).
                 </div>
               </div>
               <div className="sl-closing-links no-print">

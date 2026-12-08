@@ -5,7 +5,7 @@ export const SITE = {
     'Executive frameworks, the Human Advantage in the Age of AI, operating rhythms, agent architectures, and leadership overview decks for turning AI access into durable organizational advantage — by Satya Gunampalli and G5InfoTech.',
   author: 'Satya Gunampalli',
   org: 'G5InfoTech',
-  email: 'tpm@g5infotech.com',
+  email: 'Satya@G5InfoTech.com',
   githubUrl: 'https://github.com/satya-ai-guru/ai-transformation',
   liveUrl: 'https://satya-ai-guru.github.io/ai-transformation/',
 };
