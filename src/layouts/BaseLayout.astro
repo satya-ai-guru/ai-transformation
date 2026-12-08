@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, NAV_ITEMS, TOOLKIT_NAV } from '../data/site';
+import { SITE, NAV_ITEMS, TOOLKIT_NAV, type NavItem } from '../data/site';
 import { withBase } from '../lib/url';
 
 interface Props {
@@ -18,9 +18,16 @@ const {
 const fullTitle = title ? `${title} | ${SITE.title} — ${SITE.subtitle}` : `${SITE.title} — ${SITE.subtitle}`;
 
 function isActive(href: string): boolean {
-  const target = withBase(href).replace(/\/+$/, '');
+  const cleanHref = href.split('#')[0];
+  const target = withBase(cleanHref).replace(/\/+$/, '');
   const current = currentPath.replace(/\/+$/, '');
   return current === target;
+}
+
+function isGroupActive(item: NavItem): boolean {
+  if (isActive(item.href)) return true;
+  if (!item.children) return false;
+  return item.children.some((c) => isActive(c.href));
 }
 ---
 
@@ -60,14 +67,46 @@ function isActive(href: string): boolean {
 
         <nav class="site-nav" aria-label="Primary Navigation">
           {
-            NAV_ITEMS.map((item) => (
-              <a
-                href={withBase(item.href)}
-                class={`nav-link ${isActive(item.href) ? 'is-active' : ''}`}
-              >
-                {item.label}
-              </a>
-            ))
+            NAV_ITEMS.map((item) =>
+              item.children ? (
+                <div class="nav-dropdown" data-nav-dropdown>
+                  <button
+                    type="button"
+                    class={`nav-link nav-dropdown-trigger ${isGroupActive(item) ? 'is-active' : ''}`}
+                    aria-expanded="false"
+                    aria-haspopup="true"
+                  >
+                    <span>{item.label}</span>
+                    <span class="nav-caret" aria-hidden="true">&#9662;</span>
+                  </button>
+                  <div class="nav-dropdown-panel" role="menu">
+                    <div class="nav-dropdown-header">
+                      Dev Productivity &amp; Spec-Driven Development
+                    </div>
+                    {item.children.map((child) => (
+                      <a
+                        href={withBase(child.href)}
+                        role="menuitem"
+                        class={`nav-dropdown-item ${isActive(child.href) && !child.href.includes('#') ? 'is-active' : ''}`}
+                      >
+                        <div class="nav-dropdown-item-top">
+                          <span class="nav-dropdown-item-title">{child.label}</span>
+                          {child.tag && <span class="nav-dropdown-tag">{child.tag}</span>}
+                        </div>
+                        <span class="nav-dropdown-item-desc">{child.desc}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <a
+                  href={withBase(item.href)}
+                  class={`nav-link ${isActive(item.href) ? 'is-active' : ''}`}
+                >
+                  {item.label}
+                </a>
+              )
+            )
           }
           <a href={withBase(TOOLKIT_NAV.href)} class="nav-cta">
             {TOOLKIT_NAV.label}
@@ -88,14 +127,28 @@ function isActive(href: string): boolean {
 
     <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
       {
-        NAV_ITEMS.map((item) => (
-          <a
-            href={withBase(item.href)}
-            class={`nav-link ${isActive(item.href) ? 'is-active' : ''}`}
-          >
-            {item.label}
-          </a>
-        ))
+        NAV_ITEMS.map((item) =>
+          item.children ? (
+            <div class="mobile-nav-group">
+              <div class="mobile-nav-group-label">{item.label}</div>
+              {item.children.map((child) => (
+                <a
+                  href={withBase(child.href)}
+                  class={`nav-link mobile-nav-child ${isActive(child.href) && !child.href.includes('#') ? 'is-active' : ''}`}
+                >
+                  {child.label}
+                </a>
+              ))}
+            </div>
+          ) : (
+            <a
+              href={withBase(item.href)}
+              class={`nav-link ${isActive(item.href) ? 'is-active' : ''}`}
+            >
+              {item.label}
+            </a>
+          )
+        )
       }
       <a href={withBase(TOOLKIT_NAV.href)} class="nav-cta">
         {TOOLKIT_NAV.label} — Interactive Diagnostics
@@ -131,23 +184,25 @@ function isActive(href: string): boolean {
               <li><a href={withBase('/individual/')}>The Human Advantage</a></li>
               <li><a href={withBase('/teams/')}>Team 90-Day Playbook</a></li>
               <li><a href={withBase('/agents/')}>Context-Connected AI Teammates</a></li>
+              <li><a href={withBase('/slides/')}>Executive Overview Slides</a></li>
             </ul>
           </div>
 
           <div class="footer-col">
-            <h4>Briefings &amp; Lab</h4>
+            <h4>Dev Productivity &amp; SDD</h4>
             <ul class="footer-links">
-              <li><a href={withBase('/slides/')}>Executive Overview Slides</a></li>
+              <li><a href={withBase('/dev-productivity/')}>Dev Productivity &amp; Future SDLC</a></li>
+              <li><a href={withBase('/spec-driven-development/')}>Spec-Driven Development (SDD)</a></li>
               <li><a href={withBase('/measurement/')}>Metrics &amp; Integrity</a></li>
               <li><a href={withBase('/case-studies/')}>FinCore Case Study</a></li>
               <li><a href={withBase('/toolkit/')}>AI Readiness Diagnostic</a></li>
-              <li><a href={withBase('/library/')}>Book &amp; Essays Library</a></li>
             </ul>
           </div>
 
           <div class="footer-col">
-            <h4>Advisory &amp; Contact</h4>
+            <h4>Library &amp; Advisory</h4>
             <ul class="footer-links">
+              <li><a href={withBase('/library/')}>Book &amp; Essays Library</a></li>
               <li><a href={withBase('/about/')}>About Satya &amp; G5InfoTech</a></li>
               <li><a href={`mailto:${SITE.email}`}>Executive Inquiries</a></li>
               <li><a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
@@ -173,6 +228,35 @@ function isActive(href: string): boolean {
           btn.textContent = open ? 'Close' : 'Menu';
         });
       }
+
+      const dropdowns = document.querySelectorAll('[data-nav-dropdown]');
+      dropdowns.forEach((dd) => {
+        const trigger = dd.querySelector('.nav-dropdown-trigger');
+        if (!trigger) return;
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = dd.classList.toggle('is-open');
+          trigger.setAttribute('aria-expanded', String(isOpen));
+        });
+      });
+
+      document.addEventListener('click', () => {
+        dropdowns.forEach((dd) => {
+          dd.classList.remove('is-open');
+          const trigger = dd.querySelector('.nav-dropdown-trigger');
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          dropdowns.forEach((dd) => {
+            dd.classList.remove('is-open');
+            const trigger = dd.querySelector('.nav-dropdown-trigger');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+          });
+        }
+      });
     </script>
   </body>
 </html>

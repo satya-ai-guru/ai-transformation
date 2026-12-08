@@ -1,0 +1,366 @@
+---
+import PillarLayout from '../layouts/PillarLayout.astro';
+import SddLifecycleDiagram from '../components/diagrams/SddLifecycleDiagram.astro';
+import SddFrameworkExplorer from '../components/tools/SddFrameworkExplorer';
+import {
+  SDD_VS_VIBE_TABLE,
+  SDD_METRICS_SCORECARD,
+  SDD_ROADMAP_90,
+} from '../data/sdd';
+import { withBase } from '../lib/url';
+
+const toc = [
+  { id: 'power-inversion', label: 'The Power Inversion & Why SDD' },
+  { id: 'mental-model', label: 'How to Think About SDD (3 Levels)' },
+  { id: 'lifecycle', label: 'The 4-Phase SDD Lifecycle' },
+  { id: 'benefits', label: 'Benefits: SDD vs. Vibe Coding' },
+  { id: 'frameworks', label: '8 SDD Frameworks & GitHub Repos' },
+  { id: 'decision-guide', label: 'Decision Guide: Picking a Framework' },
+  { id: 'measuring-sdd', label: 'How to Measure SDD Success' },
+  { id: 'sdd-roadmap', label: '90-Day SDD Adoption Roadmap' },
+];
+---
+
+<PillarLayout
+  title="Spec-Driven Development (SDD) — Frameworks, Benefits & Roadmap"
+  description="Complete executive and engineering guide to Spec-Driven Development (SDD): the power inversion, 3 maturity levels, 4-phase lifecycle, verified GitHub repositories for GitHub Spec Kit, OpenSpec, BMAD-METHOD, AWS Kiro, Superpowers, GSD, Agent OS, and Specmatic, plus success metrics and a 90-day roadmap."
+  kicker="Dev Productivity · Spec-Driven Development (SDD)"
+  headline="Spec-Driven Development: Turning Intent into Executable Engineering Truth"
+  lead="For decades, code was king and specifications were throwaway scaffolding that rotted the moment coding started. In the age of autonomous coding agents, the hierarchy inverts: crisp, living specifications become the durable asset—eliminating context rot, review bottlenecks, and vibe-coding rework."
+  readTime="15 min read"
+  pillarTag="Spec-Driven Development"
+  toc={toc}
+  prev={{ label: 'Dev Productivity & Future of the SDLC', href: '/dev-productivity/' }}
+  next={{ label: 'Measurement & Engineering Integrity', href: '/measurement/' }}
+>
+  <section id="power-inversion">
+    <div class="idea-brief">
+      <div class="idea-brief-header">Executive Summary · Idea in Brief</div>
+      <div class="idea-brief-grid">
+        <div class="idea-brief-item">
+          <h4>The Failure Mode</h4>
+          <p>
+            Unguided “vibe coding” pushes ambiguity straight into code generation—creating massive
+            PR diffs, LLM context rot, <strong>2.5&times; rework</strong>, and up to{' '}
+            <strong>40% code deletion within 14 days</strong>.
+          </p>
+        </div>
+        <div class="idea-brief-item">
+          <h4>The Power Inversion</h4>
+          <p>
+            <strong>Spec-Driven Development (SDD)</strong> makes version-controlled specifications,
+            architectural invariants, and executable contracts the primary source of truth before
+            any coding agent writes a line.
+          </p>
+        </div>
+        <div class="idea-brief-item">
+          <h4>The Payoff</h4>
+          <p>
+            Review alignment moves upstream to a crisp 2-page spec; fresh subagents execute atomic
+            tasks against automated tests and API contracts—unlocking durable speed without
+            sacrificing codebase integrity.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <h2>Why Spec-Driven Development Is the Operating Core of AI-Era SDLC</h2>
+    <p>
+      In <em>The Human Advantage in the Age of AI</em>, we observed that the number-one bottleneck
+      in AI execution is rarely the model—it is <strong>muddled human thinking</strong>. In
+      software engineering, Spec-Driven Development operationalizes <em>Clarity of Thought</em>,{' '}
+      <em>Systems Thinking</em>, and <em>Independent Verification Gates</em> right inside Git.
+    </p>
+    <p>
+      Instead of burying architectural decisions, edge cases, and business rules inside ephemeral
+      chat sessions that vanish when a developer closes their IDE, SDD captures intent as durable,
+      reviewable artifacts that both humans (PMs, TPMs, architects, security) and autonomous coding
+      agents read and verify continuously.
+    </p>
+
+    <blockquote class="pull-quote">
+      “Vibe coding optimizes for how fast code appears on screen. Spec-Driven Development optimizes
+      for how reliably verified business intent reaches production—and survives 30 days later.”
+    </blockquote>
+  </section>
+
+  <section id="mental-model">
+    <h2>How Leaders &amp; Architects Should Think About SDD (3 Maturity Levels)</h2>
+    <p>
+      Not all “spec-driven” workflows are identical. Following industry practice across Thoughtworks,
+      GitHub, AWS, and open-source SDD communities, evaluate every tool and internal workflow across
+      three distinct maturity levels:
+    </p>
+
+    <div class="grid-3" style="margin: 22px 0;">
+      <div class="card" style="border-top: 3px solid var(--brand-azure-ink);">
+        <span class="tag tag--azure" style="margin-bottom: 10px;">Level 1 · Spec-First</span>
+        <h3 style="margin-bottom: 8px;">Align Before Coding</h3>
+        <p style="font-size: 0.9rem;">
+          A structured spec and task plan are written upfront to guide the AI coding session, then
+          archived once the feature ships. Massive improvement over blind prompting, but specs can
+          still drift after launch.
+        </p>
+      </div>
+
+      <div class="card" style="border-top: 3px solid var(--brand-navy); background: var(--bg-tint-navy);">
+        <span class="tag tag--work" style="margin-bottom: 10px;">Level 2 · Spec-Anchored (Sweet Spot)</span>
+        <h3 style="margin-bottom: 8px;">Living Specs in Git</h3>
+        <p style="font-size: 0.9rem;">
+          Canonical specs live alongside code in version control. Every feature proposes a structured
+          spec delta, executes atomic verified tasks, and merges updated specs back on PR
+          completion—ending context rot permanently.
+        </p>
+      </div>
+
+      <div class="card" style="border-top: 3px solid var(--meta-color); background: var(--bg-tint-emerald);">
+        <span class="tag tag--meta" style="margin-bottom: 10px;">Level 3 · Spec-as-Source</span>
+        <h3 style="margin-bottom: 8px;">Executable Contracts</h3>
+        <p style="font-size: 0.9rem;">
+          Machine-verifiable specifications (OpenAPI, AsyncAPI, schemas, behavioral tests) act as
+          the primary editable artifact. Agents regenerate code, mocks, and contract verification
+          suites deterministically from the spec.
+        </p>
+      </div>
+    </div>
+
+    <div class="callout callout--amber">
+      <div class="callout-title">The Ceremony-to-Complexity Rule (Avoid AI Waterfall!)</div>
+      <p style="margin: 0; font-size: 0.93rem;">
+        The fastest way to kill SDD adoption is forcing a 10-page spec workflow onto a 15-line UI
+        bug fix. Match ceremony to blast radius: <strong>Trivial tweaks</strong> &rarr; direct
+        prompt + unit test; <strong>Single-service features</strong> &rarr; lightweight living spec
+        (OpenSpec / Superpowers / GSD); <strong>Multi-service APIs, regulated flows, or greenfield
+        platforms</strong> &rarr; full structured SDD (Spec Kit / BMAD / Kiro + Specmatic contract
+        gates).
+      </p>
+    </div>
+  </section>
+
+  <section id="lifecycle">
+    <h2>The 4-Phase Spec-Driven Development Lifecycle</h2>
+    <p>
+      Despite differences in syntax and tooling, almost every leading SDD framework converges on the
+      same four-phase execution loop—separating <em>what/why</em> (intent) from <em>how</em>
+      (architecture) and breaking delivery into fresh-context, test-verified tasks:
+    </p>
+
+    <SddLifecycleDiagram />
+  </section>
+
+  <section id="benefits">
+    <h2>Strategic &amp; Engineering Benefits: SDD vs. Unguided Vibe Coding</h2>
+    <div class="exhibit">
+      <div class="exhibit-header">
+        <div class="exhibit-label">Comparative Impact Matrix</div>
+        <div class="exhibit-title">Why High-Performing Teams Standardize on Spec-Driven Development</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">Dimension</th>
+              <th style="width: 38%;">Unguided Vibe Coding</th>
+              <th style="width: 40%;">Spec-Driven Development (SDD)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SDD_VS_VIBE_TABLE.map((row) => (
+              <tr>
+                <td><strong>{row.dimension}</strong></td>
+                <td style="color: var(--ink-muted);">{row.vibeCoding}</td>
+                <td style="background: var(--bg-tint-emerald); color: var(--ink-primary); font-weight: 500;">
+                  {row.specDriven}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="frameworks">
+    <h2>Leading SDD Frameworks &amp; Official GitHub Repositories</h2>
+    <p>
+      The SDD ecosystem has matured rapidly across lightweight living-spec frameworks, structured
+      multi-agent toolkits, agentic IDEs, skills systems, and executable API contract engines.
+      Explore the eight leading frameworks below—with direct links to each official GitHub
+      repository:
+    </p>
+
+    <SddFrameworkExplorer client:load />
+  </section>
+
+  <section id="decision-guide">
+    <h2>Executive Decision Guide: Selecting the Right SDD Stack for Your Org</h2>
+    <p>
+      Many top engineering teams combine <strong>two complementary layers</strong>—for example,
+      pairing a living-spec workflow (like <em>OpenSpec</em> or <em>GitHub Spec Kit</em>) with an
+      execution-discipline layer (<em>Superpowers</em> TDD skills) or executable API contracts
+      (<em>Specmatic</em>).
+    </p>
+
+    <div class="exhibit">
+      <div class="exhibit-header">
+        <div class="exhibit-label">Architecture Selection Matrix</div>
+        <div class="exhibit-title">Which SDD Framework Fits Your Codebase &amp; Team Context?</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Organizational Scenario</th>
+              <th>Recommended Framework(s)</th>
+              <th>Why It Wins Here</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Existing Brownfield Production Repos</strong></td>
+              <td><strong>OpenSpec</strong> (<code>Fission-AI/openspec</code>) or <strong>Agent OS</strong></td>
+              <td>Delta-based change proposals archive cleanly into living specs without heavy rewrite overhead.</td>
+            </tr>
+            <tr>
+              <td><strong>Enterprise Multi-Agent Standardization</strong></td>
+              <td><strong>GitHub Spec Kit</strong> (<code>github/spec-kit</code>)</td>
+              <td>Vendor-neutral Git artifacts working across Copilot, Claude Code, Gemini CLI, and Cursor.</td>
+            </tr>
+            <tr>
+              <td><strong>Complex Greenfield &amp; Cross-Functional Agile</strong></td>
+              <td><strong>BMAD-METHOD</strong> (<code>bmad-code-org/bmad-method</code>)</td>
+              <td>Full persona separation (Analyst, PM, Architect, Dev, QA) with sharded epic/story context.</td>
+            </tr>
+            <tr>
+              <td><strong>Turnkey Spec-Native IDE &amp; Hooks</strong></td>
+              <td><strong>AWS Kiro</strong> (<code>kirodotdev/Kiro</code>)</td>
+              <td>Built-in EARS requirements, visual design/task tracking, and automated file-save agent hooks.</td>
+            </tr>
+            <tr>
+              <td><strong>Fighting Context Rot &amp; Enforcing TDD Rigor</strong></td>
+              <td><strong>Superpowers</strong> (<code>obra/superpowers</code>) + <strong>GSD</strong> (<code>gsd-build/get-shit-done</code>)</td>
+              <td>Fresh subagent contexts per atomic task + mandatory red-green-refactor verification gates.</td>
+            </tr>
+            <tr>
+              <td><strong>Microservices &amp; Mission-Critical APIs</strong></td>
+              <td><strong>Specmatic</strong> (<code>specmatic/specmatic</code>) + Spec Kit</td>
+              <td>Turns OpenAPI/AsyncAPI contracts into deterministic CI contract tests and zero-drift mocks.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="measuring-sdd">
+    <h2>How to Measure SDD Success (Without Creating Paperwork Theater)</h2>
+    <p>
+      Never measure SDD success by counting how many markdown specs were written—that creates
+      “documentation theater.” Anchor SDD measurement directly inside your{' '}
+      <a href={withBase('/measurement/')}>Three-Layer Metrics &amp; Engineering Intelligence</a>{' '}
+      stack by tracking whether upfront specs actually reduce review friction, rework, and escaped
+      defects:
+    </p>
+
+    <div class="exhibit">
+      <div class="exhibit-header">
+        <div class="exhibit-label">SDD Outcome Scorecard</div>
+        <div class="exhibit-title">Metrics That Prove Spec-Driven Development Is Working</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Metric</th>
+              <th>What It Measures</th>
+              <th>Target Signal</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SDD_METRICS_SCORECARD.map((row) => (
+              <tr>
+                <td>
+                  <span
+                    class={`tag ${
+                      row.category === 'Upstream Spec Clarity'
+                        ? 'tag--azure'
+                        : row.category === 'Code Integrity & Anti-Waste'
+                          ? 'tag--coord'
+                          : 'tag--meta'
+                    }`}
+                  >
+                    {row.category}
+                  </span>
+                </td>
+                <td><strong>{row.metric}</strong></td>
+                <td>{row.definition}</td>
+                <td><strong>{row.target}</strong></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="sdd-roadmap">
+    <h2>Practical 90-Day SDD Adoption Roadmap</h2>
+    <p>
+      Roll out Spec-Driven Development iteratively—starting with one repository constitution and a
+      focused brownfield pilot before embedding living specs into your Internal Developer Platform:
+    </p>
+
+    <div class="grid-3" style="margin: 24px 0; gap: 18px; align-items: stretch;">
+      {SDD_ROADMAP_90.map((stage) => (
+        <div
+          style="display: flex; flex-direction: column; border: 1px solid var(--border-strong); border-radius: var(--radius-md); overflow: hidden; background: var(--bg-paper);"
+        >
+          <div style={`background: ${stage.accent}; color: #ffffff; padding: 16px 18px;`}>
+            <div style="font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9; margin-bottom: 4px;">
+              {stage.phase}
+            </div>
+            <div style="font-family: var(--font-serif); font-size: 1.22rem; font-weight: 500; line-height: 1.22;">
+              {stage.title}
+            </div>
+          </div>
+
+          <div style="padding: 18px; display: flex; flex-direction: column; flex: 1;">
+            <ul style="margin: 0 0 18px; padding-left: 18px; font-size: 0.87rem; line-height: 1.55; color: var(--ink-secondary);">
+              {stage.items.map((item) => (
+                <li style="margin-bottom: 8px;">{item}</li>
+              ))}
+            </ul>
+            <div
+              style={`margin-top: auto; background: ${stage.bgTint}; border: 1px solid ${stage.accent}; border-radius: var(--radius-sm); padding: 12px 14px;`}
+            >
+              <div style={`font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: ${stage.accent}; margin-bottom: 4px;`}>
+                Phase Deliverable
+              </div>
+              <div style="font-size: 0.83rem; font-weight: 600; color: var(--ink-primary); line-height: 1.45;">
+                {stage.deliverable}
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="callout callout--navy">
+      <div class="callout-title">Ready to Benchmark Your Engineering Organization?</div>
+      <p style="margin: 0 0 12px; font-size: 0.93rem;">
+        Pair this SDD roadmap with our interactive <strong>AI Readiness Diagnostic</strong>,{' '}
+        <strong>12-Slide Executive Overview Deck</strong>, and <strong>FinCore Controlled Pilot</strong>{' '}
+        playbook to align executives, architects, and product teams in one sitting.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href={withBase('/toolkit/')} class="btn btn--primary" style="padding: 9px 15px; font-size: 0.85rem;">
+          Run AI Readiness Diagnostic &rarr;
+        </a>
+        <a href={withBase('/slides/')} class="btn btn--secondary" style="padding: 9px 15px; font-size: 0.85rem;">
+          View Executive Overview Slides
+        </a>
+      </div>
+    </div>
+  </section>
+</PillarLayout>
