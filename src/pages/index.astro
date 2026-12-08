@@ -29,14 +29,14 @@ import { withBase } from '../lib/url';
             leadership.
           </p>
           <div class="btn-group">
-            <a href={withBase('/slides/')} class="btn btn--primary">
-              View Executive Overview Slides &rarr;
+            <a href={withBase('/simulator/')} class="btn btn--primary">
+              Play Executive Transformation Simulator &rarr;
+            </a>
+            <a href={withBase('/slides/')} class="btn btn--secondary">
+              Executive Overview Slides
             </a>
             <a href={withBase('/individual/')} class="btn btn--secondary">
               Read: The Human Advantage
-            </a>
-            <a href={withBase('/toolkit/')} class="btn btn--secondary">
-              3-Min Readiness Diagnostic
             </a>
           </div>
         </div>
@@ -50,21 +50,21 @@ import { withBase } from '../lib/url';
             </div>
           </div>
           <div style="display: flex; flex-direction: column; gap: 13px;">
+            <a href={withBase('/simulator/')} style="text-decoration: none; display: block; padding-bottom: 12px; border-bottom: 1px solid var(--border-hairline);">
+              <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--coord-color); font-weight: 700; text-transform: uppercase;">Interactive Game · 5 Stages</div>
+              <div style="font-family: var(--font-serif); font-size: 1.05rem; color: var(--ink-primary); font-weight: 600;">AI-Native Enterprise Simulator: Individual &rarr; Agent Swarms &amp; ROI &rarr;</div>
+            </a>
             <a href={withBase('/individual/')} style="text-decoration: none; display: block; padding-bottom: 12px; border-bottom: 1px solid var(--border-hairline);">
-              <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--meta-color); font-weight: 700; text-transform: uppercase;">New Whitepaper · Dec 2026</div>
-              <div style="font-family: var(--font-serif); font-size: 1.05rem; color: var(--ink-primary); font-weight: 600;">The Human Advantage in the Age of AI: Taste, Vision &amp; Judgment &rarr;</div>
+              <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--meta-color); font-weight: 700; text-transform: uppercase;">Whitepaper · Dec 2026</div>
+              <div style="font-family: var(--font-serif); font-size: 1.05rem; color: var(--ink-primary); font-weight: 500;">The Human Advantage in the Age of AI: Taste, Vision &amp; Judgment &rarr;</div>
             </a>
             <a href={withBase('/slides/')} style="text-decoration: none; display: block; padding-bottom: 12px; border-bottom: 1px solid var(--border-hairline);">
               <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--brand-azure-ink); font-weight: 700; text-transform: uppercase;">Boardroom Deck · 12 Slides</div>
               <div style="font-family: var(--font-serif); font-size: 1.05rem; color: var(--ink-primary); font-weight: 500;">Executive Overview &amp; Leadership Roadmap Guide &rarr;</div>
             </a>
-            <a href={withBase('/framework/')} style="text-decoration: none; display: block; padding-bottom: 12px; border-bottom: 1px solid var(--border-hairline);">
-              <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--brand-azure-ink); font-weight: 700; text-transform: uppercase;">Flagship Essay</div>
-              <div style="font-family: var(--font-serif); font-size: 1.05rem; color: var(--ink-primary); font-weight: 500;">The Three Kinds of Work &amp; Breaking the Coordination Trap &rarr;</div>
-            </a>
-            <a href={withBase('/teams/')} style="text-decoration: none; display: block;">
-              <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--brand-navy); font-weight: 700; text-transform: uppercase;">90-Day SME Playbook</div>
-              <div style="font-family: var(--font-serif); font-size: 1.05rem; color: var(--ink-primary); font-weight: 500;">Turning AI Access into Durable Advantage in 90 Days &rarr;</div>
+            <a href={withBase('/spec-driven-development/')} style="text-decoration: none; display: block;">
+              <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--brand-navy); font-weight: 700; text-transform: uppercase;">Dev Productivity &amp; SDD</div>
+              <div style="font-family: var(--font-serif); font-size: 1.05rem; color: var(--ink-primary); font-weight: 500;">Future of SDLC &amp; 8 Open-Source SDD Frameworks &rarr;</div>
             </a>
           </div>
         </aside>
@@ -100,26 +100,46 @@ import { withBase } from '../lib/url';
     </div>
   </section>
 
-  <!-- Executive Overview Slides Spotlight -->
+  <!-- Executive Experiences Spotlight: Simulator + Overview Slides -->
   <section class="section--tight" style="background: var(--bg-tint-navy); border-bottom: 1px solid var(--border-hairline);">
     <div class="container">
-      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; background: var(--bg-paper); border: 1px solid var(--border-strong); border-left: 5px solid var(--brand-navy); border-radius: var(--radius-md); padding: 26px 30px; box-shadow: var(--shadow-sm);">
-        <div style="max-width: 68ch;">
-          <span class="kicker" style="margin-bottom: 6px;">New · Interactive 12-Slide Boardroom Presentation + Print/PDF Deck</span>
-          <h2 style="font-size: clamp(1.35rem, 2.2vw, 1.75rem); margin-bottom: 8px;">
-            Executive Overview Slides: How Leadership Thinks About AI &amp; Builds Its Own Roadmap
-          </h2>
-          <p style="font-size: 0.94rem; color: var(--ink-secondary); margin: 0;">
-            Walk your CEO, COO, CTO, and VPs through the AI Productivity Paradox, the 5-Layer Human
-            Capability Stack, Long-Running Agent Orchestration, CFO Economics, and the Dual-Track
-            90-Day Roadmap—complete with executive talking points, offsite discussion prompts, and
-            one-click landscape PDF export.
-          </p>
+      <div class="grid-2" style="gap: 20px;">
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px; background: var(--bg-paper); border: 1px solid var(--border-strong); border-left: 5px solid var(--meta-color); border-radius: var(--radius-md); padding: 24px 26px; box-shadow: var(--shadow-sm);">
+          <div>
+            <span class="kicker" style="color: var(--meta-color); margin-bottom: 6px;">Play in Browser · 5-Stage Executive Simulation</span>
+            <h2 style="font-size: clamp(1.28rem, 2vw, 1.58rem); margin-bottom: 8px;">
+              AI-Native Enterprise Simulator: From Individual Tools to Agent Swarms
+            </h2>
+            <p style="font-size: 0.91rem; color: var(--ink-secondary); margin: 0;">
+              Step into the CEO/CTO seat across 5 stages. Inspect what humans do vs. what AI agents
+              do at each level, navigate real boardroom dilemmas, and track live CFO ROI, cycle
+              time, code integrity, and your Meta-Work dividend.
+            </p>
+          </div>
+          <div>
+            <a href={withBase('/simulator/')} class="btn btn--primary">
+              Play Executive Simulator &rarr;
+            </a>
+          </div>
         </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px; flex-shrink: 0;">
-          <a href={withBase('/slides/')} class="btn btn--primary">
-            Open Executive Slides (12) &rarr;
-          </a>
+
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px; background: var(--bg-paper); border: 1px solid var(--border-strong); border-left: 5px solid var(--brand-navy); border-radius: var(--radius-md); padding: 24px 26px; box-shadow: var(--shadow-sm);">
+          <div>
+            <span class="kicker" style="margin-bottom: 6px;">Boardroom Deck · 12 Slides + Landscape PDF Export</span>
+            <h2 style="font-size: clamp(1.28rem, 2vw, 1.58rem); margin-bottom: 8px;">
+              Executive Overview Slides: How Leadership Builds Its Own Roadmap
+            </h2>
+            <p style="font-size: 0.91rem; color: var(--ink-secondary); margin: 0;">
+              Walk your CEO, COO, CTO, and VPs through the AI Productivity Paradox, the 5-Layer
+              Human Capability Stack, Agent Orchestration, CFO Economics, and the Dual-Track 90-Day
+              Roadmap—with speaker notes and one-click PDF print.
+            </p>
+          </div>
+          <div>
+            <a href={withBase('/slides/')} class="btn btn--secondary">
+              Open Executive Slides (12) &rarr;
+            </a>
+          </div>
         </div>
       </div>
     </div>

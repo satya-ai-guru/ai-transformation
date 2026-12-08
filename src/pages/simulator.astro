@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TransformationSimulator from '../components/tools/TransformationSimulator';
+import { withBase } from '../lib/url';
+import '../styles/simulator.css';
+
+const baseUrl = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="AI-Native Enterprise Simulator — Interactive Executive Strategy Game"
+  description="Play the 5-stage executive browser simulation game: lead your organization from individual AI productivity to AI-powered teams orchestrating governed swarms of agents—and see live CFO ROI, delivery cycle time, quality integrity, and Meta-Work outcomes."
+>
+  <section class="pillar-hero" style="padding: 44px 0 32px;">
+    <div class="container">
+      <span class="kicker">Interactive Executive Simulation Game · Play in Browser</span>
+      <h1 style="max-width: 26ch; margin-bottom: 12px;">
+        AI-Native Enterprise: The Executive Transformation Simulator
+      </h1>
+      <p class="lead" style="margin-bottom: 0; font-size: 1.05rem;">
+        Experience how an organization evolves from shallow individual prompting to AI-powered
+        teams orchestrating swarms of specialized agents. Inspect <strong>what humans do vs. what
+        agents do</strong> at every stage—and see how your boardroom decisions drive real CFO ROI,
+        delivery speed, and codebase integrity.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding: 32px 0 56px;">
+    <div class="container">
+      <TransformationSimulator client:load baseUrl={baseUrl} />
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <div style="max-width: 72ch; margin-bottom: 26px;">
+        <span class="kicker">Why Play This With Your Leadership Team?</span>
+        <h2 style="margin-bottom: 10px;">Five Minutes That Prevent Five Quarters of Adoption Theater</h2>
+        <p>
+          Every dilemma in this simulation is modeled directly on empirical field engagements
+          (including the FinCore 150-engineer controlled pilot, the 1,200-developer Golden Path
+          roadmap, and real-world autonomy failures). Run it live in a leadership offsite to spark
+          candid debate on quotas, verification gates, agent swarms, and CFO capacity framing.
+        </p>
+      </div>
+      <div class="btn-group" style="margin-top: 0;">
+        <a href={withBase('/slides/')} class="btn btn--primary">
+          Open 12-Slide Executive Overview Deck &rarr;
+        </a>
+        <a href={withBase('/toolkit/')} class="btn btn--secondary">
+          Run 3-Minute Readiness Diagnostic
+        </a>
+        <a href={withBase('/spec-driven-development/')} class="btn btn--secondary">
+          Explore Spec-Driven Development (SDD)
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -26,6 +26,7 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Exec Deck', href: '/slides/' },
+  { label: 'Simulator', href: '/simulator/' },
   { label: 'Framework', href: '/framework/' },
   { label: 'Human Advantage', href: '/individual/' },
   { label: 'Teams', href: '/teams/' },

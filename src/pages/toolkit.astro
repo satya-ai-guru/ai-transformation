@@ -22,8 +22,29 @@ import { withBase } from '../lib/url';
     </div>
   </section>
 
-  <section class="section" style="padding-top: 40px;">
+  <section class="section" style="padding-top: 32px;">
     <div class="container">
+      <div
+        class="no-print"
+        style="margin-bottom: 28px; background: var(--brand-navy-deep); color: #ffffff; border-radius: var(--radius-md); padding: 22px 26px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px;"
+      >
+        <div style="max-width: 66ch;">
+          <div style="font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #7dd3fc; margin-bottom: 4px;">
+            Interactive Strategy Game · 5 Stages · Live CFO ROI
+          </div>
+          <div style="font-family: var(--font-serif); font-size: 1.35rem; font-weight: 500; color: #ffffff; margin-bottom: 4px;">
+            Want to Play Through an AI-Native Transformation First?
+          </div>
+          <p style="font-size: 0.89rem; color: rgba(248,250,252,0.82); margin: 0;">
+            Step into the CEO/CTO seat, see how humans and agent swarms evolve across 5 stages, and
+            test how boardroom choices impact ROI, cycle time, and Meta Work.
+          </p>
+        </div>
+        <a href={withBase('/simulator/')} class="btn btn--azure">
+          Play AI-Native Simulator &rarr;
+        </a>
+      </div>
+
       <ExecutiveLab client:load />
 
       <div
