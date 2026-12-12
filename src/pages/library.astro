@@ -1,23 +1,31 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ExecutiveVideoShowcase from '../components/ui/ExecutiveVideoShowcase.astro';
 import { BOOK_PARTS } from '../data/book';
 import { withBase } from '../lib/url';
 ---
 
 <BaseLayout
   title="Book, Essays & Frameworks Library"
-  description="Engineering Intelligence: A Blueprint for 10x Developer Productivity in the Age of AI (17 chapters) plus flagship essays and case studies by Satya Gunampalli and G5InfoTech."
+  description="Engineering Intelligence: A Blueprint for 10x Developer Productivity in the Age of AI (17 chapters), executive video briefing, plus flagship essays and case studies by Satya Gunampalli and G5InfoTech."
 >
   <section class="pillar-hero">
     <div class="container">
       <span class="kicker">Publications · Satya Gunampalli · G5InfoTech</span>
       <h1 style="max-width: 24ch; margin-bottom: 16px;">
-        Book, Executive Essays &amp; Research Library
+        Book, Video Briefing &amp; Research Library
       </h1>
       <p class="lead">
-        A curated catalog of Satya Gunampalli’s long-form essays, field case studies, and the full
-        six-part architecture of <em>Engineering Intelligence</em>.
+        A curated catalog of Satya Gunampalli’s executive explainer video, long-form essays, field
+        case studies, and the full six-part architecture of <em>Engineering Intelligence</em>.
       </p>
+    </div>
+  </section>
+
+  <!-- Featured Video Briefing -->
+  <section class="section section--surface" id="video-briefing">
+    <div class="container">
+      <ExecutiveVideoShowcase instanceId="library-explainer" />
     </div>
   </section>
 

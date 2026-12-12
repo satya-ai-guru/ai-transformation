@@ -1,0 +1,110 @@
+---
+import { withBase } from '../../lib/url';
+
+interface Props {
+  instanceId?: string;
+  compact?: boolean;
+}
+
+const { instanceId = 'exec-explainer', compact = false } = Astro.props;
+
+const chapters = [
+  { time: 0, label: '0:00 · The AI Paradox' },
+  { time: 21, label: '0:21 · Three Kinds of Work' },
+  { time: 46, label: '0:46 · Head of Transformation & Champions' },
+  { time: 74, label: '1:14 · Mastery & 90-Day Rhythm' },
+  { time: 103, label: '1:43 · Context-Connected Agents' },
+  { time: 136, label: '2:16 · Metrics & FinCore Proof' },
+  { time: 164, label: '2:44 · Start Monday' },
+];
+---
+
+<div class="exhibit" style={compact ? 'margin: 0;' : 'margin: 0; padding: 32px;'}>
+  <div class="exhibit-header" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;">
+    <div>
+      <div class="exhibit-label">Executive Video Briefing · 3 Min 09 Sec · 1080p HD</div>
+      <div class="exhibit-title" style="font-size: 1.55rem;">
+        Rewiring Your Organization for AI: Head of Transformation, Champions &amp; AI Teammates
+      </div>
+    </div>
+    <a
+      href={withBase('/media/ai-transformation-explainer.mp4')}
+      download="AI_Transformation_Executive_Explainer_G5InfoTech.mp4"
+      class="btn btn--secondary"
+      style="padding: 8px 14px; font-size: 0.82rem;"
+    >
+      Download MP4 (1080p)
+    </a>
+  </div>
+
+  <div
+    style="position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--brand-navy-deep); border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-strong); box-shadow: var(--shadow-md);"
+  >
+    <video
+      id={`${instanceId}-video`}
+      controls
+      playsinline
+      preload="metadata"
+      poster={withBase('/media/explainer-poster.jpg')}
+      style="width: 100%; height: 100%; display: block; object-fit: contain; background: #102b4d;"
+    >
+      <source src={withBase('/media/ai-transformation-explainer.mp4')} type="video/mp4" />
+      Your browser does not support HTML5 video. You can
+      <a href={withBase('/media/ai-transformation-explainer.mp4')}>download the MP4 here</a>.
+    </video>
+  </div>
+
+  <div style="margin-top: 20px;">
+    <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 10px;">
+      Jump to Chapter
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;" data-chapter-bar={instanceId}>
+      {chapters.map((ch) => (
+        <button
+          type="button"
+          class="chapter-jump-btn"
+          data-video-target={`${instanceId}-video`}
+          data-seek={ch.time}
+        >
+          {ch.label}
+        </button>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .chapter-jump-btn {
+    padding: 7px 12px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--brand-navy);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-hairline);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .chapter-jump-btn:hover {
+    background: var(--bg-tint-navy);
+    border-color: var(--brand-azure);
+    color: var(--brand-navy-deep);
+    transform: translateY(-1px);
+  }
+</style>
+
+<script>
+  document.querySelectorAll('.chapter-jump-btn').forEach((btn) => {
+    if ((btn as HTMLElement).dataset.bound) return;
+    (btn as HTMLElement).dataset.bound = 'true';
+    btn.addEventListener('click', () => {
+      const targetId = (btn as HTMLElement).dataset.videoTarget;
+      const seekSec = Number((btn as HTMLElement).dataset.seek || 0);
+      const vid = targetId ? (document.getElementById(targetId) as HTMLVideoElement | null) : null;
+      if (!vid) return;
+      vid.currentTime = seekSec;
+      vid.play().catch(() => {});
+    });
+  });
+</script>

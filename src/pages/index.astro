@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ThreeLayerArchitecture from '../components/diagrams/ThreeLayerArchitecture.astro';
+import ExecutiveVideoShowcase from '../components/ui/ExecutiveVideoShowcase.astro';
 import { withBase } from '../lib/url';
 ---
 
@@ -29,14 +30,14 @@ import { withBase } from '../lib/url';
             leadership.
           </p>
           <div class="btn-group">
-            <a href={withBase('/simulator/')} class="btn btn--primary">
-              Play Executive Transformation Simulator &rarr;
+            <a href="#executive-video" class="btn btn--primary">
+              Watch 3-Min Executive Briefing &rarr;
+            </a>
+            <a href={withBase('/simulator/')} class="btn btn--secondary">
+              Executive Transformation Simulator
             </a>
             <a href={withBase('/slides/')} class="btn btn--secondary">
               Executive Overview Slides
-            </a>
-            <a href={withBase('/individual/')} class="btn btn--secondary">
-              Read: The Human Advantage
             </a>
           </div>
         </div>
@@ -97,6 +98,23 @@ import { withBase } from '../lib/url';
           <div class="stat-sub">When context-connected agents absorb reporting, leaders reinvest freed hours into system redesign.</div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Featured 3-Minute Executive Explainer Video -->
+  <section id="executive-video" class="section section--surface" style="scroll-margin-top: calc(var(--header-height) + 12px);">
+    <div class="container">
+      <div style="max-width: 72ch; margin-bottom: 24px;">
+        <span class="kicker">Executive Summary · Watch in 3 Minutes</span>
+        <h2 style="margin-bottom: 10px;">How to Rewire Your Organization for the AI Era</h2>
+        <p>
+          A concise boardroom briefing covering the Three Kinds of Work, why leaders should appoint a
+          dedicated <strong>Head of AI Transformation</strong> and a <strong>1:15–20 Peer Champion Network</strong>,
+          how context-connected AI agents eliminate context rot, and how to govern without adoption theater.
+        </p>
+      </div>
+
+      <ExecutiveVideoShowcase instanceId="home-explainer" />
     </div>
   </section>
 
